@@ -156,11 +156,11 @@ export default function Audit() {
    * 🧭 Renderização principal da página de auditoria.
    */
   return (
-    <div className="flex-1 space-y-6 p-6 animate-fade-in">
+    <div className="flex-1 w-full min-w-0 mx-auto max-w-[96rem] 3xl:max-w-[110rem] 4xl:max-w-[140rem] space-y-4 p-4 sm:space-y-6 sm:p-6 lg:p-8 animate-fade-in">
       {/* Cabeçalho e botões de exportação */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
             {t("audit.title")}
           </h1>
           <p className="text-muted-foreground mt-2">
@@ -169,7 +169,7 @@ export default function Audit() {
               : "Records of all system actions"}
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button
             variant="outline"
             onClick={exportCSV}
@@ -195,7 +195,7 @@ export default function Audit() {
           <CardTitle>{t("common.filter")}</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {/* Filtro por data inicial */}
             <div className="space-y-2">
               <Label htmlFor="start-date">{t("audit.startDate")}</Label>

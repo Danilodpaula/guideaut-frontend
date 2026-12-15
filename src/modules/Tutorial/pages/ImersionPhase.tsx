@@ -204,10 +204,10 @@ export default function ImersionPhase() {
         )}
       </button>
 
-      <div className="flex-1 space-y-6 p-6 animate-fade-in order-1 lg:order-1">
+      <div className="flex-1 min-w-0 space-y-4 p-4 sm:space-y-6 sm:p-6 lg:p-8 animate-fade-in order-1 lg:order-1">
         {/* Cabeçalho da página */}
         <div className="space-y-4">
-          <h1 className="text-3xl font-bold tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
             {language === "pt-BR" ? "Fase de Imersão" : "Immersion Phase"}
           </h1>
           <p className="text-justify text-lg">
@@ -257,7 +257,7 @@ export default function ImersionPhase() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent
-                    className="p-6 overflow-y-auto"
+                    className="p-4 sm:p-6 overflow-y-auto"
                     style={{ maxHeight: "calc(80vh - 72px)" }}
                   >
                     <div className="space-y-4">
@@ -276,7 +276,7 @@ export default function ImersionPhase() {
                             </span>
                           </div>
 
-                          <div className="ml-8 grid grid-cols-2 gap-2">
+                          <div className="ml-4 sm:ml-8 grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <div className="bg-green-50 border border-green-200 rounded p-2 text-center">
                               <span className="font-medium text-green-700">
                                 [Sim] → [1.2]
@@ -368,7 +368,7 @@ export default function ImersionPhase() {
                             </span>
                           </div>
 
-                          <div className="ml-8 grid grid-cols-2 gap-2">
+                          <div className="ml-4 sm:ml-8 grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <div className="bg-green-50 border border-green-200 rounded p-2 text-center">
                               <span className="font-medium text-green-700">
                                 [Yes] → [1.2]
@@ -456,7 +456,7 @@ export default function ImersionPhase() {
 
             {/* Fluxo da Fase de Imersão */}
             <div className="relative">
-              <div className="max-w-4xl lg:max-w-6xl mx-auto">
+              <div className="max-w-4xl lg:max-w-6xl 2xl:max-w-7xl 3xl:max-w-[90rem] 4xl:max-w-[110rem] mx-auto">
                 <div className="flex justify-end p-4">
                   <Card
                     className="cursor-pointer border border-blue-100"
@@ -591,7 +591,7 @@ export default function ImersionPhase() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent
-                  className="p-6 overflow-y-auto"
+                  className="p-4 sm:p-6 overflow-y-auto"
                   style={{ maxHeight: "calc(80vh - 72px)" }}
                 >
                   <div className="space-y-4">
@@ -732,7 +732,7 @@ export default function ImersionPhase() {
 
           {/* Fluxo Aprender sobre o contexto*/}
           <div className="relative">
-            <div className="max-w-4xl lg:max-w-6xl mx-auto">
+            <div className="max-w-4xl lg:max-w-6xl 2xl:max-w-7xl 3xl:max-w-[90rem] 4xl:max-w-[110rem] mx-auto">
               <div className="flex justify-end p-4">
                 <Card
                   className="cursor-pointer border border-blue-100"
@@ -1033,7 +1033,7 @@ export default function ImersionPhase() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent
-                  className="p-6 overflow-y-auto"
+                  className="p-4 sm:p-6 overflow-y-auto"
                   style={{ maxHeight: "calc(80vh - 72px)" }}
                 >
                   <div className="space-y-4">
@@ -1070,7 +1070,7 @@ export default function ImersionPhase() {
                             </span>
                           </div>
 
-                          <div className="ml-8 grid grid-cols-2 gap-2">
+                          <div className="ml-4 sm:ml-8 grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <div className="bg-green-50 border border-green-200 rounded p-2 text-center">
                               <span className="font-medium text-green-700">
                                 [Sim] →
@@ -1168,7 +1168,7 @@ export default function ImersionPhase() {
                             </span>
                           </div>
 
-                          <div className="ml-8 grid grid-cols-2 gap-2">
+                          <div className="ml-4 sm:ml-8 grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <div className="bg-green-50 border border-green-200 rounded p-2 text-center">
                               <span className="font-medium text-green-700">
                                 [Sim] → [1.2.4]
@@ -1233,7 +1233,7 @@ export default function ImersionPhase() {
                             </span>
                           </div>
 
-                          <div className="ml-8 grid grid-cols-2 gap-2">
+                          <div className="ml-4 sm:ml-8 grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <div className="bg-green-50 border border-green-200 rounded p-2 text-center">
                               <span className="font-medium text-green-700">
                                 [Yes] →
@@ -1329,7 +1329,7 @@ export default function ImersionPhase() {
                             </span>
                           </div>
 
-                          <div className="ml-8 grid grid-cols-2 gap-2">
+                          <div className="ml-4 sm:ml-8 grid grid-cols-1 sm:grid-cols-2 gap-2">
                             <div className="bg-green-50 border border-green-200 rounded p-2 text-center">
                               <span className="font-medium text-green-700">
                                 [Yes] → [1.2.4]
@@ -1369,7 +1369,7 @@ export default function ImersionPhase() {
 
           {/* Fluxo Extrair Requisitos*/}
           <div className="relative">
-            <div className="max-w-4xl lg:max-w-6xl mx-auto">
+            <div className="max-w-4xl lg:max-w-6xl 2xl:max-w-7xl 3xl:max-w-[90rem] 4xl:max-w-[110rem] mx-auto">
               <div className="flex justify-end p-4">
                 <Card
                   className="cursor-pointer border border-blue-100"
@@ -2206,7 +2206,7 @@ export default function ImersionPhase() {
           {/* Botão Voltar: Processo ProAut */}
           <button
             onClick={() => navigate("/proaut-process")}
-            className="group w-full md:w-1/2 relative overflow-hidden rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-6 shadow-md transition-all duration-300 hover:shadow-lg hover:-translate-y-1 hover:border-blue-300 dark:hover:border-blue-500 flex items-center justify-between"
+            className="group w-full md:w-1/2 relative overflow-hidden rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-4 sm:p-6 shadow-md transition-all duration-300 hover:shadow-lg hover:-translate-y-1 hover:border-blue-300 dark:hover:border-blue-500 flex items-center justify-between"
           >
             <div className="relative z-10 bg-gray-100 dark:bg-gray-700 p-3 rounded-full group-hover:bg-blue-50 dark:group-hover:bg-blue-900/30 transition-colors">
               <ArrowLeft className="h-6 w-6 text-gray-600 dark:text-gray-300 group-hover:text-blue-500" />
@@ -2225,7 +2225,7 @@ export default function ImersionPhase() {
           {/* Botão Avançar: Fase de Análise (Amarelo para combinar com a fase) */}
           <button
             onClick={() => navigate("/analysis-phase")}
-            className="group w-full md:w-1/2 relative overflow-hidden rounded-xl bg-yellow-500 hover:bg-yellow-600 text-white p-6 shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex items-center justify-between"
+            className="group w-full md:w-1/2 relative overflow-hidden rounded-xl bg-yellow-500 hover:bg-yellow-600 text-white p-4 sm:p-6 shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex items-center justify-between"
           >
             <div className="relative z-10 flex flex-col items-start gap-1">
               <span className="text-yellow-100 text-sm font-medium uppercase tracking-wider">
@@ -2258,7 +2258,7 @@ export default function ImersionPhase() {
 
       {/* Tabela de Conteúdos */}
       <div
-        className={`${tocOpen ? "fixed" : "hidden"} w-[100vw] max-h-[80vh] z-[1000] lg:z-0 lg:relative lg:w-80 lg:block lg:order-2 lg:sticky lg:top-40 lg:self-start lg:max-h-[calc(100vh-5rem)] overflow-y-auto flex-shrink-0 p-6`}
+        className={`${tocOpen ? "fixed" : "hidden"} w-[100vw] max-h-[80vh] z-[1000] lg:z-0 lg:relative lg:w-80 lg:block lg:order-2 lg:sticky lg:top-40 lg:self-start lg:max-h-[calc(100vh-5rem)] overflow-y-auto flex-shrink-0 p-4 sm:p-6`}
       >
         <Card className="border-l-4 border-l-blue-500">
           <CardHeader className="pb-3">

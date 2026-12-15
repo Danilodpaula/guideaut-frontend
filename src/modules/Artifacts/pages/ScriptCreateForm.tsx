@@ -37,7 +37,7 @@ const ScriptCreateForm = () => {
   const title = getTitle(formType);
 
   return (
-    <div className="max-w-3xl mx-auto mt-[50px] mb-[50px]">
+    <div className="mx-auto my-4 w-full max-w-3xl px-4 sm:my-8 2xl:max-w-4xl 3xl:max-w-5xl 4xl:max-w-6xl">
       <div className="flex items-center justify-between mb-6">
         <BackToArtifactsPageButton value="4" />
       </div>
@@ -51,7 +51,7 @@ const ScriptCreateForm = () => {
         </CardHeader>
         <CardContent>
           <div className="flex flex-col items-center pb-4">
-            <div className="flex flex-row items-center gap-[500px] m-[20px]">
+            <div className="flex flex-row items-center justify-between gap-4 sm:gap-10 w-full m-2 sm:m-5">
               <p className="font-bold">
                 {exibirTexto("Perguntas: ", "Questions: ")}
               </p>

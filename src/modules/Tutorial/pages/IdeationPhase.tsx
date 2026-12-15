@@ -193,10 +193,10 @@ export default function IdeationPhase() {
         )}
       </button>
 
-      <div className="flex-1 space-y-6 p-6 animate-fade-in order-1 lg:order-1">
+      <div className="flex-1 min-w-0 space-y-4 p-4 sm:space-y-6 sm:p-6 lg:p-8 animate-fade-in order-1 lg:order-1">
         {/* Cabeçalho da página */}
         <div className="space-y-4">
-          <h1 className="text-3xl font-bold tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
             {language === "pt-BR" ? "Fase de Ideação" : "Ideation Phase"}
           </h1>
           <p className="text-lg">
@@ -246,7 +246,7 @@ export default function IdeationPhase() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent
-                    className="p-6 overflow-y-auto"
+                    className="p-4 sm:p-6 overflow-y-auto"
                     style={{ maxHeight: "calc(80vh - 72px)" }}
                   >
                     <div className="space-y-4">
@@ -405,7 +405,7 @@ export default function IdeationPhase() {
 
             {/* Fluxo Fase de Ideação*/}
             <div className="relative">
-              <div className="max-w-4xl lg:max-w-6xl mx-auto">
+              <div className="max-w-4xl lg:max-w-6xl 2xl:max-w-7xl 3xl:max-w-[90rem] 4xl:max-w-[110rem] mx-auto">
                 <div className="flex justify-end p-4">
                   <Card
                     className="cursor-pointer border border-blue-100"
@@ -596,7 +596,7 @@ export default function IdeationPhase() {
             </p>
 
             <div className="my-6 p-4">
-              <div className="max-w-4xl lg:max-w-6xl mx-auto">
+              <div className="max-w-4xl lg:max-w-6xl 2xl:max-w-7xl 3xl:max-w-[90rem] 4xl:max-w-[110rem] mx-auto">
                 <img
                   src="/assets/ideation-phase/ExemploBrainstorm.jpg"
                   alt={
@@ -891,7 +891,7 @@ export default function IdeationPhase() {
 
               {/* Imagem do TRR completo */}
               <div className="my-6 p-4">
-                <div className="max-w-4xl lg:max-w-6xl">
+                <div className="max-w-4xl lg:max-w-6xl 2xl:max-w-7xl 3xl:max-w-[90rem] 4xl:max-w-[110rem]">
                   <img
                     src={
                       language === "pt-BR"
@@ -980,7 +980,7 @@ export default function IdeationPhase() {
         </section>
 
         {/* Artefatos da Fase */}
-        <div className="mt-8 p-6 rounded-lg border">
+        <div className="mt-8 p-4 sm:p-6 rounded-lg border">
           <h3 className="text-xl font-semibold mb-4">
             {language === "pt-BR" ? "Artefatos da Fase" : "Phase Artifacts"}
           </h3>
@@ -1008,7 +1008,7 @@ export default function IdeationPhase() {
           {/* Botão Voltar: Fase 2 - Análise */}
           <button
             onClick={() => navigate("/analysis-phase")}
-            className="group w-full md:w-1/2 relative overflow-hidden rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-6 shadow-md transition-all duration-300 hover:shadow-lg hover:-translate-y-1 hover:border-blue-300 dark:hover:border-blue-500 flex items-center justify-between"
+            className="group w-full md:w-1/2 relative overflow-hidden rounded-xl bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 p-4 sm:p-6 shadow-md transition-all duration-300 hover:shadow-lg hover:-translate-y-1 hover:border-blue-300 dark:hover:border-blue-500 flex items-center justify-between"
           >
             <div className="relative z-10 bg-gray-100 dark:bg-gray-700 p-3 rounded-full group-hover:bg-blue-50 dark:group-hover:bg-blue-900/30 transition-colors">
               <ArrowLeft className="h-6 w-6 text-gray-600 dark:text-gray-300 group-hover:text-blue-500" />
@@ -1027,7 +1027,7 @@ export default function IdeationPhase() {
           {/* Botão Avançar: Fase 4 - Prototipação (Roxo) */}
           <button
             onClick={() => navigate("/prototyping-phase")}
-            className="group w-full md:w-1/2 relative overflow-hidden rounded-xl bg-purple-600 hover:bg-purple-700 text-white p-6 shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex items-center justify-between"
+            className="group w-full md:w-1/2 relative overflow-hidden rounded-xl bg-purple-600 hover:bg-purple-700 text-white p-4 sm:p-6 shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex items-center justify-between"
           >
             <div className="relative z-10 flex flex-col items-start gap-1">
               <span className="text-purple-100 text-sm font-medium uppercase tracking-wider">
@@ -1060,7 +1060,7 @@ export default function IdeationPhase() {
 
       {/* Tabela de Conteúdos */}
       <div
-        className={`${tocOpen ? "fixed" : "hidden"} w-[100vw] max-h-[80vh] z-[1000] lg:z-0 lg:relative lg:w-80 lg:block lg:order-2 lg:sticky lg:top-40 lg:self-start lg:max-h-[calc(100vh-5rem)] overflow-y-auto flex-shrink-0 p-6`}
+        className={`${tocOpen ? "fixed" : "hidden"} w-[100vw] max-h-[80vh] z-[1000] lg:z-0 lg:relative lg:w-80 lg:block lg:order-2 lg:sticky lg:top-40 lg:self-start lg:max-h-[calc(100vh-5rem)] overflow-y-auto flex-shrink-0 p-4 sm:p-6`}
       >
         <Card className="border-l-4 border-l-blue-500">
           <CardHeader className="pb-3">

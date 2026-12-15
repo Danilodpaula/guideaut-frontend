@@ -97,8 +97,8 @@ const DesignPatterns = () => {
   };
 
   return (
-    <div className="flex-1 space-y-6 p-6 animate-fade-in">
-      <h1 className="text-3xl font-bold tracking-tight">
+    <div className="flex-1 w-full min-w-0 mx-auto max-w-[96rem] 3xl:max-w-[110rem] 4xl:max-w-[140rem] space-y-4 p-4 sm:space-y-6 sm:p-6 lg:p-8 animate-fade-in">
+      <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
         {exibirTexto("Padrões de Design - DPAut", "Design Patterns - DPAut")}
       </h1>
       <p className="text-muted-foreground mt-2">

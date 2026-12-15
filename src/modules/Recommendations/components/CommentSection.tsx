@@ -11,6 +11,7 @@ import { toast } from "sonner";
 import { Send, MessageSquare } from "lucide-react";
 // Import do componente de denúncia
 import { CreateReportDialog } from "@/components/reports/CreateReportDialog";
+import { useI18n } from "@/core/i18n/I18nContext";
 
 interface CommentSectionProps {
   recomendacaoId: string;
@@ -21,6 +22,9 @@ export const CommentSection = ({
   recomendacaoId,
   isAuthenticated,
 }: CommentSectionProps) => {
+  const { language } = useI18n();
+  const isPt = language === "pt-BR";
+
   const [comments, setComments] = useState<Comentario[]>([]);
   const [newComment, setNewComment] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -48,9 +52,9 @@ export const CommentSection = ({
       const { data } = await criarComentarioApi(recomendacaoId, newComment);
       setComments([data, ...comments]);
       setNewComment("");
-      toast.success("Comentário enviado!");
+      toast.success(isPt ? "Comentário enviado!" : "Comment sent!");
     } catch (error) {
-      toast.error("Erro ao enviar comentário");
+      toast.error(isPt ? "Erro ao enviar comentário" : "Error sending comment");
     } finally {
       setIsLoading(false);
     }
@@ -67,7 +71,13 @@ export const CommentSection = ({
         className="text-muted-foreground gap-2"
       >
         <MessageSquare className="h-4 w-4" />
-        {isExpanded ? "Ocultar comentários" : "Ver comentários"}
+        {isExpanded
+          ? isPt
+            ? "Ocultar comentários"
+            : "Hide comments"
+          : isPt
+            ? "Ver comentários"
+            : "View comments"}
       </Button>
 
       {isExpanded && (
@@ -77,7 +87,9 @@ export const CommentSection = ({
               <Textarea
                 value={newComment}
                 onChange={(e) => setNewComment(e.target.value)}
-                placeholder="Escreva um comentário..."
+                placeholder={
+                  isPt ? "Escreva um comentário..." : "Write a comment..."
+                }
                 className="min-h-[80px] resize-none"
               />
               <Button
@@ -90,14 +102,16 @@ export const CommentSection = ({
             </div>
           ) : (
             <p className="text-sm text-muted-foreground italic">
-              Faça login para comentar.
+              {isPt ? "Faça login para comentar." : "Log in to comment."}
             </p>
           )}
 
           <div className="space-y-4 max-h-[300px] overflow-y-auto pr-2">
             {comments.length === 0 ? (
               <p className="text-sm text-muted-foreground text-center py-4">
-                Seja o primeiro a comentar!
+                {isPt
+                  ? "Seja o primeiro a comentar!"
+                  : "Be the first to comment!"}
               </p>
             ) : (
               comments.map((comment) => (
@@ -118,7 +132,9 @@ export const CommentSection = ({
                           {comment.autorNome}
                         </span>
                         <span className="text-xs text-muted-foreground">
-                          {new Date(comment.criadoEm).toLocaleDateString()}
+                          {new Date(comment.criadoEm).toLocaleDateString(
+                            language,
+                          )}
                         </span>
                       </div>
 

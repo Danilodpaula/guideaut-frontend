@@ -34,7 +34,7 @@ export function UsersFilters({
         <CardTitle>{t("common.filter") || "Filtrar"}</CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <Input
             placeholder={t("common.search") || "Buscar"}
             value={searchTerm}

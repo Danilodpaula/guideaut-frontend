@@ -34,19 +34,19 @@ export function ReportsFilter({
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="flex flex-row gap-4 ">
-          <div className="relative">
+        <div className="flex flex-col gap-4 sm:flex-row">
+          <div className="relative w-full sm:max-w-md sm:flex-1">
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
             <Input
               placeholder={t("common.search") + "..."}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-9 w-[30vw]"
+              className="w-full pl-9"
             />
           </div>
 
           <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger>
+            <SelectTrigger className="w-full sm:w-48">
               <SelectValue placeholder={t("reports.status")} />
             </SelectTrigger>
             <SelectContent>

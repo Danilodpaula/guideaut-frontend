@@ -138,10 +138,10 @@ export default function Profile() {
   const initials = displayName ? getInitials(displayName) : "U";
 
   return (
-    <div className="flex-1 space-y-6 p-6 animate-fade-in">
+    <div className="flex-1 w-full min-w-0 mx-auto max-w-[96rem] 3xl:max-w-[110rem] 4xl:max-w-[140rem] space-y-4 p-4 sm:space-y-6 sm:p-6 lg:p-8 animate-fade-in">
       {/* Título */}
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
           {language === "pt-BR" ? "Meu Perfil" : "My Profile"}
         </h1>
         <p className="text-muted-foreground mt-2">
@@ -152,7 +152,7 @@ export default function Profile() {
       </div>
 
       {/* Perfil e dados principais */}
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="grid gap-6 lg:grid-cols-3">
         {/* Avatar e papel */}
         <Card className="md:col-span-1">
           <CardHeader>
@@ -211,7 +211,7 @@ export default function Profile() {
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid gap-4 sm:grid-cols-2">
               {/* Nome de exibição */}
               <div className="space-y-2">
                 <Label htmlFor="displayName">
@@ -309,7 +309,7 @@ export default function Profile() {
          ======================= */}
 
       <Dialog open={previewOpen} onOpenChange={setPreviewOpen}>
-        <DialogContent className="sm:max-w-[90vw] md:max-w-[960px]">
+        <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-[90vw] md:max-w-[960px]">
           <DialogHeader>
             <DialogTitle>
               {language === "pt-BR" ? "Foto do Perfil" : "Profile Picture"}

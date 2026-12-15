@@ -171,6 +171,43 @@
 }
 
 @layer base {
+  /* Evita rolagem horizontal em telas pequenas */
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* Escala tipográfica para monitores grandes: como o Tailwind usa rem,
+     aumentar a fonte raiz amplia proporcionalmente todo o layout. */
+  @media (min-width: 1920px) {
+    html {
+      font-size: 112.5%;
+    }
+  }
+  @media (min-width: 2560px) {
+    html {
+      font-size: 125%;
+    }
+  }
+  @media (min-width: 3200px) {
+    html {
+      font-size: 150%;
+    }
+  }
+  @media (min-width: 5120px) {
+    html {
+      font-size: 200%;
+    }
+  }
+
+  /* Imagens e mídia nunca ultrapassam o contêiner */
+  img,
+  video,
+  svg {
+    max-width: 100%;
+  }
+
   * {
     /* Garantimos que todas as bordas usem o token global de border */
     @apply border-border;

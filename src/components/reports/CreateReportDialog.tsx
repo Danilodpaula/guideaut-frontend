@@ -94,7 +94,7 @@ export function CreateReportDialog({
           </Button>
         )}
       </DialogTrigger>
-      <DialogContent className="sm:max-w-[425px]">
+      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-[425px]">
         <DialogHeader>
           <DialogTitle>{t("reports.createTitle")}</DialogTitle>
           <DialogDescription>

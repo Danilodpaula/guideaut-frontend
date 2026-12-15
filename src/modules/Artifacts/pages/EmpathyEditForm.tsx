@@ -77,7 +77,7 @@ const EmpathyEditForm = () => {
             {exibirTexto("Editar Mapa de Empatia", "Edit Empathy Map")}
           </h2>
           <div className="p-4 border rounded mb-4">{steps[step]}</div>
-          <div className="flex flex-row gap-[20px]">
+          <div className="flex flex-wrap gap-3 sm:gap-5">
             {step !== 0 && (
               <Button onClick={back} type="button">
                 {exibirTexto("Voltar", "Back")}

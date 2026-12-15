@@ -34,9 +34,9 @@ const ScriptsMyScripts = () => {
   }
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6 m-[50px]">
+    <div className="mx-auto w-full max-w-4xl space-y-6 p-4 sm:p-8 2xl:max-w-5xl 3xl:max-w-6xl 4xl:max-w-7xl">
       <BackToArtifactsPageButton value="4" />
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex flex-col gap-3 mb-8 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h2 className="mb-2">{exibirTexto("Meus Roteiros", "My Scripts")}</h2>
           <p className="text-slate-600">

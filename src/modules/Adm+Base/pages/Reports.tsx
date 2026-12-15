@@ -18,7 +18,7 @@ import { ReportDetailsDialog } from "../components/reports/ReportDetailsDialog";
 import { getReportsApi, updateReportStatusApi } from "@/api/reportService";
 
 export default function Reports() {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
 
   const [reports, setReports] = useState<Report[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -35,7 +35,12 @@ export default function Reports() {
       setReports(data);
     } catch (error) {
       console.error("Erro ao carregar denúncias:", error);
-      toast.error(t("common.error") || "Erro ao carregar denúncias");
+      toast.error(
+        t("common.error") ||
+          (language === "pt-BR"
+            ? "Erro ao carregar denúncias"
+            : "Error loading reports"),
+      );
     } finally {
       setIsLoading(false);
     }
@@ -80,7 +85,12 @@ export default function Reports() {
       setIsDialogOpen(false);
     } catch (error) {
       console.error("Erro ao atualizar status:", error);
-      toast.error(t("common.error") || "Erro ao atualizar status");
+      toast.error(
+        t("common.error") ||
+          (language === "pt-BR"
+            ? "Erro ao atualizar status"
+            : "Error updating status"),
+      );
     }
   };
 
@@ -90,11 +100,11 @@ export default function Reports() {
   };
 
   return (
-    <div className="flex-1 space-y-6 p-6 animate-fade-in">
+    <div className="flex-1 w-full min-w-0 mx-auto max-w-[96rem] 3xl:max-w-[110rem] 4xl:max-w-[140rem] space-y-4 p-4 sm:space-y-6 sm:p-6 lg:p-8 animate-fade-in">
       {/* Cabeçalho */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight flex items-center gap-2">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight flex items-center gap-2">
             {t("reports.title")}
           </h1>
           <p className="text-muted-foreground mt-2">{t("reports.subtitle")}</p>
@@ -105,31 +115,40 @@ export default function Reports() {
           className="text-sm text-primary hover:underline"
           disabled={isLoading}
         >
-          Atualizar lista
+          {language === "pt-BR" ? "Atualizar lista" : "Refresh list"}
         </button>
       </div>
 
       {/* Abas de Navegação por Tipo */}
       <Tabs defaultValue="ALL" className="w-full" onValueChange={setTypeFilter}>
-        <TabsList className="grid w-full grid-cols-4 max-w-[600px]">
-          <TabsTrigger value="ALL" className="flex items-center gap-2">
+        <TabsList className="grid h-auto w-full max-w-[600px] grid-cols-2 sm:grid-cols-4">
+          <TabsTrigger
+            value="ALL"
+            className="flex items-center gap-1 text-xs sm:gap-2 sm:text-sm"
+          >
             <LayoutList className="h-4 w-4" />
-            Todas
+            {language === "pt-BR" ? "Todas" : "All"}
           </TabsTrigger>
           <TabsTrigger
             value="RECOMMENDATION"
-            className="flex items-center gap-2"
+            className="flex items-center gap-1 text-xs sm:gap-2 sm:text-sm"
           >
             <FileText className="h-4 w-4" />
-            Recomendações
+            {language === "pt-BR" ? "Recomendações" : "Recommendations"}
           </TabsTrigger>
-          <TabsTrigger value="USER" className="flex items-center gap-2">
+          <TabsTrigger
+            value="USER"
+            className="flex items-center gap-1 text-xs sm:gap-2 sm:text-sm"
+          >
             <User className="h-4 w-4" />
-            Usuários
+            {language === "pt-BR" ? "Usuários" : "Users"}
           </TabsTrigger>
-          <TabsTrigger value="COMMENT" className="flex items-center gap-2">
+          <TabsTrigger
+            value="COMMENT"
+            className="flex items-center gap-1 text-xs sm:gap-2 sm:text-sm"
+          >
             <MessageSquare className="h-4 w-4" />
-            Comentários
+            {language === "pt-BR" ? "Comentários" : "Comments"}
           </TabsTrigger>
         </TabsList>
 

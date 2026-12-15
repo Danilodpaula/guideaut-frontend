@@ -75,7 +75,7 @@ const PersonaCreateForm = () => {
   const back = () => setStep((s) => Math.max(s - 1, 0));
 
   return (
-    <div className="mx-auto p-4 max-w-6xl max-h-6xl">
+    <div className="mx-auto w-full p-2 sm:p-4 max-w-6xl 2xl:max-w-7xl 3xl:max-w-[90rem] 4xl:max-w-[110rem]">
       <BackToArtifactsPageButton value="1" />
       <FormProvider {...formMethods}>
         <form
@@ -86,7 +86,7 @@ const PersonaCreateForm = () => {
             {exibirTexto("Criar Persona", "Create Persona")}
           </h2>
           <div className="p-4 border rounded mb-4">{steps[step]}</div>
-          <div className="flex flex-row gap-[20px]">
+          <div className="flex flex-wrap gap-3 sm:gap-5">
             {step !== 0 && (
               <Button onClick={back} type="button">
                 {exibirTexto("Voltar", "Back")}

@@ -67,7 +67,7 @@ export function CategoriesTable({
                 <FolderTree className="h-4 w-4 text-muted-foreground" />
                 {category.nome}
               </TableCell>
-              <TableCell className="text-muted-foreground max-w-[300px] truncate">
+              <TableCell className="text-muted-foreground max-w-[160px] truncate sm:max-w-[300px] xl:max-w-[480px]">
                 {category.descricao || "-"}
               </TableCell>
               <TableCell>

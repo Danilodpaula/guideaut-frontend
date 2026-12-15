@@ -43,6 +43,30 @@ export const translations = {
       artifacts: "Artefatos",
       developers: "Desenvolvedores",
     },
+    home: {
+      welcomeBack: "Bem-vindo de volta",
+      welcomeGuest:
+        "Bem-vindo ao GuideAut - Repositório colaborativo para design de interfaces acessíveis",
+      exploreTitle: "Explore a plataforma",
+      exploreDescription:
+        "Você está navegando como visitante. Explore livremente o conteúdo público da plataforma. Para postar recomendações e acessar recursos exclusivos, faça login ou cadastre-se.",
+      aboutTitle: "O GuideAut",
+      aboutDescriptionBefore:
+        "GuideAut foi concebido para fornecer suporte tecnológico ao",
+      aboutDescriptionAfter:
+        ", um processo para apoiar o desenvolvimento de interfaces de aplicativos para pessoas autistas. Contém propriedades de sistema colaborativo, recomendações de design para interfaces gráficas mais acessíveis e inclusivas, bem como características específicas de perfis autistas para promover empatia entre autistas e equipes de desenvolvimento — utilizando artefatos e padrões definidos pelo ProAut.",
+      accessibilityFeaturesTitle: "Recursos de Acessibilidade",
+      accessibilityFeature1: "Tema claro e escuro",
+      accessibilityFeature2: "Ajuste de tamanho de fonte",
+      accessibilityFeature3: "Redução de animações",
+      accessibilityFeature4: "Alto contraste",
+      featuresTitle: "Funcionalidades",
+      feature1: "Tutorial do ProAut",
+      feature2: "Artefatos do ProAut",
+      feature3: "Padrões de Design DPAut",
+      feature4: "Busca por Recomendações",
+      feature5: "Sistema colaborativo",
+    },
     auth: {
       login: "Entrar",
       signup: "Cadastrar",
@@ -292,6 +316,30 @@ export const translations = {
       patterns: "Design Patterns",
       artifacts: "Artifacts",
       developers: "Developers",
+    },
+    home: {
+      welcomeBack: "Welcome back",
+      welcomeGuest:
+        "Welcome to GuideAut - Collaborative repository for accessible interface design",
+      exploreTitle: "Explore the platform",
+      exploreDescription:
+        "You are browsing as a guest. Freely explore the platform's public content. To post recommendations and access exclusive features, log in or sign up.",
+      aboutTitle: "About GuideAut",
+      aboutDescriptionBefore:
+        "GuideAut was designed to provide technological support to",
+      aboutDescriptionAfter:
+        ", a process to support the development of application interfaces for autistic people. It contains collaborative system properties, design recommendations for more accessible and inclusive graphical interfaces, as well as specific characteristics of autistic profiles to promote empathy between autistic people and development teams — using artifacts and patterns defined by ProAut.",
+      accessibilityFeaturesTitle: "Accessibility Features",
+      accessibilityFeature1: "Light and dark theme",
+      accessibilityFeature2: "Font size adjustment",
+      accessibilityFeature3: "Reduced motion",
+      accessibilityFeature4: "High contrast",
+      featuresTitle: "Features",
+      feature1: "ProAut Tutorial",
+      feature2: "ProAut Artifacts",
+      feature3: "DPAut Design Patterns",
+      feature4: "Recommendation Search",
+      feature5: "Collaborative system",
     },
     auth: {
       login: "Login",

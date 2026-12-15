@@ -16,6 +16,7 @@ import { StarRatingInput } from "./StarRatingInput";
 import { RecommendationUi } from "../hooks/useRecommendations";
 import { CommentSection } from "./CommentSection";
 import { CreateReportDialog } from "@/components/reports/CreateReportDialog";
+import { useI18n } from "@/core/i18n/I18nContext";
 
 interface RecommendationCardProps {
   rec: RecommendationUi;
@@ -38,13 +39,16 @@ export const RecommendationCard: React.FC<RecommendationCardProps> = ({
   getCategoryIcon,
   getCategoryLabel,
 }) => {
+  const { language } = useI18n();
+  const isPt = language === "pt-BR";
+
   const media =
     rec.totalAvaliacoes > 0 ? rec.somaNotas / rec.totalAvaliacoes : 0;
 
   return (
     <Card key={rec.id} className="flex flex-col">
       <CardHeader>
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:gap-4">
           <div className="space-y-2 flex-1">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div className="flex items-center gap-2">
@@ -81,7 +85,7 @@ export const RecommendationCard: React.FC<RecommendationCardProps> = ({
                 onClick={() => onEdit(rec)}
               >
                 <Pencil className="h-4 w-4" />
-                <span className="sr-only">Editar</span>
+                <span className="sr-only">{isPt ? "Editar" : "Edit"}</span>
               </Button>
               <Button
                 variant="ghost"
@@ -90,7 +94,7 @@ export const RecommendationCard: React.FC<RecommendationCardProps> = ({
                 onClick={() => onDelete(rec.id)}
               >
                 <Trash2 className="h-4 w-4" />
-                <span className="sr-only">Deletar</span>
+                <span className="sr-only">{isPt ? "Deletar" : "Delete"}</span>
               </Button>
             </div>
           )}
@@ -100,11 +104,13 @@ export const RecommendationCard: React.FC<RecommendationCardProps> = ({
       <CardContent className="flex-1 space-y-3">
         <CardDescription className="text-base">{rec.descricao}</CardDescription>
         <p className="text-sm text-muted-foreground pt-2">
-          <strong>Justificativa:</strong> {rec.justificativa}
+          <strong>{isPt ? "Justificativa:" : "Justification:"}</strong>{" "}
+          {rec.justificativa}
         </p>
         {rec.referencia && (
           <p className="text-sm text-muted-foreground pt-2">
-            <strong>Referência:</strong> {rec.referencia}
+            <strong>{isPt ? "Referência:" : "Reference:"}</strong>{" "}
+            {rec.referencia}
           </p>
         )}
       </CardContent>

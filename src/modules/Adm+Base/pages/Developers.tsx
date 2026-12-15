@@ -37,10 +37,10 @@ export default function Developers() {
   }
 
   return (
-    <div className="flex-1 space-y-6 p-6 animate-fade-in">
+    <div className="flex-1 w-full min-w-0 mx-auto max-w-[96rem] 3xl:max-w-[110rem] 4xl:max-w-[140rem] space-y-4 p-4 sm:space-y-6 sm:p-6 lg:p-8 animate-fade-in">
       {/* Cabeçalho da página */}
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
           {language === "pt-BR" ? "Desenvolvedores" : "Developers"}
         </h1>
         <p className="text-muted-foreground mt-2">
@@ -62,7 +62,7 @@ export default function Developers() {
             : "No developers found."}
         </p>
       ) : (
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 3xl:grid-cols-5 4xl:grid-cols-6">
           {developers.map((dev) => {
             const displayName = dev.name || dev.login;
             const initials = getInitials(displayName);

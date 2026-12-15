@@ -11,9 +11,9 @@ const Artifacts = () => {
   const defaultValue = value ? value : "1";
 
   return (
-    <div className="flex-1 space-y-6 p-6 animate-fade-in">
+    <div className="flex-1 w-full min-w-0 mx-auto max-w-[96rem] 3xl:max-w-[110rem] 4xl:max-w-[140rem] space-y-4 p-4 sm:space-y-6 sm:p-6 lg:p-8 animate-fade-in">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
           {exibirTexto("Artefatos do ProAut", "ProAut Artifacts")}
         </h1>
         <p className="text-muted-foreground mt-2">
@@ -37,7 +37,7 @@ const Artifacts = () => {
           const ComponentHome = artifact.home;
           return (
             <TabsContent key={artifact.id} value={String(artifact.id)} asChild>
-              <div className="max-w-3xl mx-auto mt-[25px]">
+              <div className="w-full max-w-3xl 2xl:max-w-4xl 3xl:max-w-5xl 4xl:max-w-6xl mx-auto mt-4 sm:mt-6">
                 {artifact.id < 3 && (
                   <Button
                     onClick={() => navigate(`/${artifact.path}/create`)}

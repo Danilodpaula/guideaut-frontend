@@ -23,15 +23,16 @@ import { Textarea } from "@/components/ui/textarea";
 import { Recomendacao } from "@/api/types/recomendacaoTypes";
 import { CategoriaRecomendacaoDTO } from "@/api/types/categoriaRecomendacaoTypes";
 import { Plus } from "lucide-react";
+import { useI18n } from "@/core/i18n/I18nContext";
 
-// Constante com as categorias padrão (Enum)
+// Constante com as categorias padrão (Enum) - labels bilíngues
 export const DEFAULT_CATEGORIES = [
-  { value: "NAVIGATION", label: "Navegação" },
-  { value: "INTERACTION", label: "Interação" },
-  { value: "VISUAL", label: "Visual" },
-  { value: "CONTENT", label: "Conteúdo" },
-  { value: "FEEDBACK", label: "Feedback" },
-  { value: "GENERAL", label: "Geral" },
+  { value: "NAVIGATION", label: "Navegação", labelEn: "Navigation" },
+  { value: "INTERACTION", label: "Interação", labelEn: "Interaction" },
+  { value: "VISUAL", label: "Visual", labelEn: "Visual" },
+  { value: "CONTENT", label: "Conteúdo", labelEn: "Content" },
+  { value: "FEEDBACK", label: "Feedback", labelEn: "Feedback" },
+  { value: "GENERAL", label: "Geral", labelEn: "General" },
 ];
 
 interface FormData {
@@ -63,29 +64,42 @@ export const RecommendationFormDialog: React.FC<
   editingRec,
   categories,
 }) => {
+  const { language } = useI18n();
+  const isPt = language === "pt-BR";
+
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
       <DialogTrigger asChild>
         <Button>
           <Plus className="mr-2 h-4 w-4" />
-          Nova Recomendação
+          {isPt ? "Nova Recomendação" : "New Recommendation"}
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="w-[calc(100vw-2rem)] max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>
-            {editingRec ? "Editar Recomendação" : "Nova Recomendação"}
+            {editingRec
+              ? isPt
+                ? "Editar Recomendação"
+                : "Edit Recommendation"
+              : isPt
+                ? "Nova Recomendação"
+                : "New Recommendation"}
           </DialogTitle>
           <DialogDescription>
             {editingRec
-              ? "Atualize os detalhes desta recomendação."
-              : "Compartilhe sua recomendação com a comunidade."}
+              ? isPt
+                ? "Atualize os detalhes desta recomendação."
+                : "Update the details of this recommendation."
+              : isPt
+                ? "Compartilhe sua recomendação com a comunidade."
+                : "Share your recommendation with the community."}
           </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={onSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="title">Título</Label>
+            <Label htmlFor="title">{isPt ? "Título" : "Title"}</Label>
             <Input
               id="title"
               value={formData.title}
@@ -93,11 +107,17 @@ export const RecommendationFormDialog: React.FC<
                 setFormData({ ...formData, title: e.target.value })
               }
               required
-              placeholder="Insira um título para essa recomendação"
+              placeholder={
+                isPt
+                  ? "Insira um título para essa recomendação"
+                  : "Enter a title for this recommendation"
+              }
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="description">Descrição</Label>
+            <Label htmlFor="description">
+              {isPt ? "Descrição" : "Description"}
+            </Label>
             <Textarea
               id="description"
               value={formData.description}
@@ -107,11 +127,17 @@ export const RecommendationFormDialog: React.FC<
               rows={4}
               required
               className="resize-none"
-              placeholder="Descreva sobre essa recomendação"
+              placeholder={
+                isPt
+                  ? "Descreva sobre essa recomendação"
+                  : "Describe this recommendation"
+              }
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="justificativa">Justificativa</Label>
+            <Label htmlFor="justificativa">
+              {isPt ? "Justificativa" : "Justification"}
+            </Label>
             <Textarea
               id="justificativa"
               value={formData.justificativa}
@@ -120,12 +146,16 @@ export const RecommendationFormDialog: React.FC<
               }
               rows={3}
               required
-              placeholder="Por que esta recomendação é importante?"
+              placeholder={
+                isPt
+                  ? "Por que esta recomendação é importante?"
+                  : "Why is this recommendation important?"
+              }
               className="resize-none"
             />
           </div>
           <div className="space-y-2">
-            <Label>Categoria</Label>
+            <Label>{isPt ? "Categoria" : "Category"}</Label>
             <Select
               value={formData.category}
               onValueChange={(value) =>
@@ -134,21 +164,27 @@ export const RecommendationFormDialog: React.FC<
               required
             >
               <SelectTrigger>
-                <SelectValue placeholder="Selecione..." />
+                <SelectValue
+                  placeholder={isPt ? "Selecione..." : "Select..."}
+                />
               </SelectTrigger>
               <SelectContent>
                 <SelectGroup>
-                  <SelectLabel>Categorias Padrão</SelectLabel>
+                  <SelectLabel>
+                    {isPt ? "Categorias Padrão" : "Default Categories"}
+                  </SelectLabel>
                   {DEFAULT_CATEGORIES.map((cat) => (
                     <SelectItem key={cat.value} value={cat.value}>
-                      {cat.label}
+                      {isPt ? cat.label : cat.labelEn}
                     </SelectItem>
                   ))}
                 </SelectGroup>
 
                 {categories.length > 0 && (
                   <SelectGroup>
-                    <SelectLabel>Outras Categorias</SelectLabel>
+                    <SelectLabel>
+                      {isPt ? "Outras Categorias" : "Other Categories"}
+                    </SelectLabel>
                     {categories.map(
                       (cat) =>
                         // Evita duplicidade se o nome for igual a um padrão
@@ -166,13 +202,19 @@ export const RecommendationFormDialog: React.FC<
             </Select>
           </div>
           <div className="space-y-2">
-            <Label>Referência (opcional)</Label>
+            <Label>
+              {isPt ? "Referência (opcional)" : "Reference (optional)"}
+            </Label>
             <Input
               value={formData.referencia}
               onChange={(e) =>
                 setFormData({ ...formData, referencia: e.target.value })
               }
-              placeholder="Ex: Artigo científico, especialista..."
+              placeholder={
+                isPt
+                  ? "Ex: Artigo científico, especialista..."
+                  : "E.g.: Scientific article, specialist..."
+              }
             />
           </div>
           <div className="flex justify-end gap-2">
@@ -181,10 +223,16 @@ export const RecommendationFormDialog: React.FC<
               variant="outline"
               onClick={() => onOpenChange(false)}
             >
-              Cancelar
+              {isPt ? "Cancelar" : "Cancel"}
             </Button>
             <Button type="submit">
-              {editingRec ? "Salvar Alterações" : "Publicar"}
+              {editingRec
+                ? isPt
+                  ? "Salvar Alterações"
+                  : "Save Changes"
+                : isPt
+                  ? "Publicar"
+                  : "Publish"}
             </Button>
           </div>
         </form>

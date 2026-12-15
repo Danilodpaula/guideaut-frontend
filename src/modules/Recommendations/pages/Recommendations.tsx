@@ -44,7 +44,7 @@ const getCategoryLabel = (category: string) => {
 };
 
 export default function Recommendations() {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
   const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
 
@@ -72,14 +72,16 @@ export default function Recommendations() {
   } = useRecommendations(searchTerm, categoryFilter);
 
   return (
-    <div className="flex-1 space-y-6 p-6">
+    <div className="flex-1 w-full min-w-0 mx-auto max-w-[96rem] 3xl:max-w-[110rem] 4xl:max-w-[140rem] space-y-4 p-4 sm:space-y-6 sm:p-6 lg:p-8">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
             {t("nav.recommendations")}
           </h1>
           <p className="text-muted-foreground mt-2">
-            Explore e compartilhe recomendações de design acessível
+            {language === "pt-BR"
+              ? "Explore e compartilhe recomendações de design acessível"
+              : "Explore and share accessible design recommendations"}
           </p>
         </div>
 
@@ -95,7 +97,7 @@ export default function Recommendations() {
           />
         ) : (
           <Button onClick={() => navigate("/login")} variant="outline">
-            Fazer Login
+            {language === "pt-BR" ? "Fazer Login" : "Log In"}
           </Button>
         )}
       </div>
@@ -110,13 +112,15 @@ export default function Recommendations() {
 
       {isLoading ? (
         <div className="text-center py-12">
-          <p className="text-muted-foreground">Carregando...</p>
+          <p className="text-muted-foreground">{t("common.loading")}</p>
         </div>
       ) : filteredRecommendations.length === 0 ? (
         <Card>
           <CardContent className="py-12 text-center">
             <p className="text-muted-foreground">
-              Nenhuma recomendação encontrada.
+              {language === "pt-BR"
+                ? "Nenhuma recomendação encontrada."
+                : "No recommendations found."}
             </p>
           </CardContent>
         </Card>
@@ -141,21 +145,24 @@ export default function Recommendations() {
       <AlertDialog open={isDeleteAlertOpen} onOpenChange={setIsDeleteAlertOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Você tem certeza?</AlertDialogTitle>
+            <AlertDialogTitle>
+              {language === "pt-BR" ? "Você tem certeza?" : "Are you sure?"}
+            </AlertDialogTitle>
             <AlertDialogDescription>
-              Esta ação não pode ser desfeita. Isso irá deletar permanentemente
-              a recomendação.
+              {language === "pt-BR"
+                ? "Esta ação não pode ser desfeita. Isso irá deletar permanentemente a recomendação."
+                : "This action cannot be undone. This will permanently delete the recommendation."}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel onClick={() => setDeletingRecId(null)}>
-              Cancelar
+              {t("common.cancel")}
             </AlertDialogCancel>
             <AlertDialogAction
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               onClick={handleDeleteConfirm}
             >
-              Sim, deletar
+              {language === "pt-BR" ? "Sim, deletar" : "Yes, delete"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

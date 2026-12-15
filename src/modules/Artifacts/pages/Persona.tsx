@@ -43,8 +43,8 @@ const Persona = () => {
     const lang = languages.find((l) => l.id === data.language);
 
     return (
-      <div className="grid grid-rows-6 grid-cols-6 gap-5">
-        <div className="col-start-1 col-end-3 row-start-1 row-end-4 border-2 border-primary p-5 rounded">
+      <div className="grid grid-cols-1 gap-3 md:grid-rows-6 md:grid-cols-6 md:gap-5">
+        <div className="md:col-start-1 md:col-end-3 md:row-start-1 md:row-end-4 border-2 border-primary p-5 rounded">
           <h2 className="font-bold">
             {exibirTexto("Atividades que Acalmam", "Calming Activities")}:
           </h2>
@@ -56,7 +56,7 @@ const Persona = () => {
             );
           })}
         </div>
-        <div className="col-start-3 col-end-5 row-start-1 row-end-3 border-2 border-primary p-5 rounded">
+        <div className="md:col-start-3 md:col-end-5 md:row-start-1 md:row-end-3 border-2 border-primary p-5 rounded">
           <h2 className="font-bold">
             {exibirTexto("Aspectos Sociais", "Social Aspects")}:
           </h2>
@@ -68,7 +68,7 @@ const Persona = () => {
             );
           })}
         </div>
-        <div className="col-start-5 col-end-7 row-start-1 row-end-4 border-2 border-primary p-5 rounded">
+        <div className="md:col-start-5 md:col-end-7 md:row-start-1 md:row-end-4 border-2 border-primary p-5 rounded">
           <h2 className="font-bold mb-5">
             {exibirTexto("Características Gerais", "General Characteristics")}:
           </h2>
@@ -88,7 +88,7 @@ const Persona = () => {
             behaviorList={data.behavior}
           />
         </div>
-        <div className="col-start-3 col-end-5 row-start-3 row-end-5 border-2 border-primary p-5 rounded">
+        <div className="md:col-start-3 md:col-end-5 md:row-start-3 md:row-end-5 border-2 border-primary p-5 rounded">
           <div className="flex flex-col items-center justify-center gap-3">
             <CircleUserRound className="w-52 h-52" />
             <div className="flex flex-col items-center justify-center">
@@ -103,7 +103,7 @@ const Persona = () => {
             </div>
           </div>
         </div>
-        <div className="col-start-1 col-end-3 row-start-4 row-end-7 border-2 border-primary p-5 rounded">
+        <div className="md:col-start-1 md:col-end-3 md:row-start-4 md:row-end-7 border-2 border-primary p-5 rounded">
           <h2 className="font-bold">
             {exibirTexto("Atividades que Estressam", "Stressful Activities")}:
           </h2>
@@ -115,7 +115,7 @@ const Persona = () => {
             );
           })}
         </div>
-        <div className="col-start-3 col-end-5 row-start-5 row-end-7 border-2 border-primary p-5 rounded">
+        <div className="md:col-start-3 md:col-end-5 md:row-start-5 md:row-end-7 border-2 border-primary p-5 rounded">
           <h2 className="font-bold">
             {exibirTexto("Estereótipos ou Manias", "Stereotypes or Quirks")}:
           </h2>
@@ -127,7 +127,7 @@ const Persona = () => {
             );
           })}
         </div>
-        <div className="col-start-5 col-end-7 row-start-4 row-end-7 border-2 border-primary p-5 rounded">
+        <div className="md:col-start-5 md:col-end-7 md:row-start-4 md:row-end-7 border-2 border-primary p-5 rounded">
           <h2 className="font-bold">
             {exibirTexto("Aspectos de Software", "Software Aspects")}:
           </h2>
@@ -149,7 +149,7 @@ const Persona = () => {
     const lang = languages.find((l) => l.id === data.language);
 
     return (
-      <div className="grid grid-rows-1 grid-cols-3 gap-5">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-5">
         <div className="border-2 border-primary p-5 rounded">
           <h2 className="font-bold mb-5">
             {exibirTexto("Características Gerais", "General Characteristics")}:
@@ -194,7 +194,7 @@ const Persona = () => {
   };
 
   return (
-    <div className="max-w-6xl max-h-6xl mx-auto m-[30px]">
+    <div className="mx-auto w-full max-w-6xl 2xl:max-w-7xl 3xl:max-w-[90rem] 4xl:max-w-[110rem] p-3 sm:p-6">
       <BackToArtifactsPageButton value="1" />
       <Card className="flex flex-col mt-[20px]" ref={contentRef}>
         <CardHeader></CardHeader>

@@ -167,10 +167,12 @@ export default function Help() {
     .filter((category) => category.questions.length > 0);
 
   return (
-    <div className="flex-1 space-y-6 p-6 animate-fade-in">
+    <div className="flex-1 min-w-0 space-y-4 p-4 sm:space-y-6 sm:p-6 lg:p-8 animate-fade-in">
       {/* Cabeçalho da página */}
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">{t("nav.help")}</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
+          {t("nav.help")}
+        </h1>
         <p className="text-muted-foreground mt-2">
           {language === "pt-BR"
             ? "Encontre respostas para as perguntas mais comuns"

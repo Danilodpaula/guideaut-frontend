@@ -31,6 +31,7 @@ export function CategoryDialog({
   onSave,
 }: CategoryDialogProps) {
   const { language } = useI18n();
+  const isPt = language === "pt-BR";
   const [isSaving, setIsSaving] = useState(false);
 
   const [nome, setNome] = useState("");
@@ -47,9 +48,7 @@ export function CategoryDialog({
 
   const handleSubmit = async () => {
     if (!nome.trim()) {
-      toast.error(
-        language === "pt-BR" ? "O nome é obrigatório" : "Name is required",
-      );
+      toast.error(isPt ? "O nome é obrigatório" : "Name is required");
       return;
     }
 
@@ -75,15 +74,15 @@ export function CategoryDialog({
         <DialogHeader>
           <DialogTitle>
             {category
-              ? language === "pt-BR"
+              ? isPt
                 ? "Editar Categoria"
                 : "Edit Category"
-              : language === "pt-BR"
+              : isPt
                 ? "Nova Categoria"
                 : "New Category"}
           </DialogTitle>
           <DialogDescription>
-            {language === "pt-BR"
+            {isPt
               ? "Defina o nome e a descrição da categoria."
               : "Define the category name and description."}
           </DialogDescription>
@@ -91,26 +90,32 @@ export function CategoryDialog({
 
         <div className="space-y-4 py-4">
           <div className="space-y-2">
-            <Label htmlFor="cat-name">
-              {language === "pt-BR" ? "Nome" : "Name"}
-            </Label>
+            <Label htmlFor="cat-name">{isPt ? "Nome" : "Name"}</Label>
             <Input
               id="cat-name"
               value={nome}
               onChange={(e) => setNome(e.target.value)}
-              placeholder="Ex: Acessibilidade Visual"
+              placeholder={
+                isPt
+                  ? "Ex: Acessibilidade Visual"
+                  : "E.g.: Visual Accessibility"
+              }
             />
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="cat-desc">
-              {language === "pt-BR" ? "Descrição" : "Description"}
+              {isPt ? "Descrição" : "Description"}
             </Label>
             <Textarea
               id="cat-desc"
               value={descricao}
               onChange={(e) => setDescricao(e.target.value)}
-              placeholder="..."
+              placeholder={
+                isPt
+                  ? "Descreva brevemente esta categoria..."
+                  : "Briefly describe this category..."
+              }
               rows={3}
               className="resize-none"
             />
@@ -123,7 +128,7 @@ export function CategoryDialog({
               onCheckedChange={setAtivo}
             />
             <Label htmlFor="cat-active">
-              {language === "pt-BR" ? "Categoria Ativa" : "Active Category"}
+              {isPt ? "Categoria Ativa" : "Active Category"}
             </Label>
           </div>
         </div>
@@ -134,11 +139,11 @@ export function CategoryDialog({
             onClick={() => onOpenChange(false)}
             disabled={isSaving}
           >
-            {language === "pt-BR" ? "Cancelar" : "Cancel"}
+            {isPt ? "Cancelar" : "Cancel"}
           </Button>
           <Button onClick={handleSubmit} disabled={!nome.trim() || isSaving}>
             {isSaving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            {language === "pt-BR" ? "Salvar" : "Save"}
+            {isPt ? "Salvar" : "Save"}
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -4,6 +4,7 @@
 
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import { useI18n } from "@/core/i18n/I18nContext";
 
 /**
  * 🚫 Componente de Página Não Encontrada (404)
@@ -11,6 +12,7 @@ import { useEffect } from "react";
  */
 const NotFound = () => {
   const location = useLocation();
+  const { language } = useI18n();
 
   // Loga no console a rota inexistente acessada (útil para debug ou monitoramento)
   useEffect(() => {
@@ -25,13 +27,17 @@ const NotFound = () => {
       <div className="text-center space-y-4">
         <h1 className="text-6xl font-bold text-primary">404</h1>
         <p className="text-xl text-muted-foreground">
-          Oops! Página não encontrada
+          {language === "pt-BR"
+            ? "Oops! Página não encontrada"
+            : "Oops! Page not found"}
         </p>
         <a
           href="/"
           className="text-primary underline hover:text-primary/80 transition-colors"
         >
-          Voltar para a página inicial
+          {language === "pt-BR"
+            ? "Voltar para a página inicial"
+            : "Back to home"}
         </a>
       </div>
     </div>

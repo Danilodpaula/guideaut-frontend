@@ -102,7 +102,7 @@ const PersonaEditForm = () => {
 
   if (data) {
     return (
-      <div className="mx-auto p-4 max-w-[1000px]">
+      <div className="mx-auto w-full p-2 sm:p-4 max-w-[1000px] 2xl:max-w-[1200px] 3xl:max-w-[80rem]">
         <BackToArtifactsPageButton value="1" />
         <FormProvider {...formMethods}>
           <form
@@ -113,7 +113,7 @@ const PersonaEditForm = () => {
               {exibirTexto("Editar Persona", "Edit Persona")}
             </h2>
             <div className="p-4 border rounded mb-4">{steps[step]}</div>
-            <div className="flex flex-row gap-[20px]">
+            <div className="flex flex-wrap gap-3 sm:gap-5">
               {step !== 0 && (
                 <Button onClick={back} type="button">
                   {exibirTexto("Voltar", "Back")}

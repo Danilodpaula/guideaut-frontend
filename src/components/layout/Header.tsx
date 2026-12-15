@@ -39,24 +39,24 @@ export const Header = () => {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="flex h-16 items-center px-4 gap-4">
+      <div className="mx-auto flex h-14 w-full max-w-[96rem] 3xl:max-w-[110rem] 4xl:max-w-[140rem] items-center gap-2 px-3 sm:h-16 sm:gap-4 sm:px-4 lg:px-6">
         {/* Botão para abrir/fechar a Sidebar */}
         <SidebarTrigger />
 
         {/* Logo + nome do app */}
-        <div className="flex items-center gap-2 flex-1">
+        <div className="flex min-w-0 flex-1 items-center gap-2">
           <img
             src={GuideAutLogo}
             alt="GuideAut logo"
-            className="h-8 w-8 object-contain"
+            className="h-7 w-7 shrink-0 object-contain sm:h-8 sm:w-8"
           />
-          <h1 className="text-xl font-bold text-primary tracking-tight">
+          <h1 className="truncate text-lg font-bold tracking-tight text-primary sm:text-xl">
             GuideAut
           </h1>
         </div>
 
         {/* Ações do cabeçalho */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           {/* 🌐 Seletor de idioma */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -134,7 +134,7 @@ export const Header = () => {
             </DropdownMenu>
           ) : (
             <Button onClick={() => navigate("/login")} variant="default">
-              Entrar
+              {t("auth.login")}
             </Button>
           )}
         </div>

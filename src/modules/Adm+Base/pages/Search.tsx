@@ -161,10 +161,12 @@ export default function Search() {
   };
 
   return (
-    <div className="flex-1 space-y-6 p-6 animate-fade-in">
+    <div className="flex-1 w-full min-w-0 mx-auto max-w-[96rem] 3xl:max-w-[110rem] 4xl:max-w-[140rem] space-y-4 p-4 sm:space-y-6 sm:p-6 lg:p-8 animate-fade-in">
       {/* Cabeçalho da página */}
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">{t("nav.search")}</h1>
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
+          {t("nav.search")}
+        </h1>
         <p className="text-muted-foreground mt-2">
           {language === "pt-BR"
             ? "Busque páginas, usuários, categorias e mais"

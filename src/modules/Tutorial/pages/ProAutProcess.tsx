@@ -505,10 +505,10 @@ export default function ProAutProcess() {
         )}
       </button>
 
-      <div className="flex-1 space-y-6 p-6 animate-fade-in order-1 lg:order-1">
+      <div className="flex-1 min-w-0 space-y-4 p-4 sm:space-y-6 sm:p-6 lg:p-8 animate-fade-in order-1 lg:order-1">
         {/* Cabeçalho da página */}
         <div className="space-y-4">
-          <h1 className="text-3xl font-bold tracking-tight dark:text-white">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight dark:text-white">
             {language === "pt-BR" ? "Visão geral do ProAut" : "ProAut Overview"}
           </h1>
 
@@ -547,7 +547,7 @@ export default function ProAutProcess() {
         {/* Fases do processo */}
         <div className="grid gap-6">
           <section id="proaut-phases" className="space-y-12 scroll-m-20 pt-6">
-            <h2 className="text-3xl font-bold tracking-tight border-b pb-2 dark:text-white dark:border-gray-700">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight border-b pb-2 dark:text-white dark:border-gray-700">
               {language === "pt-BR" ? "Fases do Processo" : "Process Phases"}
             </h2>
 
@@ -622,7 +622,7 @@ export default function ProAutProcess() {
 
             {/* Fluxograma ProAut*/}
             <div className="relative">
-              <div className="max-w-4xl lg:max-w-6xl mx-auto">
+              <div className="max-w-4xl lg:max-w-6xl 2xl:max-w-7xl 3xl:max-w-[90rem] 4xl:max-w-[110rem] mx-auto">
                 <img
                   src={
                     language === "pt-BR"
@@ -673,7 +673,7 @@ export default function ProAutProcess() {
                       <Icon className="h-6 w-6 text-white/90" />
                     </div>
                     <div className="flex-1">
-                      <h3 className="text-3xl font-bold leading-none tracking-tight pt-1 dark:text-white">
+                      <h3 className="text-2xl sm:text-3xl font-bold leading-none tracking-tight pt-1 dark:text-white">
                         {phase.name}
                       </h3>
                     </div>
@@ -691,7 +691,7 @@ export default function ProAutProcess() {
           <div className="pt-4 pb-8">
             <button
               onClick={() => navigate("/imersion-phase")}
-              className="group w-full relative overflow-hidden rounded-xl bg-blue-600 hover:bg-blue-700 text-white p-6 shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex items-center justify-between"
+              className="group w-full relative overflow-hidden rounded-xl bg-blue-600 hover:bg-blue-700 text-white p-4 sm:p-6 shadow-lg transition-all duration-300 hover:shadow-xl hover:-translate-y-1 flex items-center justify-between"
             >
               <div className="relative z-10 flex flex-col items-start gap-1">
                 <span className="text-blue-100 text-sm font-medium uppercase tracking-wider">
@@ -725,7 +725,7 @@ export default function ProAutProcess() {
 
       {/* Tabela de Conteúdos */}
       <div
-        className={`${tocOpen ? "fixed" : "hidden"} w-[100vw] max-h-[80vh] z-[1000] lg:z-0 lg:relative lg:w-80 lg:block lg:order-2 lg:sticky lg:top-40 lg:self-start lg:max-h-[calc(100vh-5rem)] overflow-y-auto flex-shrink-0 p-6`}
+        className={`${tocOpen ? "fixed" : "hidden"} w-[100vw] max-h-[80vh] z-[1000] lg:z-0 lg:relative lg:w-80 lg:block lg:order-2 lg:sticky lg:top-40 lg:self-start lg:max-h-[calc(100vh-5rem)] overflow-y-auto flex-shrink-0 p-4 sm:p-6`}
       >
         <Card className="border-l-4 border-l-blue-500">
           <CardHeader className="pb-3">

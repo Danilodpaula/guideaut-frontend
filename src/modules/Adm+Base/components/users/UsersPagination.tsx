@@ -37,7 +37,7 @@ export function UsersPagination({
   const { t } = useI18n();
 
   return (
-    <div className="flex items-center justify-between">
+    <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div className="text-sm text-muted-foreground">
         {/* 
         Mantendo o comportamento original (comentado):
@@ -52,7 +52,7 @@ export function UsersPagination({
         */}
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <Select
           value={String(size)}
           onValueChange={(v) => onChangeSize(Number(v))}

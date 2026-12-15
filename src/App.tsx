@@ -64,9 +64,9 @@ const AppLayout = () => (
   <SidebarProvider>
     <div className="flex min-h-screen w-full">
       <AppSidebar />
-      <div className="flex-1 flex flex-col w-full">
+      <div className="flex min-w-0 flex-1 flex-col w-full">
         <Header />
-        <main className="flex-1">
+        <main className="flex-1 min-w-0 overflow-x-hidden">
           <Routes>
             {/* Rotas gerais */}
             <Route index element={<Index />} />

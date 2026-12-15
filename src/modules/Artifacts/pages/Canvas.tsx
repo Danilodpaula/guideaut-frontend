@@ -38,7 +38,7 @@ const Canvas = () => {
   }
 
   return (
-    <div className="max-w-5/10 space-y-6 m-[50px]">
+    <div className="mx-auto w-full max-w-7xl 2xl:max-w-[100rem] 3xl:max-w-[120rem] 4xl:max-w-[150rem] space-y-6 p-3 sm:p-8">
       <BackToArtifactsPageButton value="3" />
       <Card ref={contentRef}>
         <CardHeader>
@@ -47,7 +47,7 @@ const Canvas = () => {
           </div>
         </CardHeader>
         <CardContent>
-          <section className="grid grid-cols-3 gap-5">
+          <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
             {fixedSections.map((s) => {
               return (
                 <article
@@ -61,7 +61,10 @@ const Canvas = () => {
                     {fixedQuestions.map((q) => {
                       if (q.section === s.id) {
                         return (
-                          <p key={q.id} className="max-w-[450px]">
+                          <p
+                            key={q.id}
+                            className="max-w-full break-words sm:max-w-[450px]"
+                          >
                             {exibirTexto(q.pt, q.en)}
                           </p>
                         );
@@ -70,7 +73,10 @@ const Canvas = () => {
                     {data.items.map((q) => {
                       if (q.section === s.id) {
                         return (
-                          <p key={q.question} className="max-w-[450px]">
+                          <p
+                            key={q.question}
+                            className="max-w-full break-words sm:max-w-[450px]"
+                          >
                             {exibirTexto(q.question, q.question)}
                           </p>
                         );

@@ -32,7 +32,7 @@ export default function Accessibility() {
     setFontSize,
     setReduceMotion,
   } = useTheme();
-  const { t } = useI18n();
+  const { t, language } = useI18n();
 
   /**
    * Exibe notificação sempre que alguma configuração for alterada.
@@ -42,14 +42,16 @@ export default function Accessibility() {
   }, [theme, fontSize, reduceMotion]);
 
   return (
-    <div className="flex-1 space-y-6 p-6">
+    <div className="flex-1 w-full min-w-0 mx-auto max-w-[96rem] 3xl:max-w-[110rem] 4xl:max-w-[140rem] space-y-4 p-4 sm:space-y-6 sm:p-6 lg:p-8">
       {/* Cabeçalho da página */}
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
           {t("accessibility.title")}
         </h1>
         <p className="text-muted-foreground mt-2">
-          Personalize a interface de acordo com suas necessidades
+          {language === "pt-BR"
+            ? "Personalize a interface de acordo com suas necessidades"
+            : "Customize the interface according to your needs"}
         </p>
       </div>
 
@@ -60,7 +62,9 @@ export default function Accessibility() {
           <CardHeader>
             <CardTitle>{t("accessibility.theme")}</CardTitle>
             <CardDescription>
-              Escolha entre tema claro ou escuro
+              {language === "pt-BR"
+                ? "Escolha entre tema claro ou escuro"
+                : "Choose between light or dark theme"}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -85,7 +89,9 @@ export default function Accessibility() {
           <CardHeader>
             <CardTitle>{t("accessibility.fontSize")}</CardTitle>
             <CardDescription>
-              Ajuste o tamanho do texto para melhor legibilidade
+              {language === "pt-BR"
+                ? "Ajuste o tamanho do texto para melhor legibilidade"
+                : "Adjust the text size for better readability"}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -120,7 +126,9 @@ export default function Accessibility() {
           <CardHeader>
             <CardTitle>{t("accessibility.reduceMotion")}</CardTitle>
             <CardDescription>
-              Minimize animações e transições para reduzir distrações
+              {language === "pt-BR"
+                ? "Minimize animações e transições para reduzir distrações"
+                : "Minimize animations and transitions to reduce distractions"}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -131,7 +139,13 @@ export default function Accessibility() {
                 onCheckedChange={setReduceMotion}
               />
               <Label htmlFor="reduce-motion">
-                {reduceMotion ? "Ativado" : "Desativado"}
+                {reduceMotion
+                  ? language === "pt-BR"
+                    ? "Ativado"
+                    : "Enabled"
+                  : language === "pt-BR"
+                    ? "Desativado"
+                    : "Disabled"}
               </Label>
             </div>
           </CardContent>

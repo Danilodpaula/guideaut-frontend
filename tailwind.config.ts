@@ -10,11 +10,33 @@ export default {
   ],
   prefix: "",
   theme: {
+    // Breakpoints padrão do Tailwind + "3xl" para monitores grandes (Full HD+)
+    screens: {
+      xs: "480px",
+      sm: "640px",
+      md: "768px",
+      lg: "1024px",
+      xl: "1280px",
+      "2xl": "1536px",
+      "3xl": "1920px",
+      "4xl": "3200px",
+    },
     container: {
       center: true,
-      padding: "2rem",
+      padding: {
+        DEFAULT: "1rem",
+        sm: "1.5rem",
+        lg: "2rem",
+        "2xl": "2.5rem",
+      },
       screens: {
-        "2xl": "1400px",
+        sm: "640px",
+        md: "768px",
+        lg: "1024px",
+        xl: "1280px",
+        "2xl": "1536px",
+        "3xl": "1800px",
+        "4xl": "3000px",
       },
     },
     extend: {

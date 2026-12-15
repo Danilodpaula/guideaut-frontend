@@ -69,7 +69,7 @@ export default function UsersPage() {
   };
 
   return (
-    <div className="flex-1 space-y-6 p-6">
+    <div className="flex-1 w-full min-w-0 mx-auto max-w-[96rem] 3xl:max-w-[110rem] 4xl:max-w-[140rem] space-y-4 p-4 sm:space-y-6 sm:p-6 lg:p-8">
       {/* Cabeçalho */}
       <UsersHeader onOpenCreate={() => setCreateDialogOpen(true)} />
 

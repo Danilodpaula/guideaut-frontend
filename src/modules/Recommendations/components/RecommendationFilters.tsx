@@ -14,6 +14,7 @@ import { Search, Filter } from "lucide-react";
 import { CategoriaRecomendacaoDTO } from "@/api/types/categoriaRecomendacaoTypes";
 // Importamos a constante do Form para evitar duplicação, ou redefinimos aqui se preferir isolamento
 import { DEFAULT_CATEGORIES } from "./RecommendationFormDialog";
+import { useI18n } from "@/core/i18n/I18nContext";
 
 interface RecommendationFiltersProps {
   searchTerm: string;
@@ -30,14 +31,19 @@ export const RecommendationFilters: React.FC<RecommendationFiltersProps> = ({
   setCategoryFilter,
   categories,
 }) => {
+  const { language } = useI18n();
+  const isPt = language === "pt-BR";
+
   return (
     <Card>
       <CardContent className="pt-6">
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
-              placeholder="Buscar recomendações..."
+              placeholder={
+                isPt ? "Buscar recomendações..." : "Search recommendations..."
+              }
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="pl-9"
@@ -49,20 +55,24 @@ export const RecommendationFilters: React.FC<RecommendationFiltersProps> = ({
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="ALL">Todas as categorias</SelectItem>
+              <SelectItem value="ALL">
+                {isPt ? "Todas as categorias" : "All categories"}
+              </SelectItem>
 
               <SelectGroup>
-                <SelectLabel>Padrão</SelectLabel>
+                <SelectLabel>{isPt ? "Padrão" : "Default"}</SelectLabel>
                 {DEFAULT_CATEGORIES.map((cat) => (
                   <SelectItem key={cat.value} value={cat.value}>
-                    {cat.label}
+                    {isPt ? cat.label : cat.labelEn}
                   </SelectItem>
                 ))}
               </SelectGroup>
 
               {categories.length > 0 && (
                 <SelectGroup>
-                  <SelectLabel>Personalizadas</SelectLabel>
+                  <SelectLabel>
+                    {isPt ? "Personalizadas" : "Custom"}
+                  </SelectLabel>
                   {categories.map(
                     (cat) =>
                       !DEFAULT_CATEGORIES.some(
