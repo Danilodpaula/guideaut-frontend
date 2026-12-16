@@ -5,12 +5,13 @@ import { useFormContext } from "react-hook-form";
 import { toast } from "sonner";
 import useDefault from "../hooks/useDefault";
 import usePersonaDefaultValues from "../hooks/usePersonaDefaultValues";
+import { findPersonaOption, PersonaOption } from "../i18n/persona";
 import AddOptionAlertDialog from "./AddOptionAlertDialog";
 import RemoveOptionAlertDialog from "./RemoveOptionAlertDialog";
 
 interface Props {
   fieldName: string;
-  fieldOptions: { en: string; pt: string }[];
+  fieldOptions: PersonaOption[];
   fixedValuesText: string;
   inputPlaceholder: string;
   includedValues: string[];
@@ -42,12 +43,24 @@ const PersonaAddOption = ({
     filterValues(watchValue);
   }, [watchValue]);
 
+  // Resolve o rótulo exibido de um valor gravado: opção fixa (id) é traduzida
+  // no idioma da sessão; texto livre (ou dado legado) é exibido como está.
+  const labelOf = (value: string) => {
+    const option = findPersonaOption(value);
+    if (option) {
+      return exibirTexto(option.pt, option.en) ?? option.pt;
+    }
+    return value;
+  };
+
   const add = () => {
     const input = inputValue.trim();
 
     const validSize = input.length >= 3 && input.length <= 200;
 
-    const notWritten = !includedValues.includes(input);
+    const notWritten =
+      !includedValues.includes(input) &&
+      !includedValues.some((value) => labelOf(value) === input);
 
     const valid = validSize && notWritten;
 
@@ -88,18 +101,16 @@ const PersonaAddOption = ({
           <div className="flex flex-col items-center gap-2">
             <h2 className="flex-1 font-bold">{fixedValuesText}</h2>
             <div className="flex flex-col p-4 border rounded mb-4 gap-[20px] w-[300px] min-h-[400px]">
-              {fixedValues.map((value, i) => {
+              {fixedValues.map((value) => {
                 return (
-                  <div key={i} className="flex justify-between">
+                  <div key={value.id} className="flex justify-between">
                     <p className="text-left">
                       {exibirTexto(value.pt, value.en)}
                     </p>
+                    {/* Grava o id da opção fixa, não o rótulo traduzido (issue #39) */}
                     <AddOptionAlertDialog
                       onClick={() => {
-                        setIncludedValues([
-                          ...includedValues,
-                          exibirTexto(value.pt, value.en),
-                        ]);
+                        setIncludedValues([...includedValues, value.id]);
                       }}
                     />
                   </div>
@@ -115,7 +126,7 @@ const PersonaAddOption = ({
               {includedValues.map((value, i) => {
                 return (
                   <div key={i} className="flex justify-between">
-                    <p className="text-left break-all">{value}</p>
+                    <p className="text-left break-all">{labelOf(value)}</p>
                     <RemoveOptionAlertDialog
                       onClick={() => {
                         setIncludedValues(

@@ -9,6 +9,7 @@ import useDefault from "../hooks/useDefault";
 import usePersonaApi from "../hooks/usePersonaApi";
 import { languages } from "../i18n/autistic-languages";
 import { genders } from "../i18n/genders";
+import { findPersonaOption } from "../i18n/persona";
 
 const Persona = () => {
   useAuthGuard();
@@ -42,6 +43,12 @@ const Persona = () => {
     const gender = genders.find((gender) => gender.id === data.gender);
     const lang = languages.find((l) => l.id === data.language);
 
+    // Opções fixas são gravadas como id; traduz o rótulo na exibição
+    const labelOf = (value: string) => {
+      const option = findPersonaOption(value);
+      return option ? (exibirTexto(option.pt, option.en) ?? option.pt) : value;
+    };
+
     return (
       <div className="grid grid-cols-1 gap-3 md:grid-rows-6 md:grid-cols-6 md:gap-5">
         <div className="md:col-start-1 md:col-end-3 md:row-start-1 md:row-end-4 border-2 border-primary p-5 rounded">
@@ -51,7 +58,7 @@ const Persona = () => {
           {data.calmingActivities.map((activity) => {
             return (
               <p key={activity} className="break-all">
-                - {activity}
+                - {labelOf(activity)}
               </p>
             );
           })}
@@ -63,7 +70,7 @@ const Persona = () => {
           {data.socialAspects.map((aspect) => {
             return (
               <p key={aspect} className="break-all">
-                - {aspect}
+                - {labelOf(aspect)}
               </p>
             );
           })}
@@ -110,7 +117,7 @@ const Persona = () => {
           {data.stressfulActivities.map((activity) => {
             return (
               <p key={activity} className="break-all">
-                - {activity}
+                - {labelOf(activity)}
               </p>
             );
           })}
@@ -122,7 +129,7 @@ const Persona = () => {
           {data.stereotypes.map((stereotype) => {
             return (
               <p key={stereotype} className="break-all">
-                - {stereotype}
+                - {labelOf(stereotype)}
               </p>
             );
           })}
@@ -134,7 +141,7 @@ const Persona = () => {
           {data.softwareAspects.map((aspect) => {
             return (
               <p key={aspect} className="break-all">
-                - {aspect}
+                - {labelOf(aspect)}
               </p>
             );
           })}

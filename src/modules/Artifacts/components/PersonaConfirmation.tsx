@@ -4,6 +4,7 @@ import { useFormContext } from "react-hook-form";
 import useDefault from "../hooks/useDefault";
 import { languages } from "../i18n/autistic-languages";
 import { genders } from "../i18n/genders";
+import { findPersonaOption } from "../i18n/persona";
 import ExportPDFButton from "./ExportPDFButton";
 import VGA from "./VGA";
 
@@ -14,6 +15,12 @@ const FirstModel = () => {
   const gender = genders.find((gender) => gender.id === watch("gender"));
   const lang = languages.find((l) => l.id === watch("language"));
 
+  // Opções fixas são gravadas como id; traduz o rótulo na exibição
+  const labelOf = (value: string) => {
+    const option = findPersonaOption(value);
+    return option ? (exibirTexto(option.pt, option.en) ?? option.pt) : value;
+  };
+
   return (
     <div className="grid grid-rows-6 grid-cols-6 gap-5">
       <div className="col-start-1 col-end-3 row-start-1 row-end-4 border-2 border-primary p-5 rounded">
@@ -23,7 +30,7 @@ const FirstModel = () => {
         {watch("calmingActivities").map((activity) => {
           return (
             <p key={activity} className="break-all">
-              - {activity}
+              - {labelOf(activity)}
             </p>
           );
         })}
@@ -35,7 +42,7 @@ const FirstModel = () => {
         {watch("socialAspects").map((aspect) => {
           return (
             <p key={aspect} className="break-all">
-              - {aspect}
+              - {labelOf(aspect)}
             </p>
           );
         })}
@@ -80,7 +87,7 @@ const FirstModel = () => {
         {watch("stressfulActivities").map((activity) => {
           return (
             <p key={activity} className="break-all">
-              - {activity}
+              - {labelOf(activity)}
             </p>
           );
         })}
@@ -92,7 +99,7 @@ const FirstModel = () => {
         {watch("stereotypes").map((stereotype) => {
           return (
             <p key={stereotype} className="break-all">
-              - {stereotype}
+              - {labelOf(stereotype)}
             </p>
           );
         })}
@@ -104,7 +111,7 @@ const FirstModel = () => {
         {watch("softwareAspects").map((aspect) => {
           return (
             <p key={aspect} className="break-all">
-              - {aspect}
+              - {labelOf(aspect)}
             </p>
           );
         })}
