@@ -59,6 +59,10 @@
     --input: 214 32% 91%;
     --ring: 199 94% 55%;
 
+    /* Títulos de página – azul da marca escurecido para contraste ≥ 4,5:1
+       nos dois temas (#20B4F8 sobre fundo claro ≈ 2,4:1) (issue #50) */
+    --heading: 199 96% 26%;
+
     /* Raio base para componentes (pode ser usado no Tailwind via var) */
     --radius: 0.5rem;
 
@@ -121,6 +125,9 @@
     --border: 217 33% 18%;
     --input: 217 33% 18%;
     --ring: 199 94% 55%;
+
+    /* Títulos de página – azul mais claro para contraste sobre fundo escuro (issue #50) */
+    --heading: 199 94% 68%;
 
     /* Sidebar */
     --sidebar-background: 222 84% 8%;

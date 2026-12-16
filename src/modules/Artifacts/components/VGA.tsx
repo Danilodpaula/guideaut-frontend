@@ -8,6 +8,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { useTheme } from "@/core/theme/ThemeContext";
 import { useVGA } from "../hooks/useVGA";
 import useDefault from "../hooks/useDefault";
 
@@ -32,6 +33,12 @@ const VGA = ({
   });
 
   const { exibirTexto } = useDefault();
+  const { theme } = useTheme();
+
+  // Cor da linha a partir do token --heading (issue #50); o SVG do recharts
+  // não resolve var() em atributos, então espelhamos o valor por tema —
+  // mantenha em sincronia com src/index.css
+  const lineColor = theme === "dark" ? "hsl(199 94% 68%)" : "hsl(199 96% 26%)";
 
   return (
     <div>
@@ -50,13 +57,15 @@ const VGA = ({
           <YAxis unit={"%"} />
           <Tooltip formatter={(value) => `${value}%`} />
           <Legend />
+          {/* "Proporção selecionada" em vez de comprometimento/impairment:
+              a métrica conta opções marcadas por domínio e não mede déficit (issue #46) */}
           <Line
             type={"linear"}
             dataKey={"percentage"}
-            stroke={"#20B4F8"}
+            stroke={lineColor}
             name={exibirTexto(
-              "Nível de Comprometimento",
-              "Level of Impairment",
+              "Proporção selecionada por domínio",
+              "Selected share per domain",
             )}
           />
         </LineChart>
