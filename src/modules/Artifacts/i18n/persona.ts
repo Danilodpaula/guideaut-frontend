@@ -1,34 +1,54 @@
 export const welcome = [
   {
     id: "1",
-    pt: `Para a criação da persona, você escolherá qual o modelo
-        de persona para preencher os dados.
-        O Modelo 1 do PersonAut apresenta a persona usando tópicos. Os tópicos
-        incluem: Atividades que acalmam (situações ou ações que trazem calma),
-        Atividades que estressam (situações ou ações que geram estresse), Aspectos
-        sociais e familiares (relações com familiares, terapeutas e colegas), Aspectos
-        tecnológicos (afinidade e relação com tecnologias) e Esteriotipias e manias
-        (hábitos e comportamentos repetitivos).
-        O Modelo 2 do PersonAut apresenta a persona de forma resumida, usando: Sobre
-        (informações da persona de forma mais flexível, em formato de história).
-        `,
-    en: `For creating the persona, you will choose which persona model to use to fill
-          in the data.
-          Model 1 of PersonAut presents the persona using bullet points. The topics
-          include: Calming activities (situations or actions that provide calm),
-          Stressful activities (situations or actions that cause stress), Social
-          and family aspects (relationships with family, therapists, and peers),
-          Technological aspects (affinity and relationship with technologies), and
-          Stereotypies and habits (repetitive behaviors and personal habits).
-          Model 2 of PersonAut presents the persona in a summarized form, using
-          About (persona information presented flexibly, in a story-like format).`,
+    pt: `A persona guiará as decisões de design representando quem usa o aplicativo.
+        Você vai preencher os dados gerais, características de comunicação e interação,
+        e escolher como apresentá-la:
+        Modelo 1 — tópicos (atividades que acalmam e que estressam, aspectos sociais,
+        de software e estereotipias). Modelo 2 — texto "Sobre", em formato de história.`,
+    en: `The persona will guide design decisions by representing who uses the app.
+        You will fill in general data, communication and interaction characteristics,
+        and choose how to present it:
+        Model 1 — topics (calming and stressful activities, social and software
+        aspects, stereotypes). Model 2 — an "About" story-like text.`,
   },
   {
     id: "2",
-    pt: "Para começar, clique no botão Próximo.",
-    en: "To get started, click the Next button.",
+    pt: "Para começar, clique em Próximo.",
+    en: "To get started, click Next.",
   },
 ];
+
+/**
+ * Rótulos do nível de suporte exibidos no select, na confirmação e na persona
+ * gerada — em vez do dígito cru (1/2/3) (issue #42).
+ */
+export interface PersonaSupportLevel {
+  id: "1" | "2" | "3";
+  pt: string;
+  en: string;
+}
+
+export const supportLevels: PersonaSupportLevel[] = [
+  {
+    id: "1",
+    pt: "Nível 1 — Apoio pontual",
+    en: "Level 1 — Occasional support",
+  },
+  {
+    id: "2",
+    pt: "Nível 2 — Apoio substancial",
+    en: "Level 2 — Substantial support",
+  },
+  {
+    id: "3",
+    pt: "Nível 3 — Apoio muito substancial",
+    en: "Level 3 — Very substantial support",
+  },
+];
+
+export const findSupportLevel = (id: string): PersonaSupportLevel | undefined =>
+  supportLevels.find((level) => level.id === id);
 
 /**
  * IDs de opções fixas são gravados na persona (não o rótulo traduzido), para que

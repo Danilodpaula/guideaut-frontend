@@ -4,7 +4,7 @@ import { useFormContext } from "react-hook-form";
 import useDefault from "../hooks/useDefault";
 import { languages } from "../i18n/autistic-languages";
 import { genders } from "../i18n/genders";
-import { findPersonaOption } from "../i18n/persona";
+import { findPersonaOption, findSupportLevel } from "../i18n/persona";
 import ExportPDFButton from "./ExportPDFButton";
 import VGA from "./VGA";
 
@@ -14,6 +14,7 @@ const FirstModel = () => {
 
   const gender = genders.find((gender) => gender.id === watch("gender"));
   const lang = languages.find((l) => l.id === watch("language"));
+  const supportLevel = findSupportLevel(watch("supportLevel"));
 
   // Opções fixas são gravadas como id; traduz o rótulo na exibição
   const labelOf = (value: string) => {
@@ -22,8 +23,8 @@ const FirstModel = () => {
   };
 
   return (
-    <div className="grid grid-rows-6 grid-cols-6 gap-5">
-      <div className="col-start-1 col-end-3 row-start-1 row-end-4 border-2 border-primary p-5 rounded">
+    <div className="grid grid-cols-1 gap-3 md:grid-rows-6 md:grid-cols-6 md:gap-5">
+      <div className="border-2 border-primary p-5 rounded md:col-start-1 md:col-end-3 md:row-start-1 md:row-end-4">
         <h2 className="font-bold">
           {exibirTexto("Atividades que Acalmam", "Calming Activities")}:
         </h2>
@@ -35,7 +36,7 @@ const FirstModel = () => {
           );
         })}
       </div>
-      <div className="col-start-3 col-end-5 row-start-1 row-end-3 border-2 border-primary p-5 rounded">
+      <div className="border-2 border-primary p-5 rounded md:col-start-3 md:col-end-5 md:row-start-1 md:row-end-3">
         <h2 className="font-bold">
           {exibirTexto("Aspectos Sociais", "Social Aspects")}:
         </h2>
@@ -47,7 +48,7 @@ const FirstModel = () => {
           );
         })}
       </div>
-      <div className="col-start-5 col-end-7 row-start-1 row-end-4 border-2 border-primary p-5 rounded">
+      <div className="border-2 border-primary p-5 rounded md:col-start-5 md:col-end-7 md:row-start-1 md:row-end-4">
         <h2 className="font-bold mb-5">
           {exibirTexto("Características Gerais", "General Characteristics")}:
         </h2>
@@ -58,7 +59,11 @@ const FirstModel = () => {
         <h2 className="font-bold">
           {exibirTexto("Nível de Suporte: ", "Support Level: ")}
         </h2>
-        <p className="break-all">{watch("supportLevel")}</p>
+        <p className="break-all">
+          {supportLevel
+            ? exibirTexto(supportLevel.pt, supportLevel.en)
+            : watch("supportLevel")}
+        </p>
         <div className="h-3" />
         <VGA
           interactionList={watch("interaction")}
@@ -67,7 +72,7 @@ const FirstModel = () => {
           behaviorList={watch("behavior")}
         />
       </div>
-      <div className="col-start-3 col-end-5 row-start-3 row-end-5 border-2 border-primary p-5 rounded">
+      <div className="border-2 border-primary p-5 rounded md:col-start-3 md:col-end-5 md:row-start-3 md:row-end-5">
         <div className="flex flex-col items-center justify-center gap-3">
           <CircleUserRound className="w-52 h-52" />
           <div className="flex flex-col items-center justify-center">
@@ -80,7 +85,7 @@ const FirstModel = () => {
           </div>
         </div>
       </div>
-      <div className="col-start-1 col-end-3 row-start-4 row-end-7 border-2 border-primary p-5 rounded">
+      <div className="border-2 border-primary p-5 rounded md:col-start-1 md:col-end-3 md:row-start-4 md:row-end-7">
         <h2 className="font-bold">
           {exibirTexto("Atividades que Estressam", "Stressful Activities")}:
         </h2>
@@ -92,7 +97,7 @@ const FirstModel = () => {
           );
         })}
       </div>
-      <div className="col-start-3 col-end-5 row-start-5 row-end-7 border-2 border-primary p-5 rounded">
+      <div className="border-2 border-primary p-5 rounded md:col-start-3 md:col-end-5 md:row-start-5 md:row-end-7">
         <h2 className="font-bold">
           {exibirTexto("Estereótipos ou Manias", "Stereotypes or Quirks")}:
         </h2>
@@ -104,7 +109,7 @@ const FirstModel = () => {
           );
         })}
       </div>
-      <div className="col-start-5 col-end-7 row-start-4 row-end-7 border-2 border-primary p-5 rounded">
+      <div className="border-2 border-primary p-5 rounded md:col-start-5 md:col-end-7 md:row-start-4 md:row-end-7">
         <h2 className="font-bold">
           {exibirTexto("Aspectos de Software", "Software Aspects")}:
         </h2>
@@ -126,9 +131,10 @@ const SecondModel = () => {
 
   const gender = genders.find((gender) => gender.id === watch("gender"));
   const lang = languages.find((l) => l.id === watch("language"));
+  const supportLevel = findSupportLevel(watch("supportLevel"));
 
   return (
-    <div className="grid grid-rows-1 grid-cols-3 gap-5">
+    <div className="grid grid-cols-1 gap-3 md:grid-rows-1 md:grid-cols-3 md:gap-5">
       <div className="border-2 border-primary p-5 rounded">
         <h2 className="font-bold mb-5">
           {exibirTexto("Características Gerais", "General Characteristics")}:
@@ -140,7 +146,11 @@ const SecondModel = () => {
         <h2 className="font-bold">
           {exibirTexto("Nível de Suporte: ", "Support Level: ")}
         </h2>
-        <p className="break-all">{watch("supportLevel")}</p>
+        <p className="break-all">
+          {supportLevel
+            ? exibirTexto(supportLevel.pt, supportLevel.en)
+            : watch("supportLevel")}
+        </p>
         <div className="h-3" />
         <VGA
           interactionList={watch("interaction")}

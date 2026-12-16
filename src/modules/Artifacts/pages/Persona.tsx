@@ -9,7 +9,7 @@ import useDefault from "../hooks/useDefault";
 import usePersonaApi from "../hooks/usePersonaApi";
 import { languages } from "../i18n/autistic-languages";
 import { genders } from "../i18n/genders";
-import { findPersonaOption } from "../i18n/persona";
+import { findPersonaOption, findSupportLevel } from "../i18n/persona";
 
 const Persona = () => {
   useAuthGuard();
@@ -86,7 +86,14 @@ const Persona = () => {
           <h2 className="font-bold">
             {exibirTexto("Nível de Suporte: ", "Support Level: ")}
           </h2>
-          <p className="break-all">{data.supportLevel}</p>
+          <p className="break-all">
+            {(() => {
+              const level = findSupportLevel(data.supportLevel);
+              return level
+                ? exibirTexto(level.pt, level.en)
+                : data.supportLevel;
+            })()}
+          </p>
           <div className="h-3" />
           <VGA
             interactionList={data.interaction}
@@ -154,6 +161,7 @@ const Persona = () => {
     const { exibirTexto } = useDefault();
     const gender = genders.find((gender) => gender.id === data.gender);
     const lang = languages.find((l) => l.id === data.language);
+    const level = findSupportLevel(data.supportLevel);
 
     return (
       <div className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-5">
@@ -168,7 +176,9 @@ const Persona = () => {
           <h2 className="font-bold">
             {exibirTexto("Nível de Suporte: ", "Support Level: ")}
           </h2>
-          <p className="break-all">{data.supportLevel}</p>
+          <p className="break-all">
+            {level ? exibirTexto(level.pt, level.en) : data.supportLevel}
+          </p>
           <div className="h-3" />
           <VGA
             interactionList={data.interaction}
@@ -204,6 +214,8 @@ const Persona = () => {
     <div className="mx-auto w-full max-w-6xl 2xl:max-w-7xl 3xl:max-w-[90rem] 4xl:max-w-[110rem] p-3 sm:p-6">
       <BackToArtifactsPageButton value="1" />
       <Card className="flex flex-col mt-[20px]" ref={contentRef}>
+        {/* h1 da página: o nome da persona (sr-only para não alterar o layout do PDF) (issue #41) */}
+        <h1 className="sr-only">{data.name}</h1>
         <CardHeader></CardHeader>
         <CardContent>
           {data && data.model === "1" && <FirstModel />}
