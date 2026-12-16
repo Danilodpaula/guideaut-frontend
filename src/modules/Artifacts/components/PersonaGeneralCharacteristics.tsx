@@ -20,8 +20,7 @@ import {
 import { Controller, useFormContext } from "react-hook-form";
 import useDefault from "../hooks/useDefault";
 import { languages } from "../i18n/autistic-languages";
-
-const autismLevels = ["1", "2", "3"];
+import { findSupportLevel, supportLevels } from "../i18n/persona";
 
 const languagesTexts = {
   nonverbal: {
@@ -115,13 +114,17 @@ const LanguageDialog = () => {
 
   return (
     <Dialog>
+      {/* Gatilho em <button>: focável por teclado e com nome acessível (issue #34) */}
       <DialogTrigger asChild>
-        <i className="cursor-pointer">
+        <button
+          type="button"
+          className="cursor-pointer text-left text-sm text-heading underline underline-offset-2 hover:no-underline"
+        >
           {exibirTexto(
             "Dúvidas sobre linguagem da persona?",
             "Questions about the persona’s language?",
           )}
-        </i>
+        </button>
       </DialogTrigger>
       <DialogPortal>
         <DialogOverlay />
@@ -179,12 +182,15 @@ const SupportLevelDialog = () => {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <i className="cursor-pointer">
+        <button
+          type="button"
+          className="cursor-pointer text-left text-sm text-heading underline underline-offset-2 hover:no-underline"
+        >
           {exibirTexto(
             "Dúvidas sobre nível de suporte?",
             "Questions about the support level?",
           )}
-        </i>
+        </button>
       </DialogTrigger>
       <DialogPortal>
         <DialogOverlay />
@@ -268,10 +274,11 @@ const PersonaGeneralCharacteristics = () => {
               <SelectValue placeholder="" />
             </SelectTrigger>
             <SelectContent>
-              {autismLevels.map((level) => {
+              {supportLevels.map((level) => {
                 return (
-                  <SelectItem key={level} value={level}>
-                    {level}
+                  <SelectItem key={level.id} value={level.id}>
+                    {/* Rótulo traduzido em vez do dígito cru (issue #42) */}
+                    {exibirTexto(level.pt, level.en)}
                   </SelectItem>
                 );
               })}

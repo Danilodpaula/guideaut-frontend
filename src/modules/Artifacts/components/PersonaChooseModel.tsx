@@ -19,6 +19,14 @@ import {
 import { Controller, useFormContext } from "react-hook-form";
 import useDefault from "../hooks/useDefault";
 
+const modelListFields = [
+  "stressfulActivities",
+  "calmingActivities",
+  "stereotypes",
+  "socialAspects",
+  "softwareAspects",
+] as const;
+
 const modelsText = {
   1: {
     pt: `
@@ -56,12 +64,15 @@ const ModelsDialog = () => {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <i className="cursor-pointer">
+        <button
+          type="button"
+          className="cursor-pointer text-left text-sm text-heading underline underline-offset-2 hover:no-underline"
+        >
           {exibirTexto(
             "Dúvidas sobre os modelos?",
             "Questions about the models?",
           )}
-        </i>
+        </button>
       </DialogTrigger>
       <DialogPortal>
         <DialogOverlay />
@@ -96,7 +107,7 @@ const ModelsDialog = () => {
 
 const PersonaChooseModel = () => {
   const { exibirTexto } = useDefault();
-  const { control } = useFormContext();
+  const { control, getValues, setValue } = useFormContext();
 
   return (
     <div className="flex flex-col gap-[20px]">
@@ -112,6 +123,14 @@ const PersonaChooseModel = () => {
         control={control}
         render={({ field: { onChange, value } }) => {
           const changeFunction = (value: string) => {
+            // Trocar de modelo zera o conteúdo específico do modelo anterior
+            // para que a persona não misture dados dos dois formatos (issue #40)
+            if (value !== getValues("model")) {
+              modelListFields.forEach((fieldName) => {
+                setValue(fieldName, [], { shouldDirty: true });
+              });
+              setValue("about", "", { shouldDirty: true });
+            }
             onChange(value);
           };
           return (
