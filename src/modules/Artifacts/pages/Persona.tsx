@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { CircleUserRound } from "lucide-react";
 import { useEffect } from "react";
+import { useI18n } from "@/core/i18n/I18nContext";
 import BackToArtifactsPageButton from "../components/BackToArtifactsPageButton";
 import ExportPDFButton from "../components/ExportPDFButton";
 import VGA from "../components/VGA";
@@ -14,6 +15,7 @@ import { findPersonaOption, findSupportLevel } from "../i18n/persona";
 const Persona = () => {
   useAuthGuard();
   const { id, contentRef, exibirTexto } = useDefault();
+  const { t } = useI18n();
   const { findOnePersona } = usePersonaApi({ id: id });
   const { isFetching, data, isError, refetch } = findOnePersona;
 
@@ -22,24 +24,21 @@ const Persona = () => {
   }, [refetch]);
 
   if (isFetching) {
-    return <p>{exibirTexto("Carregando...", "Loading...")}</p>;
+    return <p>{t("common.loading")}</p>;
   }
 
   if (isError) {
-    return <p>{exibirTexto("Algo deu errado!", "Something went wrong!")}</p>;
+    return <p>{t("persona.somethingWentWrong")}</p>;
   }
 
   if (!data) {
-    return (
-      <p>{exibirTexto("Nenhuma persona encontrada!", "No persona found!")}</p>
-    );
+    return <p>{t("persona.noPersonaFound")}</p>;
   }
 
   const gender = genders.find((gender) => gender.id === data.gender);
   const lang = languages.find((l) => l.id === data.language);
 
   const FirstModel = () => {
-    const { exibirTexto } = useDefault();
     const gender = genders.find((gender) => gender.id === data.gender);
     const lang = languages.find((l) => l.id === data.language);
 
@@ -52,9 +51,7 @@ const Persona = () => {
     return (
       <div className="grid grid-cols-1 gap-3 md:grid-rows-6 md:grid-cols-6 md:gap-5">
         <div className="md:col-start-1 md:col-end-3 md:row-start-1 md:row-end-4 border-2 border-primary p-5 rounded">
-          <h2 className="font-bold">
-            {exibirTexto("Atividades que Acalmam", "Calming Activities")}:
-          </h2>
+          <h2 className="font-bold">{t("persona.calmingActivities")}:</h2>
           {data.calmingActivities.map((activity) => {
             return (
               <p key={activity} className="break-all">
@@ -64,9 +61,7 @@ const Persona = () => {
           })}
         </div>
         <div className="md:col-start-3 md:col-end-5 md:row-start-1 md:row-end-3 border-2 border-primary p-5 rounded">
-          <h2 className="font-bold">
-            {exibirTexto("Aspectos Sociais", "Social Aspects")}:
-          </h2>
+          <h2 className="font-bold">{t("persona.socialAspects")}:</h2>
           {data.socialAspects.map((aspect) => {
             return (
               <p key={aspect} className="break-all">
@@ -77,15 +72,11 @@ const Persona = () => {
         </div>
         <div className="md:col-start-5 md:col-end-7 md:row-start-1 md:row-end-4 border-2 border-primary p-5 rounded">
           <h2 className="font-bold mb-5">
-            {exibirTexto("Características Gerais", "General Characteristics")}:
+            {t("persona.generalCharacteristics")}:
           </h2>
-          <h2 className="font-bold">
-            {exibirTexto("Linguagem: ", "Language: ")}
-          </h2>
+          <h2 className="font-bold">{t("persona.languageField")}</h2>
           <p className="break-all">{exibirTexto(lang.pt, lang.en)}</p>
-          <h2 className="font-bold">
-            {exibirTexto("Nível de Suporte: ", "Support Level: ")}
-          </h2>
+          <h2 className="font-bold">{t("persona.supportLevelField")}</h2>
           <p className="break-all">
             {(() => {
               const level = findSupportLevel(data.supportLevel);
@@ -104,23 +95,19 @@ const Persona = () => {
         </div>
         <div className="md:col-start-3 md:col-end-5 md:row-start-3 md:row-end-5 border-2 border-primary p-5 rounded">
           <div className="flex flex-col items-center justify-center gap-3">
-            <CircleUserRound className="w-52 h-52" />
+            <CircleUserRound className="w-24 h-24 md:w-52 md:h-52" />
             <div className="flex flex-col items-center justify-center">
-              <h2 className="font-bold">{exibirTexto("Nome: ", "Name: ")}</h2>
+              <h2 className="font-bold">{t("persona.nameField")}</h2>
               <p className="break-all">{data.name}</p>
-              <h2 className="font-bold">{exibirTexto("Idade: ", "Age: ")}</h2>
+              <h2 className="font-bold">{t("persona.ageField")}</h2>
               <p className="break-all">{data.age}</p>
-              <h2 className="font-bold">
-                {exibirTexto("Gênero: ", "Gender: ")}
-              </h2>
+              <h2 className="font-bold">{t("persona.genderField")}</h2>
               <p className="break-all">{exibirTexto(gender.pt, gender.en)}</p>
             </div>
           </div>
         </div>
         <div className="md:col-start-1 md:col-end-3 md:row-start-4 md:row-end-7 border-2 border-primary p-5 rounded">
-          <h2 className="font-bold">
-            {exibirTexto("Atividades que Estressam", "Stressful Activities")}:
-          </h2>
+          <h2 className="font-bold">{t("persona.stressfulActivities")}:</h2>
           {data.stressfulActivities.map((activity) => {
             return (
               <p key={activity} className="break-all">
@@ -130,9 +117,7 @@ const Persona = () => {
           })}
         </div>
         <div className="md:col-start-3 md:col-end-5 md:row-start-5 md:row-end-7 border-2 border-primary p-5 rounded">
-          <h2 className="font-bold">
-            {exibirTexto("Estereótipos ou Manias", "Stereotypes or Quirks")}:
-          </h2>
+          <h2 className="font-bold">{t("persona.stereotypes")}:</h2>
           {data.stereotypes.map((stereotype) => {
             return (
               <p key={stereotype} className="break-all">
@@ -142,9 +127,7 @@ const Persona = () => {
           })}
         </div>
         <div className="md:col-start-5 md:col-end-7 md:row-start-4 md:row-end-7 border-2 border-primary p-5 rounded">
-          <h2 className="font-bold">
-            {exibirTexto("Aspectos de Software", "Software Aspects")}:
-          </h2>
+          <h2 className="font-bold">{t("persona.softwareAspects")}:</h2>
           {data.softwareAspects.map((aspect) => {
             return (
               <p key={aspect} className="break-all">
@@ -158,7 +141,6 @@ const Persona = () => {
   };
 
   const SecondModel = () => {
-    const { exibirTexto } = useDefault();
     const gender = genders.find((gender) => gender.id === data.gender);
     const lang = languages.find((l) => l.id === data.language);
     const level = findSupportLevel(data.supportLevel);
@@ -167,15 +149,11 @@ const Persona = () => {
       <div className="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-5">
         <div className="border-2 border-primary p-5 rounded">
           <h2 className="font-bold mb-5">
-            {exibirTexto("Características Gerais", "General Characteristics")}:
+            {t("persona.generalCharacteristics")}:
           </h2>
-          <h2 className="font-bold">
-            {exibirTexto("Linguagem: ", "Language: ")}
-          </h2>
+          <h2 className="font-bold">{t("persona.languageField")}</h2>
           <p className="break-all">{exibirTexto(lang.pt, lang.en)}</p>
-          <h2 className="font-bold">
-            {exibirTexto("Nível de Suporte: ", "Support Level: ")}
-          </h2>
+          <h2 className="font-bold">{t("persona.supportLevelField")}</h2>
           <p className="break-all">
             {level ? exibirTexto(level.pt, level.en) : data.supportLevel}
           </p>
@@ -189,21 +167,19 @@ const Persona = () => {
         </div>
         <div className="border-2 border-primary p-5 rounded">
           <div className="flex flex-col items-center justify-center gap-3">
-            <CircleUserRound className="w-52 h-52" />
+            <CircleUserRound className="w-24 h-24 md:w-52 md:h-52" />
             <div className="flex flex-col items-center justify-center">
-              <h2 className="font-bold">{exibirTexto("Nome: ", "Name: ")}</h2>
+              <h2 className="font-bold">{t("persona.nameField")}</h2>
               <p className="break-all">{data.name}</p>
-              <h2 className="font-bold">{exibirTexto("Idade: ", "Age: ")}</h2>
+              <h2 className="font-bold">{t("persona.ageField")}</h2>
               <p className="break-all">{data.age}</p>
-              <h2 className="font-bold">
-                {exibirTexto("Gênero: ", "Gender: ")}
-              </h2>
+              <h2 className="font-bold">{t("persona.genderField")}</h2>
               <p className="break-all">{exibirTexto(gender.pt, gender.en)}</p>
             </div>
           </div>
         </div>
         <div className="border-2 border-primary p-5 rounded">
-          <h2 className="font-bold">{exibirTexto("Sobre", "About")}:</h2>
+          <h2 className="font-bold">{t("persona.about")}:</h2>
           <p className="break-all">{data.about}</p>
         </div>
       </div>

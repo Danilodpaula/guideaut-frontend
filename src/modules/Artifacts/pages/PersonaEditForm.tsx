@@ -19,9 +19,9 @@ import PersonaStereotypesHabits from "../components/PersonaStereotypesHabits";
 import PersonaStressfulActivities from "../components/PersonaStressfulActivities";
 import SubmitButton from "../components/SubmitButton";
 import useAuthGuard from "../hooks/useAuthGuard";
-import useDefault from "../hooks/useDefault";
 import usePersonaApi from "../hooks/usePersonaApi";
 import usePersonaForm from "../hooks/usePersonaForm";
+import { useI18n } from "@/core/i18n/I18nContext";
 
 interface WizardStep {
   /** Identificador estável da etapa — evita índice hardcoded (issue #40) */
@@ -33,7 +33,8 @@ interface WizardStep {
 
 const PersonaEditForm = () => {
   useAuthGuard();
-  const { id, exibirTexto } = useDefault();
+  const { id } = useDefault();
+  const { t } = useI18n();
   const { findOnePersona } = usePersonaApi({ id: id });
   const { isFetching, data, isError, refetch } = findOnePersona;
   const [step, setStep] = useState(0);
@@ -144,17 +145,15 @@ const PersonaEditForm = () => {
   }, [model, baseSteps, confirmationSteps, model1Steps, model2Steps]);
 
   if (isFetching) {
-    return <p>{exibirTexto("Carregando...", "Loading...")}</p>;
+    return <p>{t("common.loading")}</p>;
   }
 
   if (isError) {
-    return <p>{exibirTexto("Algo deu errado!", "Something went wrong!")}</p>;
+    return <p>{t("persona.somethingWentWrong")}</p>;
   }
 
   if (!data) {
-    return (
-      <p>{exibirTexto("Nenhuma persona encontrada!", "No persona found!")}</p>
-    );
+    return <p>{t("persona.noPersonaFound")}</p>;
   }
 
   const next = async () => {
@@ -200,14 +199,11 @@ const PersonaEditForm = () => {
           className="mx-auto p-4"
         >
           <h1 className="font-bold text-[30px] text-heading pb-[25px]">
-            {exibirTexto("Editar Persona", "Edit Persona")}
+            {t("persona.editTitle")}
           </h1>
           <div className="flex items-center gap-3 pb-4">
             <span className="whitespace-nowrap text-sm font-medium">
-              {exibirTexto(
-                `Passo ${step + 1} de ${steps.length}`,
-                `Step ${step + 1} of ${steps.length}`,
-              )}
+              {`${t("persona.step")} ${step + 1} ${t("persona.stepOf")} ${steps.length}`}
             </span>
             <div className="flex-1" aria-hidden="true">
               <Progress
@@ -238,7 +234,7 @@ const PersonaEditForm = () => {
           <div className="flex flex-wrap gap-3 sm:gap-5">
             {step !== 0 && (
               <Button onClick={back} type="button">
-                {exibirTexto("Voltar", "Back")}
+                {t("common.back")}
               </Button>
             )}
             {!isLastStep && (
@@ -247,7 +243,7 @@ const PersonaEditForm = () => {
                 disabled={onModelStep && !model}
                 type="button"
               >
-                {exibirTexto("Próximo", "Next")}
+                {t("common.next")}
               </Button>
             )}
             {isLastStep && <SubmitButton />}

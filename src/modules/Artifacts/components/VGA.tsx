@@ -8,6 +8,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import { useI18n } from "@/core/i18n/I18nContext";
 import { useTheme } from "@/core/theme/ThemeContext";
 import { useVGA } from "../hooks/useVGA";
 import useDefault from "../hooks/useDefault";
@@ -33,6 +34,7 @@ const VGA = ({
   });
 
   const { exibirTexto } = useDefault();
+  const { t } = useI18n();
   const { theme } = useTheme();
 
   // Cor da linha a partir do token --heading (issue #50); o SVG do recharts
@@ -70,6 +72,10 @@ const VGA = ({
           />
         </LineChart>
       </ResponsiveContainer>
+      {/* Fundamenta a métrica e desmente qualquer leitura de "gravidade" (issue #46) */}
+      <p className="mt-1 text-xs text-muted-foreground">
+        {t("persona.vgaCaption")}
+      </p>
     </div>
   );
 };

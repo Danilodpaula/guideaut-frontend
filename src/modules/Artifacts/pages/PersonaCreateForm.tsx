@@ -20,8 +20,8 @@ import PersonaStereotypesHabits from "../components/PersonaStereotypesHabits";
 import PersonaStressfulActivities from "../components/PersonaStressfulActivities";
 import SubmitButton from "../components/SubmitButton";
 import useAuthGuard from "../hooks/useAuthGuard";
-import useDefault from "../hooks/useDefault";
 import usePersonaForm from "../hooks/usePersonaForm";
+import { useI18n } from "@/core/i18n/I18nContext";
 
 interface WizardStep {
   /** Identificador estável da etapa — evita índice hardcoded (issue #40) */
@@ -36,7 +36,7 @@ const PersonaCreateForm = () => {
   const [step, setStep] = useState(0);
   const [stepErrors, setStepErrors] = useState<string[]>([]);
   const errorRegionRef = useRef<HTMLDivElement>(null);
-  const { exibirTexto } = useDefault();
+  const { t } = useI18n();
   const {
     errors,
     hasDraft,
@@ -184,33 +184,25 @@ const PersonaCreateForm = () => {
         >
           {/* h1 em vez de h2 — primeiro título da página (issue #41) */}
           <h1 className="font-bold text-[30px] text-heading pb-[25px]">
-            {exibirTexto("Criar Persona", "Create Persona")}
+            {t("persona.createTitle")}
           </h1>
           {hasDraft && (
             <div className="mb-4 flex flex-wrap items-center gap-3 rounded border border-info bg-muted p-4 text-sm">
-              <span>
-                {exibirTexto(
-                  "Encontramos um rascunho não salvo e o restauramos.",
-                  "We found an unsaved draft and restored it.",
-                )}
-              </span>
+              <span>{t("persona.draftFound")}</span>
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
                 onClick={discardDraft}
               >
-                {exibirTexto("Descartar rascunho", "Discard draft")}
+                {t("persona.discardDraft")}
               </Button>
             </div>
           )}
           {/* Indicador de progresso: passo atual + barra (issue #36) */}
           <div className="flex items-center gap-3 pb-4">
             <span className="whitespace-nowrap text-sm font-medium">
-              {exibirTexto(
-                `Passo ${step + 1} de ${steps.length}`,
-                `Step ${step + 1} of ${steps.length}`,
-              )}
+              {`${t("persona.step")} ${step + 1} ${t("persona.stepOf")} ${steps.length}`}
             </span>
             <div className="flex-1" aria-hidden="true">
               <Progress
@@ -241,7 +233,7 @@ const PersonaCreateForm = () => {
           <div className="flex flex-wrap gap-3 sm:gap-5">
             {step !== 0 && (
               <Button onClick={back} type="button">
-                {exibirTexto("Voltar", "Back")}
+                {t("common.back")}
               </Button>
             )}
             {!isLastStep && (
@@ -252,7 +244,7 @@ const PersonaCreateForm = () => {
                 disabled={onModelStep && !model}
                 type="button"
               >
-                {exibirTexto("Próximo", "Next")}
+                {t("common.next")}
               </Button>
             )}
             {isLastStep && <SubmitButton />}

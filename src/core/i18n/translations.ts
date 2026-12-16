@@ -272,6 +272,38 @@ export const translations = {
       forbidden: "Acesso negado.",
       generic: "Erro ao processar a requisição.",
     },
+    persona: {
+      createTitle: "Criar Persona",
+      editTitle: "Editar Persona",
+      welcome1: `A persona guiará as decisões de design representando quem usa o aplicativo.
+        Você vai preencher os dados gerais, características de comunicação e interação,
+        e escolher como apresentá-la:
+        Modelo 1 — tópicos (atividades que acalmam e que estressam, aspectos sociais,
+        de software e estereotipias). Modelo 2 — texto "Sobre", em formato de história.`,
+      welcome2: "Para começar, clique em Próximo.",
+      draftFound: "Encontramos um rascunho não salvo e o restauramos.",
+      discardDraft: "Descartar rascunho",
+      step: "Passo",
+      stepOf: "de",
+      confirming: "Confirmando...",
+      languageLabel: "Linguagem da Persona",
+      generalCharacteristics: "Características Gerais",
+      languageField: "Linguagem: ",
+      supportLevelField: "Nível de Suporte: ",
+      nameField: "Nome: ",
+      ageField: "Idade: ",
+      genderField: "Gênero: ",
+      calmingActivities: "Atividades que Acalmam",
+      stressfulActivities: "Atividades que Estressam",
+      socialAspects: "Aspectos Sociais",
+      softwareAspects: "Aspectos de Software",
+      stereotypes: "Estereótipos ou Manias",
+      about: "Sobre",
+      somethingWentWrong: "Algo deu errado!",
+      noPersonaFound: "Nenhuma persona encontrada!",
+      vgaCaption:
+        "Proporção de opções marcadas em cada domínio em relação às opções disponíveis. Não é uma medida de gravidade.",
+    },
   },
   "en-US": {
     common: {
@@ -541,6 +573,38 @@ export const translations = {
     errors: {
       forbidden: "Access denied.",
       generic: "Error while processing the request.",
+    },
+    persona: {
+      createTitle: "Create Persona",
+      editTitle: "Edit Persona",
+      welcome1: `The persona will guide design decisions by representing who uses the app.
+        You will fill in general data, communication and interaction characteristics,
+        and choose how to present it:
+        Model 1 — topics (calming and stressful activities, social and software
+        aspects, stereotypes). Model 2 — an "About" story-like text.`,
+      welcome2: "To get started, click Next.",
+      draftFound: "We found an unsaved draft and restored it.",
+      discardDraft: "Discard draft",
+      step: "Step",
+      stepOf: "of",
+      confirming: "Submitting...",
+      languageLabel: "Persona's language",
+      generalCharacteristics: "General Characteristics",
+      languageField: "Language: ",
+      supportLevelField: "Support Level: ",
+      nameField: "Name: ",
+      ageField: "Age: ",
+      genderField: "Gender: ",
+      calmingActivities: "Calming Activities",
+      stressfulActivities: "Stressful Activities",
+      socialAspects: "Social Aspects",
+      softwareAspects: "Software Aspects",
+      stereotypes: "Stereotypes or Quirks",
+      about: "About",
+      somethingWentWrong: "Something went wrong!",
+      noPersonaFound: "No persona found!",
+      vgaCaption:
+        "Share of marked options per domain out of the available options. It is not a measure of severity.",
     },
   },
 } as const;

@@ -1,12 +1,13 @@
-import useDefault from "../hooks/useDefault";
-import { welcome } from "../i18n/persona";
+import { useI18n } from "@/core/i18n/I18nContext";
 
 const PersonaCreateWelcome = () => {
-  const { exibirTexto } = useDefault();
+  const { t } = useI18n();
+
+  // Textos migrados do dicionário central (issue #48)
   return (
     <div>
-      <p>{exibirTexto(welcome[0].pt, welcome[0].en)}</p>
-      <p className="mt-[20px]">{exibirTexto(welcome[1].pt, welcome[1].en)}</p>
+      <p>{t("persona.welcome1")}</p>
+      <p className="mt-[20px]">{t("persona.welcome2")}</p>
     </div>
   );
 };

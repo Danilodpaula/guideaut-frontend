@@ -1,24 +1,3 @@
-export const welcome = [
-  {
-    id: "1",
-    pt: `A persona guiará as decisões de design representando quem usa o aplicativo.
-        Você vai preencher os dados gerais, características de comunicação e interação,
-        e escolher como apresentá-la:
-        Modelo 1 — tópicos (atividades que acalmam e que estressam, aspectos sociais,
-        de software e estereotipias). Modelo 2 — texto "Sobre", em formato de história.`,
-    en: `The persona will guide design decisions by representing who uses the app.
-        You will fill in general data, communication and interaction characteristics,
-        and choose how to present it:
-        Model 1 — topics (calming and stressful activities, social and software
-        aspects, stereotypes). Model 2 — an "About" story-like text.`,
-  },
-  {
-    id: "2",
-    pt: "Para começar, clique em Próximo.",
-    en: "To get started, click Next.",
-  },
-];
-
 /**
  * Rótulos do nível de suporte exibidos no select, na confirmação e na persona
  * gerada — em vez do dígito cru (1/2/3) (issue #42).
