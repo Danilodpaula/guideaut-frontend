@@ -3,11 +3,10 @@ import { Input } from "@/components/ui/input";
 import { useEffect, useState } from "react";
 import { useFormContext } from "react-hook-form";
 import { toast } from "sonner";
+import { Plus, Trash2 } from "lucide-react";
 import useDefault from "../hooks/useDefault";
 import usePersonaDefaultValues from "../hooks/usePersonaDefaultValues";
 import { findPersonaOption, PersonaOption } from "../i18n/persona";
-import AddOptionAlertDialog from "./AddOptionAlertDialog";
-import RemoveOptionAlertDialog from "./RemoveOptionAlertDialog";
 
 interface Props {
   fieldName: string;
@@ -84,6 +83,22 @@ const PersonaAddOption = ({
     }
   };
 
+  // Adição/remoção instantânea; a remoção oferece desfazer no toast, em vez de
+  // um diálogo de confirmação a cada clique (issue #38)
+  const removeOption = (value: string) => {
+    const current = includedValues;
+    setIncludedValues(current.filter((val) => val !== value));
+    toast.success(
+      exibirTexto("Opção removida da lista.", "Option removed from the list."),
+      {
+        action: {
+          label: exibirTexto("Desfazer", "Undo"),
+          onClick: () => setIncludedValues(current),
+        },
+      },
+    );
+  };
+
   return (
     <div>
       <div className="flex flex-row gap-[15px]">
@@ -96,44 +111,64 @@ const PersonaAddOption = ({
           {exibirTexto("Adicione", "Add")}
         </Button>
       </div>
-      <div className="flex flex-row justify-evenly mt-[20px]">
-        <div>
+      <div className="flex flex-col items-stretch gap-6 mt-[20px] md:flex-row md:justify-evenly">
+        <div className="flex flex-col items-center md:w-auto">
           <div className="flex flex-col items-center gap-2">
             <h2 className="flex-1 font-bold">{fixedValuesText}</h2>
-            <div className="flex flex-col p-4 border rounded mb-4 gap-[20px] w-[300px] min-h-[400px]">
+            <div className="flex flex-col p-4 border rounded mb-4 gap-[20px] w-full max-w-[300px] min-h-[400px]">
               {fixedValues.map((value) => {
                 return (
-                  <div key={value.id} className="flex justify-between">
+                  <div
+                    key={value.id}
+                    className="flex items-center justify-between gap-2"
+                  >
                     <p className="text-left">
                       {exibirTexto(value.pt, value.en)}
                     </p>
                     {/* Grava o id da opção fixa, não o rótulo traduzido (issue #39) */}
-                    <AddOptionAlertDialog
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="icon"
+                      aria-label={`${exibirTexto(
+                        "Adicionar",
+                        "Add",
+                      )} ${exibirTexto(value.pt, value.en)}`}
                       onClick={() => {
                         setIncludedValues([...includedValues, value.id]);
                       }}
-                    />
+                    >
+                      <Plus strokeWidth={2.5} />
+                    </Button>
                   </div>
                 );
               })}
             </div>
           </div>
         </div>
-        <div>
+        <div className="flex flex-col items-center md:w-auto">
           <div className="flex flex-col items-center gap-2">
             <h2 className="flex-1 font-bold">{includedValuesText}</h2>
-            <div className="flex flex-col p-4 border rounded mb-4 gap-[20px] w-[300px] min-h-[400px]">
+            <div className="flex flex-col p-4 border rounded mb-4 gap-[20px] w-full max-w-[300px] min-h-[400px]">
               {includedValues.map((value, i) => {
                 return (
-                  <div key={i} className="flex justify-between">
+                  <div
+                    key={`${value}-${i}`}
+                    className="flex items-center justify-between gap-2"
+                  >
                     <p className="text-left break-all">{labelOf(value)}</p>
-                    <RemoveOptionAlertDialog
-                      onClick={() => {
-                        setIncludedValues(
-                          includedValues.filter((val) => val !== value),
-                        );
-                      }}
-                    />
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="icon"
+                      aria-label={`${exibirTexto(
+                        "Remover",
+                        "Remove",
+                      )} ${labelOf(value)}`}
+                      onClick={() => removeOption(value)}
+                    >
+                      <Trash2 />
+                    </Button>
                   </div>
                 );
               })}
