@@ -64,47 +64,54 @@ const languagesTexts = {
   },
 };
 
+// Textos revisados com enquadramento da neurodiversidade, sem linguagem
+// deficitária ("déficits", "comprometimento") (issue #46). A validação final
+// dos termos com pessoas autistas (co-design) segue como ação do ProAut.
 const supportLevelTexts = {
   1: {
     pt: `
-Pessoas no nível 1 de suporte apresentam dificuldades leves na comunicação social e na adaptação a mudanças.
-Geralmente são verbais e conseguem realizar atividades do dia a dia de forma independente, mas podem ter
-dificuldade em iniciar ou manter interações sociais, compreender sutilezas sociais e lidar com situações
-novas. Requerem apoio pontual, principalmente para organização, habilidades sociais e regulação emocional.
+Pessoas com nível 1 de suporte podem ter desafios em situações de comunicação social e de adaptação a
+mudanças. Em geral, são verbais e realizam atividades do dia a dia de forma independente, mas podem
+ precisar de apoio para iniciar ou manter interações sociais, compreender sutilezas sociais e lidar com
+situações novas. Requerem apoio pontual, principalmente para organização, habilidades sociais e
+regulação emocional.
     `,
     en: `
-Individuals at support level 1 show mild difficulties in social communication and adapting to change.
-They are usually verbal and capable of independent daily activities, but may struggle to initiate or
-maintain social interactions, understand social nuances, and cope with new situations. They require
+People with support level 1 may find social communication situations and adapting to change challenging.
+They are usually verbal and can manage daily activities independently, but may need support to start or
+keep up social interactions, understand social nuances, and deal with new situations. They require
 occasional support, especially for organization, social skills, and emotional regulation.
     `,
   },
   2: {
     pt: `
-Pessoas no nível 2 de suporte apresentam dificuldades significativas na comunicação social, tanto verbal
-quanto não verbal. As interações sociais são limitadas e os comportamentos repetitivos ou interesses
-restritos são mais evidentes. Mudanças de rotina costumam causar sofrimento. Requerem apoio substancial e
-estruturado, incluindo acompanhamento terapêutico frequente e suporte educacional ou funcional contínuo.
+Pessoas com nível 2 de suporte podem enfrentar desafios mais intensos na comunicação social, tanto verbal
+quanto não verbal. As interações sociais costumam ser mais limitadas e os comportamentos repetitivos ou
+interesses restritos são mais evidentes. Mudanças na rotina podem ser desconfortáveis ou gerar sofrimento.
+Requerem apoio substancial e estruturado, incluindo acompanhamento terapêutico frequente e suporte
+educacional ou funcional contínuo.
     `,
     en: `
-Individuals at support level 2 show significant difficulties in social communication, both verbal and
-nonverbal. Social interactions are limited, and repetitive behaviors or restricted interests are more
-pronounced. Changes in routine often cause distress. They require substantial and structured support,
-including frequent therapeutic follow-up and continuous educational or functional assistance.
+People with support level 2 may face more intense challenges in social communication, both verbal and
+nonverbal. Social interactions tend to be more limited, and repetitive behaviors or restricted interests
+are more prominent. Changes in routine can be uncomfortable or distressing. They require substantial and
+structured support, including frequent therapeutic follow-up and continuous educational or functional
+assistance.
     `,
   },
   3: {
     pt: `
-Pessoas no nível 3 de suporte apresentam déficits severos na comunicação social, com comunicação verbal
-mínima ou inexistente. As dificuldades de interação são intensas e os comportamentos repetitivos são
-marcantes, interferindo significativamente no funcionamento diário. Requerem apoio muito substancial e
-contínuo para atividades básicas, adaptação ao ambiente e participação social.
+Pessoas com nível 3 de suporte frequentemente usam pouca ou nenhuma comunicação verbal e podem se
+comunicar por formas alternativas. As interações sociais podem ser intensamente desafiadoras e os
+comportamentos repetitivos são frequentemente marcantes, influenciando de forma significativa o dia a dia.
+Requerem apoio muito substancial e contínuo para atividades básicas, adaptação ao ambiente e
+participação social.
     `,
     en: `
-Individuals at support level 3 have severe deficits in social communication, with minimal or no verbal
-communication. Social interaction difficulties are intense, and repetitive behaviors strongly interfere
-with daily functioning. They require very substantial and continuous support for basic activities,
-environmental adaptation, and social participation.
+People with support level 3 often use little or no verbal communication and may communicate through
+alternative means. Social interaction can be intensely challenging, and repetitive behaviors are often
+prominent, significantly shaping daily life. They require very substantial and continuous support for
+basic activities, environmental adaptation, and social participation.
     `,
   },
 };
