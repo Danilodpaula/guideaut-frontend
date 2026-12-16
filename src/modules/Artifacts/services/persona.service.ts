@@ -18,6 +18,12 @@ export const PersonaService = {
       responseType: "blob",
       headers: { "Accept-Language": language },
     });
-    return result.data as Blob;
+    const blob = result.data as Blob;
+    // Se o backend não tiver o endpoint (404/403 JSON), não salvar um
+    // arquivo ilegível no lugar do PDF — falha e mostra o toast de erro
+    if (!blob.type.includes("application/pdf")) {
+      throw new Error("Resposta não é um PDF");
+    }
+    return blob;
   },
 };
