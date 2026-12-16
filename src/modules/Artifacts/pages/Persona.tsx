@@ -3,7 +3,7 @@ import { CircleUserRound } from "lucide-react";
 import { useEffect } from "react";
 import { useI18n } from "@/core/i18n/I18nContext";
 import BackToArtifactsPageButton from "../components/BackToArtifactsPageButton";
-import ExportPDFButton from "../components/ExportPDFButton";
+import ExportPersonaPdfButton from "../components/ExportPersonaPdfButton";
 import VGA from "../components/VGA";
 import useAuthGuard from "../hooks/useAuthGuard";
 import useDefault from "../hooks/useDefault";
@@ -14,7 +14,7 @@ import { findPersonaOption, findSupportLevel } from "../i18n/persona";
 
 const Persona = () => {
   useAuthGuard();
-  const { id, contentRef, exibirTexto } = useDefault();
+  const { id, exibirTexto } = useDefault();
   const { t } = useI18n();
   const { findOnePersona } = usePersonaApi({ id: id });
   const { isFetching, data, isError, refetch } = findOnePersona;
@@ -189,7 +189,7 @@ const Persona = () => {
   return (
     <div className="mx-auto w-full max-w-6xl 2xl:max-w-7xl 3xl:max-w-[90rem] 4xl:max-w-[110rem] p-3 sm:p-6">
       <BackToArtifactsPageButton value="1" />
-      <Card className="flex flex-col mt-[20px]" ref={contentRef}>
+      <Card className="flex flex-col mt-[20px]">
         {/* h1 da página: o nome da persona (sr-only para não alterar o layout do PDF) (issue #41) */}
         <h1 className="sr-only">{data.name}</h1>
         <CardHeader></CardHeader>
@@ -199,9 +199,11 @@ const Persona = () => {
         </CardContent>
       </Card>
       <div className="mt-[25px]">
-        <ExportPDFButton
-          filename={`persona_${data.name}_${Date.now()}`}
-          pageRef={contentRef}
+        {/* PDF server-side: texto real e acessível. No preview (não salvo,
+           na confirmação do wizard) segue o html2pdf client-side. */}
+        <ExportPersonaPdfButton
+          id={id ?? ""}
+          filename={`persona_${data.name}`}
         />
       </div>
     </div>

@@ -303,6 +303,8 @@ export const translations = {
       noPersonaFound: "Nenhuma persona encontrada!",
       vgaCaption:
         "Proporção de opções marcadas em cada domínio em relação às opções disponíveis. Não é uma medida de gravidade.",
+      exportPdf: "Exportar para PDF",
+      pdfError: "Não foi possível exportar o PDF!",
     },
   },
   "en-US": {
@@ -605,6 +607,8 @@ export const translations = {
       noPersonaFound: "No persona found!",
       vgaCaption:
         "Share of marked options per domain out of the available options. It is not a measure of severity.",
+      exportPdf: "Export to PDF",
+      pdfError: "The PDF couldn't be exported!",
     },
   },
 } as const;
