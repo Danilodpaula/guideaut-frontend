@@ -194,7 +194,11 @@ const CreatePersona = () => {
           <div className="p-4 border rounded mb-4">{steps[step].content}</div>
           <div className="flex flex-wrap gap-3 sm:gap-5">
             {step !== 0 && (
-              <Button onClick={back} type="button">
+              <Button
+                onClick={back}
+                type="button"
+                className="bg-[hsl(var(--step-active))] text-[hsl(var(--step-active-foreground))] hover:brightness-95"
+              >
                 {exibirTexto("Voltar", "Back")}
               </Button>
             )}
