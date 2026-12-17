@@ -1,32 +1,42 @@
 export const welcome = [
   {
     id: "1",
-    pt: `Para a criação da persona, você escolherá qual o modelo
-        de persona para preencher os dados.
-        O Modelo 1 do PersonAut apresenta a persona usando tópicos. Os tópicos 
-        incluem: Atividades que acalmam (situações ou ações que trazem calma), 
-        Atividades que estressam (situações ou ações que geram estresse), Aspectos 
-        sociais e familiares (relações com familiares, terapeutas e colegas), Aspectos 
-        tecnológicos (afinidade e relação com tecnologias) e Esteriotipias e manias 
-        (hábitos e comportamentos repetitivos).
-        O Modelo 2 do PersonAut apresenta a persona de forma resumida, usando: Sobre 
-        (informações da persona de forma mais flexível, em formato de história).
-        `,
-    en: `For creating the persona, you will choose which persona model to use to fill 
-          in the data. 
-          Model 1 of PersonAut presents the persona using bullet points. The topics 
-          include: Calming activities (situations or actions that provide calm), 
-          Stressful activities (situations or actions that cause stress), Social 
-          and family aspects (relationships with family, therapists, and peers), 
-          Technological aspects (affinity and relationship with technologies), and 
-          Stereotypies and habits (repetitive behaviors and personal habits). 
-          Model 2 of PersonAut presents the persona in a summarized form, using 
-          About (persona information presented flexibly, in a story-like format).`,
+    // P-11: instrução sem mecanismo ("use o botão abaixo" em vez de "clique")
+    pt: `Para a criação da persona, você escolherá o modelo de persona para preencher os dados.`,
+    en: `To create the persona, you will choose which persona model to use to fill in the data.`,
   },
   {
     id: "2",
-    pt: "Para começar, clique no botão Próximo.",
-    en: "To get started, click the Next button.",
+    pt: "Para começar, use o botão Próximo, abaixo.",
+    en: "To get started, use the Next button below.",
+  },
+];
+
+// P-11: descrições dos modelos separadas e com rótulo (hierarquia visual)
+export const modelDescriptions = [
+  {
+    id: "1",
+    label: { pt: "Modelo 1", en: "Model 1" },
+    pt: `Apresenta a persona usando tópicos. Os tópicos incluem: Atividades que acalmam
+        (situações ou ações que trazem calma), Atividades que estressam (situações ou
+        ações que geram estresse), Aspectos sociais e familiares (relações com
+        familiares, terapeutas e colegas), Aspectos tecnológicos (afinidade e relação
+        com tecnologias) e Esteriotipias e manias (hábitos e comportamentos
+        repetitivos).`,
+    en: `Presents the persona using bullet points. The topics include: Calming
+        activities (situations or actions that provide calm), Stressful activities
+        (situations or actions that cause stress), Social and family aspects
+        (relationships with family, therapists, and peers), Technological aspects
+        (affinity and relationship with technologies), and Stereotypies and habits
+        (repetitive behaviors and personal habits).`,
+  },
+  {
+    id: "2",
+    label: { pt: "Modelo 2", en: "Model 2" },
+    pt: `Apresenta a persona de forma resumida, usando: Sobre (informações da persona
+        de forma mais flexível, em formato de história).`,
+    en: `Presents the persona in a summarized form, using About (persona information
+        presented flexibly, in a story-like format).`,
   },
 ];
 
