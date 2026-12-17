@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FormProvider } from "react-hook-form";
 import BackToArtifactsPageButton from "@/modules/Artifacts/components/BackToArtifactsPageButton";
 import StepsPagination, {
@@ -124,6 +124,34 @@ const CreatePersona = () => {
   const next = () => setStep((s) => Math.min(s + 1, steps.length - 1));
   const back = () => setStep((s) => Math.max(s - 1, 0));
 
+  // P-04: foco vai para o resumo de erros quando a validação falha
+  const errorSummaryRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (errors.length > 0) errorSummaryRef.current?.focus();
+  }, [errors]);
+
+  // P-05: motivo visível do Next desabilitado (como o SubmitButton já faz)
+  const nextDisabledReason = (() => {
+    if (isStepComplete(step)) return undefined;
+    if (step === steps.findIndex((s) => s.label.en === "Choose Model"))
+      return exibirTexto(
+        "Escolha o modelo para avançar.",
+        "Choose the model to continue.",
+      );
+    const current = steps[step];
+    if (current?.fields)
+      return exibirTexto(
+        "Preencha todos os campos desta página para avançar.",
+        "Fill in all fields on this page to continue.",
+      );
+    if (current?.field)
+      return exibirTexto(
+        "Selecione ao menos uma opção para avançar.",
+        "Select at least one option to continue.",
+      );
+    return undefined;
+  })();
+
   // Bloqueio de avanço/pulo: página atual e páginas do fluxo precisam estar completas
   const { isStepComplete, hasMissingItems, handleSelect } = useStepsBlocking({
     steps,
@@ -161,9 +189,19 @@ const CreatePersona = () => {
                 onClick={next}
                 disabled={!isStepComplete(step)}
                 type="button"
+                title={nextDisabledReason}
+                aria-describedby={
+                  nextDisabledReason ? "next-disabled-reason" : undefined
+                }
               >
                 {exibirTexto("Próximo", "Next")}
               </Button>
+            )}
+            {/* P-05: motivo do botão desabilitado, anunciável por leitores de tela */}
+            {nextDisabledReason && (
+              <span id="next-disabled-reason" className="sr-only">
+                {nextDisabledReason}
+              </span>
             )}
             {step === steps.length - 1 && (
               <SubmitButton disabled={hasMissingItems} />
@@ -171,8 +209,26 @@ const CreatePersona = () => {
           </div>
         </form>
       </FormProvider>
+      {/* P-04: resumo completo de erros com role=alert e foco, em vez de um único <p> */}
       {errors.length > 0 && (
-        <p className="font-bold text-red-600">{errors[0]}</p>
+        <div
+          ref={errorSummaryRef}
+          tabIndex={-1}
+          role="alert"
+          className="mt-4 rounded-md border border-destructive bg-destructive/10 p-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring text-destructive"
+        >
+          <p className="font-bold">
+            {exibirTexto(
+              "Corrija os itens abaixo:",
+              "Please fix the items below:",
+            )}
+          </p>
+          <ul className="mt-2 list-disc pl-5 space-y-1">
+            {errors.map((error, index) => (
+              <li key={index}>{error}</li>
+            ))}
+          </ul>
+        </div>
       )}
     </div>
   );

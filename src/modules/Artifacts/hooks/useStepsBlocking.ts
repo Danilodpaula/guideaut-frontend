@@ -74,11 +74,13 @@ const useStepsBlocking = ({
     }
     for (let i = current; i < index; i++) {
       if (!isStepComplete(i)) {
+        // P-12: identifica qual página está incompleta, em vez de mensagem genérica
+        const blockedStep = steps[i];
         toast.error(
           exibirTexto(
-            "Complete esta página antes de avançar!",
-            "Complete this page before moving on!",
-          ),
+            "Complete antes de avançar: ",
+            "Complete before moving on: ",
+          ) + exibirTexto(blockedStep.label.pt, blockedStep.label.en),
         );
         return;
       }
