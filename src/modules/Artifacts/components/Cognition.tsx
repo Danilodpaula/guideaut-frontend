@@ -28,7 +28,10 @@ const Cognition = () => {
             {cognitionOptions.map((option) => {
               const checked = value.includes(option.id);
               return (
-                <Label key={option.id}>
+                <Label
+                  key={option.id}
+                  className="flex items-start gap-2 font-normal leading-snug"
+                >
                   <Checkbox
                     checked={checked}
                     onCheckedChange={(checked) => {
@@ -39,7 +42,7 @@ const Cognition = () => {
                       }
                     }}
                   />
-                  {" " + exibirTexto(option.pt, option.en)}
+                  <span>{exibirTexto(option.pt, option.en)}</span>
                 </Label>
               );
             })}

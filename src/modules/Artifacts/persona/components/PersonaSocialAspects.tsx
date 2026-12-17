@@ -19,13 +19,13 @@ const PersonaSocialAspects = () => {
           en="Include at least 1 option! Or just write: Nothing"
         />
       </h2>
-      <h2 className="flex-1">
-        {/* P-29 (iter. 2): remove espaço inicial da string */}
+      {/* P-29 (iter. 2): instrução é texto de apoio, não heading <h2> */}
+      <p className="text-[hsl(var(--muted-strong-foreground))]">
         {exibirTexto(
           "Informe os aspectos sociais da persona",
           "Report the persona's social aspects",
         )}
-      </h2>
+      </p>
       <Controller
         name="socialAspects"
         control={control}

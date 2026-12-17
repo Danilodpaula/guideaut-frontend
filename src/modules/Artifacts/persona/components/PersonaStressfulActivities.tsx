@@ -19,13 +19,13 @@ const PersonaStressfulActivities = () => {
           en="Include at least 1 option! Or just write: Nothing"
         />
       </h2>
-      <h2 className="flex-1">
-        {/* P-29 (iter. 2): remove espaço inicial da string */}
+      {/* P-29 (iter. 2): instrução é texto de apoio, não heading <h2> */}
+      <p className="text-[hsl(var(--muted-strong-foreground))]">
         {exibirTexto(
           "Informe as atividades que estressam a persona",
           "Report the activities that stress the persona",
         )}
-      </h2>
+      </p>
       <Controller
         name="stressfulActivities"
         control={control}
