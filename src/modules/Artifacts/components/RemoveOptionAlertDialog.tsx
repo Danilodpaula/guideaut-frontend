@@ -14,9 +14,14 @@ import { Trash2 } from "lucide-react";
 
 type Props = {
   onClick: () => void;
+  /** Iter. 2: classe alternativa do trigger (ex.: h-7 na versão compacta dos passos da Rotina) */
+  buttonClassName?: string;
 };
 
-const RemoveOptionAlertDialog = ({ onClick }: Props) => {
+const RemoveOptionAlertDialog = ({
+  onClick,
+  buttonClassName = "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border text-destructive hover:bg-accent",
+}: Props) => {
   const { exibirTexto } = useDefault();
 
   return (
@@ -26,7 +31,7 @@ const RemoveOptionAlertDialog = ({ onClick }: Props) => {
         <button
           type="button"
           aria-label={exibirTexto("Remover", "Remove")}
-          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border text-destructive hover:bg-accent"
+          className={buttonClassName}
         >
           <Trash2 className="h-4 w-4" aria-hidden="true" />
         </button>
