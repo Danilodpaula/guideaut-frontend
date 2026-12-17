@@ -49,13 +49,6 @@ const StepsPagination = ({
             size="sm"
             variant={isCurrent ? "default" : "outline"}
             aria-current={isCurrent ? "step" : undefined}
-            aria-label={
-              exibirTexto(`Passo ${index + 1}: `, `Step ${index + 1}: `) +
-              exibirTexto(step.label.pt, step.label.en) +
-              (isComplete && !isCurrent
-                ? exibirTexto(", completo", ", complete")
-                : "")
-            }
             className={
               isCurrent
                 ? "bg-[hsl(var(--step-active))] text-[hsl(var(--step-active-foreground))]"
@@ -71,6 +64,13 @@ const StepsPagination = ({
             <span className={isCurrent ? "" : "hidden lg:inline"}>
               {exibirTexto(step.label.pt, step.label.en)}
             </span>
+            {/* P-06: estado "completo" anunciável sem aria-label (o nome
+                acessível sai do conteúdo; evita label-content-name-mismatch) */}
+            {isComplete && !isCurrent && (
+              <span className="sr-only">
+                {exibirTexto("(completo)", "(complete)")}
+              </span>
+            )}
           </Button>
         );
       })}
