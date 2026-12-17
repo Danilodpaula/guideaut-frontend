@@ -9,8 +9,19 @@ interface Props {
   watch: (callback: (values: Record<string, unknown>) => void) => {
     unsubscribe: () => void;
   };
-  reset: (values?: unknown) => void;
+  reset: (values?: unknown, options?: unknown) => void;
 }
+
+// Um formulário "vazio" (só defaults: strings vazias e arrays vazios) não
+// vale um rascunho — evita ressuscitar rascunho após limpar tudo
+const isEmptyValues = (values: Record<string, unknown>): boolean =>
+  Object.values(values).every(
+    (value) =>
+      value === "" ||
+      value === null ||
+      value === undefined ||
+      (Array.isArray(value) && value.length === 0),
+  );
 
 const useDraftPersistence = ({ watch, reset }: Props) => {
   const { exibirTexto } = useDefault();
@@ -24,8 +35,11 @@ const useDraftPersistence = ({ watch, reset }: Props) => {
     if (!raw) return;
     try {
       const draft = JSON.parse(raw);
-      if (draft && typeof draft === "object") {
-        reset(draft);
+      if (draft && typeof draft === "object" && !isEmptyValues(draft)) {
+        // keepDefaultValues: sem isso, RHF substitui os defaultValues do
+        // formulário pelo rascunho — e um reset() posterior (Descartar)
+        // "voltaria" para os valores do rascunho, ou seja: nada acontece
+        reset(draft, { keepDefaultValues: true });
         toast.info(
           exibirTexto(
             "Rascunho da última sessão restaurado!",
@@ -36,6 +50,8 @@ const useDraftPersistence = ({ watch, reset }: Props) => {
               label: exibirTexto("Descartar", "Discard"),
               onClick: () => {
                 sessionStorage.removeItem(PERSONA_CREATE_DRAFT_KEY);
+                // volta aos defaultValues ORIGINAIS (vazios), que continuam
+                // intactos porque a hidratação usou keepDefaultValues
                 reset();
               },
             },
@@ -53,6 +69,12 @@ const useDraftPersistence = ({ watch, reset }: Props) => {
     let timer: ReturnType<typeof setTimeout>;
     const subscription = watch((values) => {
       clearTimeout(timer);
+      // o reset do Descartar emite os defaultValues vazios: não persistir
+      // (e remover a chave, se houver) — senão o rascunho seria regravado
+      if (isEmptyValues(values as Record<string, unknown>)) {
+        sessionStorage.removeItem(PERSONA_CREATE_DRAFT_KEY);
+        return;
+      }
       timer = setTimeout(() => {
         sessionStorage.setItem(
           PERSONA_CREATE_DRAFT_KEY,
