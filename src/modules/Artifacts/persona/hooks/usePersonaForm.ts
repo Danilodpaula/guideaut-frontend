@@ -19,9 +19,11 @@ interface Inputs extends FormBase {
 
 interface Props {
   id?: string;
+  /** P-13: chamado quando a persona é criada com sucesso (limpar rascunho) */
+  onSaved?: () => void;
 }
 
-const usePersonaForm = ({ id }: Props) => {
+const usePersonaForm = ({ id, onSaved }: Props) => {
   const [errors, setErrors] = useState<string[]>([]);
   const { exibirTexto } = useDefault();
   const { createPersona, updatePersona } = usePersonaApi({ id: id });
@@ -214,6 +216,7 @@ const usePersonaForm = ({ id }: Props) => {
 
     if (result.success) {
       await createPersona.mutateAsync({ ...data, age: Number(data.age) });
+      onSaved?.(); // P-13: rascunho não é mais necessário
     } else {
       const errors = result.error.errors.map((e) => e.message);
       setErrors(errors);

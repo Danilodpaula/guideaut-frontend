@@ -22,6 +22,7 @@ import PersonaStressfulActivities from "@/modules/Artifacts/persona/components/P
 import SubmitButton from "@/modules/Artifacts/components/SubmitButton";
 import useAuthGuard from "@/modules/Artifacts/hooks/useAuthGuard";
 import useDefault from "@/modules/Artifacts/hooks/useDefault";
+import useDraftPersistence from "@/modules/Artifacts/persona/hooks/useDraftPersistence";
 import usePersonaForm from "@/modules/Artifacts/persona/hooks/usePersonaForm";
 import useStepsBlocking from "@/modules/Artifacts/hooks/useStepsBlocking";
 
@@ -29,7 +30,17 @@ const CreatePersona = () => {
   useAuthGuard();
   const [step, setStep] = useState(0);
   const { exibirTexto } = useDefault();
-  const { errors, onCreateSubmit, formMethods } = usePersonaForm({});
+  // P-13: limpar o rascunho após criado com sucesso (via ref, para não criar
+  // dependência circular entre usePersonaForm e useDraftPersistence)
+  const clearDraftRef = useRef<() => void>(() => {});
+  const { errors, onCreateSubmit, formMethods } = usePersonaForm({
+    onSaved: () => clearDraftRef.current(),
+  });
+  const { clearDraft } = useDraftPersistence({
+    watch: formMethods.watch,
+    reset: formMethods.reset,
+  });
+  clearDraftRef.current = clearDraft;
 
   const baseSteps: StepConfig[] = [
     {
