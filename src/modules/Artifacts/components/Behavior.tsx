@@ -3,6 +3,7 @@ import { Label } from "@/components/ui/label";
 import { Controller, useFormContext } from "react-hook-form";
 import useDefault from "../hooks/useDefault";
 import { behaviorOptions } from "../i18n/behavior-options";
+import StepRequirement from "./StepRequirement";
 
 const Behavior = () => {
   const { exibirTexto } = useDefault();
@@ -11,13 +12,13 @@ const Behavior = () => {
   return (
     <div>
       <h2 className="flex-1 mb-[10px] font-bold">
-        {exibirTexto(" Comportamento", " Behavior")}
-        <small className="text-red-600 ml-2">
-          {exibirTexto(
-            "Inclua ao menos 1 opção!",
-            "Include at least 1 option!",
-          )}
-        </small>
+        {/* P-29 (iter. 2): remove espaço inicial da string */}
+        {exibirTexto("Comportamento", "Behavior")}
+        <StepRequirement
+          field="behavior"
+          pt="Inclua ao menos 1 opção!"
+          en="Include at least 1 option!"
+        />
       </h2>
       <Controller
         name={"behavior"}

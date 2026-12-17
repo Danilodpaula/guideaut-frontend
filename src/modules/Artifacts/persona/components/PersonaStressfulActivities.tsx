@@ -1,5 +1,6 @@
 import { Controller, useFormContext } from "react-hook-form";
 import useDefault from "../../hooks/useDefault";
+import StepRequirement from "../../components/StepRequirement";
 import { defaultStressfulActivities } from "../../i18n/persona";
 import PersonaAddOption from "./PersonaAddOption";
 
@@ -10,18 +11,19 @@ const PersonaStressfulActivities = () => {
   return (
     <div className="flex flex-col gap-[10px]">
       <h2 className="flex-1 font-bold">
-        {exibirTexto(" Atividades que estressam", " Stressful Activities")}
-        <small className="text-red-600 ml-2">
-          {exibirTexto(
-            "Inclua ao menos 1 opção! Ou apenas escreva: Nada",
-            "Include at least 1 option! Or just write: Nothing",
-          )}
-        </small>
+        {/* P-29 (iter. 2): remove espaço inicial da string */}
+        {exibirTexto("Atividades que estressam", "Stressful Activities")}
+        <StepRequirement
+          field="stressfulActivities"
+          pt="Inclua ao menos 1 opção! Ou apenas escreva: Nada"
+          en="Include at least 1 option! Or just write: Nothing"
+        />
       </h2>
       <h2 className="flex-1">
+        {/* P-29 (iter. 2): remove espaço inicial da string */}
         {exibirTexto(
-          " Informe as atividades que estressam a persona",
-          " Report the activities that stress the persona",
+          "Informe as atividades que estressam a persona",
+          "Report the activities that stress the persona",
         )}
       </h2>
       <Controller

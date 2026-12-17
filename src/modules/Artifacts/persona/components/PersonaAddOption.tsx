@@ -1,11 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Plus, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useFormContext } from "react-hook-form";
 import { toast } from "sonner";
 import useDefault from "../../hooks/useDefault";
 import usePersonaDefaultValues from "../hooks/usePersonaDefaultValues";
-import AddOptionAlertDialog from "../../components/AddOptionAlertDialog";
 import RemoveOptionAlertDialog from "../../components/RemoveOptionAlertDialog";
 
 interface Props {
@@ -73,10 +73,17 @@ const PersonaAddOption = ({
 
   return (
     <div>
+      {/* P-20 (iter. 2): Enter no input também adiciona (convenção de web forms) */}
       <div className="flex flex-row gap-[15px]">
         <Input
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              add();
+            }
+          }}
           placeholder={inputPlaceholder}
         />
         <Button
@@ -92,40 +99,62 @@ const PersonaAddOption = ({
         <div className="flex flex-col items-center gap-2">
           <h2 className="flex-1 font-bold">{fixedValuesText}</h2>
           <div className="flex flex-col w-full p-4 border rounded mb-4 gap-[20px] min-h-40">
-            {fixedValues.map((value, i) => {
-              return (
-                <div key={i} className="flex justify-between">
-                  <p className="text-left">{exibirTexto(value.pt, value.en)}</p>
-                  <AddOptionAlertDialog
-                    onClick={() => {
-                      setIncludedValues([
-                        ...includedValues,
-                        exibirTexto(value.pt, value.en),
-                      ]);
-                    }}
-                  />
-                </div>
-              );
-            })}
+            {fixedValues.map((value, i) => (
+              <div key={i} className="flex justify-between items-center gap-3">
+                <p className="text-left">{exibirTexto(value.pt, value.en)}</p>
+                {/* P-19 (iter. 2): adicionar em 1 clique (sem AlertDialog);
+                    item sai da lista e aparece na coluna de selecionados */}
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    setIncludedValues([
+                      ...includedValues,
+                      exibirTexto(value.pt, value.en),
+                    ]);
+                  }}
+                >
+                  <Plus className="h-4 w-4" aria-hidden="true" />
+                  <span className="sr-only">
+                    {exibirTexto("Adicionar ", "Add ") +
+                      exibirTexto(value.pt, value.en)}
+                  </span>
+                </Button>
+              </div>
+            ))}
           </div>
         </div>
         <div className="flex flex-col items-center gap-2">
-          <h2 className="flex-1 font-bold">{includedValuesText}</h2>
+          <h2 className="flex-1 font-bold">
+            {includedValuesText}{" "}
+            {/* P-21 (iter. 2): contador do passo no lugar do aviso vermelho permanente */}
+            <span className="text-sm font-semibold tabular-nums text-[hsl(var(--muted-strong-foreground))]">
+              ({includedValues.length})
+            </span>
+          </h2>
           <div className="flex flex-col w-full p-4 border rounded mb-4 gap-[20px] min-h-40">
-            {includedValues.map((value, i) => {
-              return (
-                <div key={i} className="flex justify-between">
-                  <p className="text-left break-all">{value}</p>
-                  <RemoveOptionAlertDialog
-                    onClick={() => {
-                      setIncludedValues(
-                        includedValues.filter((val) => val !== value),
-                      );
-                    }}
-                  />
-                </div>
-              );
-            })}
+            {/* P-22 (iter. 2): empty state orientado (sem referência a direção) */}
+            {includedValues.length === 0 && (
+              <p className="text-sm text-[hsl(var(--muted-strong-foreground))]">
+                {exibirTexto(
+                  "Nenhum item selecionado ainda. Escolha um item sugerido ou digite um novo no campo acima.",
+                  "No items selected yet. Choose a suggested item or type a new one in the field above.",
+                )}
+              </p>
+            )}
+            {includedValues.map((value, i) => (
+              <div key={i} className="flex justify-between items-center gap-3">
+                <p className="text-left break-all">{value}</p>
+                <RemoveOptionAlertDialog
+                  onClick={() => {
+                    setIncludedValues(
+                      includedValues.filter((val) => val !== value),
+                    );
+                  }}
+                />
+              </div>
+            ))}
           </div>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { Controller, useFormContext } from "react-hook-form";
 import useDefault from "../../hooks/useDefault";
+import StepRequirement from "../../components/StepRequirement";
 import { defaultSoftwareAspects } from "../../i18n/persona";
 import PersonaAddOption from "./PersonaAddOption";
 
@@ -10,20 +11,20 @@ const PersonaSoftwareAspects = () => {
   return (
     <div className="flex flex-col gap-[10px]">
       <h2 className="flex-1 font-bold">
-        {exibirTexto(" Aspectos de Software", " Software Aspects")}
-        <small className="text-red-600 ml-2">
-          {exibirTexto(
-            "Inclua ao menos 1 opção! Ou apenas escreva: Nada",
-            "Include at least 1 option! Or just write: Nothing",
-          )}
-        </small>
+        {/* P-29 (iter. 2): remove espaço inicial da string */}
+        {exibirTexto("Aspectos de Software", "Software Aspects")}
+        <StepRequirement
+          field="softwareAspects"
+          pt="Inclua ao menos 1 opção! Ou apenas escreva: Nada"
+          en="Include at least 1 option! Or just write: Nothing"
+        />
       </h2>
       <h2 className="flex-1">
-        {" " +
-          exibirTexto(
-            "Informe os aspectos de software da persona",
-            "Report the persona's software aspects",
-          )}
+        {/* P-29 (iter. 2): remove espaço inicial da string */}
+        {exibirTexto(
+          "Informe os aspectos de software da persona",
+          "Report the persona's software aspects",
+        )}
       </h2>
       <Controller
         name="softwareAspects"

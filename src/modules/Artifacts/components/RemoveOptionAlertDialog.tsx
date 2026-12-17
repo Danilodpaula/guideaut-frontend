@@ -22,8 +22,13 @@ const RemoveOptionAlertDialog = ({ onClick }: Props) => {
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
-        <button className="text-[30px]">
-          <Trash2 />
+        {/* P-19/P-21 (iter. 2): botão de remoção com nome acessível e tamanho padrão */}
+        <button
+          type="button"
+          aria-label={exibirTexto("Remover", "Remove")}
+          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border text-destructive hover:bg-accent"
+        >
+          <Trash2 className="h-4 w-4" aria-hidden="true" />
         </button>
       </AlertDialogTrigger>
       <AlertDialogPortal>

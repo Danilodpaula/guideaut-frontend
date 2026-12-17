@@ -2,6 +2,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Controller, useFormContext } from "react-hook-form";
 import useDefault from "../hooks/useDefault";
+import StepRequirement from "./StepRequirement";
 import { interactionOptions } from "../i18n/interaction-options";
 
 const Interaction = () => {
@@ -11,13 +12,13 @@ const Interaction = () => {
   return (
     <div>
       <h2 className="flex-1 mb-[10px] font-bold">
-        {exibirTexto(" Interação Social", " Social Interaction")}
-        <small className="text-red-600 ml-2">
-          {exibirTexto(
-            "Inclua ao menos 1 opção!",
-            "Include at least 1 option!",
-          )}
-        </small>
+        {/* P-29 (iter. 2): remove espaço inicial da string */}
+        {exibirTexto("Interação Social", "Social Interaction")}
+        <StepRequirement
+          field="interaction"
+          pt="Inclua ao menos 1 opção!"
+          en="Include at least 1 option!"
+        />
       </h2>
       <Controller
         name={"interaction"}
