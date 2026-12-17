@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { FormProvider } from "react-hook-form";
-import { toast } from "sonner";
 import BackToArtifactsPageButton from "../components/BackToArtifactsPageButton";
 import StepsPagination, {
   type StepConfig,
@@ -24,6 +23,7 @@ import useAuthGuard from "../hooks/useAuthGuard";
 import useDefault from "../hooks/useDefault";
 import usePersonaApi from "../hooks/usePersonaApi";
 import usePersonaForm from "../hooks/usePersonaForm";
+import useStepsBlocking from "../hooks/useStepsBlocking";
 
 const PersonaEditForm = () => {
   useAuthGuard();
@@ -37,6 +37,7 @@ const PersonaEditForm = () => {
     {
       label: { pt: "Dados demográficos", en: "Demographic Data" },
       content: <PersonaDemographicData />,
+      fields: ["name", "age", "gender", "language", "supportLevel"],
     },
     {
       label: { pt: "Interação social", en: "Social Interaction" },
@@ -129,6 +130,15 @@ const PersonaEditForm = () => {
         ? [...baseSteps, ...model2Steps, ...confirmationSteps]
         : [...baseSteps, ...confirmationSteps];
 
+  // Bloqueio de avanço/pulo: página atual e páginas do fluxo precisam estar completas
+  const { isStepComplete, hasMissingItems, handleSelect } = useStepsBlocking({
+    steps,
+    current: step,
+    model,
+    formMethods,
+    goTo: setStep,
+  });
+
   if (isFetching) {
     return <p>{exibirTexto("Carregando...", "Loading...")}</p>;
   }
@@ -145,53 +155,6 @@ const PersonaEditForm = () => {
 
   const next = () => setStep((s) => Math.min(s + 1, steps.length - 1));
   const back = () => setStep((s) => Math.max(s - 1, 0));
-
-  // Página atual exige ao menos 1 item selecionado para avançar?
-  const currentField = steps[step].field;
-  const currentValues = currentField
-    ? formMethods.watch(currentField as never)
-    : undefined;
-  const currentEmpty =
-    Array.isArray(currentValues) && currentValues.length === 0;
-
-  // Alguma página do fluxo (pelo modelo escolhido) está sem item marcado?
-  const hasMissingItems = steps.some((s) => {
-    if (!s.field) return false;
-    const values = formMethods.getValues(s.field as never);
-    return !Array.isArray(values) || values.length === 0;
-  });
-
-  // Navegação pela paginação: impede pular páginas incompletas
-  const modelIndex = steps.findIndex((s) => s.label.en === "Choose Model");
-  const blockJump = () =>
-    toast.error(
-      exibirTexto(
-        "Complete esta página antes de avançar!",
-        "Complete this page before moving on!",
-      ),
-    );
-
-  const handleSelect = (index: number) => {
-    if (index <= step) {
-      setStep(index);
-      return;
-    }
-    for (let i = step; i < index; i++) {
-      if (i === modelIndex && model === "") {
-        blockJump();
-        return;
-      }
-      const field = steps[i].field;
-      if (field) {
-        const values = formMethods.getValues(field as never);
-        if (!Array.isArray(values) || values.length === 0) {
-          blockJump();
-          return;
-        }
-      }
-    }
-    setStep(index);
-  };
 
   return (
     <div className="mx-auto w-full p-2 sm:p-4 max-w-[1000px] 2xl:max-w-[1200px] 3xl:max-w-[80rem]">
@@ -217,7 +180,11 @@ const PersonaEditForm = () => {
               </Button>
             )}
             {step !== steps.length - 1 && (
-              <Button onClick={next} disabled={currentEmpty} type="button">
+              <Button
+                onClick={next}
+                disabled={!isStepComplete(step)}
+                type="button"
+              >
                 {exibirTexto("Próximo", "Next")}
               </Button>
             )}

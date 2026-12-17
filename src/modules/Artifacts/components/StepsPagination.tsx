@@ -9,6 +9,8 @@ interface StepConfig {
   content: React.ReactNode;
   /** Campo do formulário que deve ter ao menos 1 item para avançar (opcional) */
   field?: string;
+  /** Campos do formulário que devem estar preenchidos para avançar (opcional) */
+  fields?: string[];
 }
 
 interface Props {
