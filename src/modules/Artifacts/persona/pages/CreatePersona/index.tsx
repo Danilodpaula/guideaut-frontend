@@ -240,12 +240,6 @@ const CreatePersona = () => {
                 {exibirTexto("Próximo", "Next")}
               </Button>
             )}
-            {/* P-05: motivo do botão desabilitado, anunciável por leitores de tela */}
-            {nextDisabledReason && (
-              <span id="next-disabled-reason" className="sr-only">
-                {nextDisabledReason}
-              </span>
-            )}
             {step === steps.length - 1 && (
               <SubmitButton
                 disabled={hasMissingItems}
@@ -253,6 +247,16 @@ const CreatePersona = () => {
               />
             )}
           </div>
+          {/* P-26 (iter. 2): o motivo do Next desabilitado fica VISÍVEL
+              (antes era só title + sr-only — invisível para o usuário comum) */}
+          {nextDisabledReason && (
+            <p
+              id="next-disabled-reason"
+              className="mt-2 text-sm font-medium text-destructive"
+            >
+              {nextDisabledReason}
+            </p>
+          )}
         </form>
       </FormProvider>
       {/* P-04: resumo completo de erros com role=alert e foco, em vez de um único <p> */}
