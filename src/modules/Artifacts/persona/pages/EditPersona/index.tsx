@@ -238,7 +238,7 @@ const EditPersona = () => {
                 onClick={next}
                 disabled={!isStepComplete(step)}
                 type="button"
-                className="ml-auto bg-[hsl(var(--step-active))] text-[hsl(var(--step-active-foreground))] hover:brightness-95"
+                className="step-cta ml-auto"
               >
                 {exibirTexto("Próximo", "Next")}
               </Button>
@@ -246,7 +246,7 @@ const EditPersona = () => {
             {step === steps.length - 1 && (
               <SubmitButton
                 disabled={hasMissingItems}
-                className="ml-auto bg-[hsl(var(--step-active))] text-[hsl(var(--step-active-foreground))] hover:brightness-95"
+                className="step-cta ml-auto"
               />
             )}
           </div>

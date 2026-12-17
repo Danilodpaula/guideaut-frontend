@@ -256,7 +256,7 @@ const CreatePersona = () => {
                 disabled={!isStepComplete(step)}
                 type="button"
                 // P-01: CTA com azul AA (o branco sobre bg-primary falha 2,34:1)
-                className="ml-auto bg-[hsl(var(--step-active))] text-[hsl(var(--step-active-foreground))] hover:brightness-95"
+                className="step-cta ml-auto"
                 title={nextDisabledReason}
                 aria-describedby={
                   nextDisabledReason ? "next-disabled-reason" : undefined
@@ -268,7 +268,7 @@ const CreatePersona = () => {
             {step === steps.length - 1 && (
               <SubmitButton
                 disabled={hasMissingItems}
-                className="ml-auto bg-[hsl(var(--step-active))] text-[hsl(var(--step-active-foreground))] hover:brightness-95"
+                className="step-cta ml-auto"
               />
             )}
           </div>
