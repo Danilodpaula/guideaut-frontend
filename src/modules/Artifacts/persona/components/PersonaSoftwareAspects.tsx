@@ -1,16 +1,16 @@
 import { Controller, useFormContext } from "react-hook-form";
-import useDefault from "../hooks/useDefault";
-import { defaultSocialAspects } from "../i18n/persona";
+import useDefault from "../../hooks/useDefault";
+import { defaultSoftwareAspects } from "../../i18n/persona";
 import PersonaAddOption from "./PersonaAddOption";
 
-const PersonaSocialAspects = () => {
+const PersonaSoftwareAspects = () => {
   const { exibirTexto } = useDefault();
   const { control } = useFormContext();
 
   return (
     <div className="flex flex-col gap-[10px]">
       <h2 className="flex-1 font-bold">
-        {exibirTexto(" Aspectos Sociais", " Social Aspects")}
+        {exibirTexto(" Aspectos de Software", " Software Aspects")}
         <small className="text-red-600 ml-2">
           {exibirTexto(
             "Inclua ao menos 1 opção! Ou apenas escreva: Nada",
@@ -21,25 +21,25 @@ const PersonaSocialAspects = () => {
       <h2 className="flex-1">
         {" " +
           exibirTexto(
-            "Informe os aspectos sociais da persona",
-            "Report the persona's social aspects",
+            "Informe os aspectos de software da persona",
+            "Report the persona's software aspects",
           )}
       </h2>
       <Controller
-        name="socialAspects"
+        name="softwareAspects"
         control={control}
         render={({ field: { value: values, onChange } }) => {
           return (
             <PersonaAddOption
-              fieldName="socialAspects"
-              fieldOptions={defaultSocialAspects}
+              fieldName="softwareAspects"
+              fieldOptions={defaultSoftwareAspects}
               fixedValuesText={exibirTexto(
-                "Aspectos sociais e familiares do GuideAut",
-                "Social and familiar aspects from GuideAut",
+                "Aspectos tecnológicos de software do GuideAut",
+                "Technological software aspects from GuideAut",
               )}
               inputPlaceholder={exibirTexto(
-                "Escreva um aspecto social ou familiar",
-                "Write a social or familiar aspect",
+                "Escreva um aspecto tecnológico ou de software",
+                "Describe a technological or software-related aspect",
               )}
               includedValues={values}
               setIncludedValues={onChange}
@@ -55,4 +55,4 @@ const PersonaSocialAspects = () => {
   );
 };
 
-export default PersonaSocialAspects;
+export default PersonaSoftwareAspects;

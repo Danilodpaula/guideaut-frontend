@@ -1,6 +1,6 @@
 import { Textarea } from "@/components/ui/textarea";
 import { Controller, useFormContext } from "react-hook-form";
-import useDefault from "../hooks/useDefault";
+import useDefault from "../../hooks/useDefault";
 
 const PersonaAbout = () => {
   const { exibirTexto } = useDefault();

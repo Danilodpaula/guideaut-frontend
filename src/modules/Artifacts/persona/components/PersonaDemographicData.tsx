@@ -1,6 +1,6 @@
-import PersonalData from "../components/PersonalData";
-import PersonaGeneralCharacteristics from "../components/PersonaGeneralCharacteristics";
-import useDefault from "../hooks/useDefault";
+import PersonalData from "../../components/PersonalData";
+import PersonaGeneralCharacteristics from "./PersonaGeneralCharacteristics";
+import useDefault from "../../hooks/useDefault";
 
 const PersonaDemographicData = () => {
   const { exibirTexto } = useDefault();

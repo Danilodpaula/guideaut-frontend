@@ -39,7 +39,7 @@ import Audit from "./modules/Adm+Base/pages/Audit";
 import Profile from "./modules/Adm+Base/pages/Profile";
 import NotFound from "./modules/Adm+Base/pages/NotFound";
 import { Footer } from "./components/layout/Footer";
-import Persona from "./modules/Artifacts/pages/Persona";
+import PersonaDetails from "./modules/Artifacts/persona/pages/PersonaDetails";
 import Canvas from "./modules/Artifacts/pages/Canvas";
 import Script from "./modules/Artifacts/pages/Script";
 import Empathy from "./modules/Artifacts/pages/Empathy";
@@ -47,8 +47,8 @@ import ScriptCreateForm from "./modules/Artifacts/pages/ScriptCreateForm";
 import ScriptsMyScripts from "./modules/Artifacts/pages/ScriptsMyScripts";
 import EmpathyCreateForm from "./modules/Artifacts/pages/EmpathyCreateForm";
 import EmpathyEditForm from "./modules/Artifacts/pages/EmpathyEditForm";
-import PersonaCreateForm from "./modules/Artifacts/pages/PersonaCreateForm";
-import PersonaEditForm from "./modules/Artifacts/pages/PersonaEditForm";
+import CreatePersona from "./modules/Artifacts/persona/pages/CreatePersona";
+import EditPersona from "./modules/Artifacts/persona/pages/EditPersona";
 import Developers from "./modules/Adm+Base/pages/Developers";
 import Reports from "./modules/Adm+Base/pages/Reports";
 import ForgotPassword from "./modules/Adm+Base/pages/ForgotPassword";
@@ -100,10 +100,10 @@ const AppLayout = () => (
               <Route path=":id" element={<EmpathyDesignPatterns />} />
             </Route>
             <Route path="persona">
-              <Route path="create" element={<PersonaCreateForm />} />
+              <Route path="create" element={<CreatePersona />} />
               <Route path=":id">
-                <Route index element={<Persona />} />
-                <Route path="update" element={<PersonaEditForm />} />
+                <Route index element={<PersonaDetails />} />
+                <Route path="update" element={<EditPersona />} />
               </Route>
             </Route>
             <Route path="script">

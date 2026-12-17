@@ -1,7 +1,7 @@
 import { useEffect } from "react";
-import useDefault from "../hooks/useDefault";
+import useDefault from "../../hooks/useDefault";
 import usePersonaApi from "../hooks/usePersonaApi";
-import CardItem from "./CardItem";
+import CardItem from "../../components/CardItem";
 
 const PersonasList = () => {
   const { navigate, exibirTexto } = useDefault();

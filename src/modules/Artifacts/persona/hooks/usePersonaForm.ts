@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { z } from "zod";
-import { FormBase } from "../types/form-base";
-import useDefault from "./useDefault";
+import { FormBase } from "../../types/form-base";
+import useDefault from "../../hooks/useDefault";
 import usePersonaApi from "./usePersonaApi";
 
 interface Inputs extends FormBase {

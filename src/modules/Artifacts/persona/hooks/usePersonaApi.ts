@@ -1,9 +1,9 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import useApiDefault from "./useApiDefault";
-import useDefault from "./useDefault";
+import useApiDefault from "../../hooks/useApiDefault";
+import useDefault from "../../hooks/useDefault";
 import { toast } from "sonner";
-import { PersonaService } from "../services/persona.service";
-import { PersonaUpdateDto } from "../types/dto/persona-update";
+import { PersonaService } from "../../services/persona.service";
+import { PersonaUpdateDto } from "../../types/dto/persona-update";
 
 const usePersonaApi = ({ id }: { id?: string }) => {
   const { queryClient } = useApiDefault();

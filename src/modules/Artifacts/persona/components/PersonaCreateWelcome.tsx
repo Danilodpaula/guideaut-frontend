@@ -1,5 +1,5 @@
-import useDefault from "../hooks/useDefault";
-import { welcome } from "../i18n/persona";
+import useDefault from "../../hooks/useDefault";
+import { welcome } from "../../i18n/persona";
 
 const PersonaCreateWelcome = () => {
   const { exibirTexto } = useDefault();

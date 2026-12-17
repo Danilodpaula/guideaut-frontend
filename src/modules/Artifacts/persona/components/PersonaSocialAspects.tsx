@@ -1,16 +1,16 @@
 import { Controller, useFormContext } from "react-hook-form";
-import useDefault from "../hooks/useDefault";
-import { defaultStereotypes } from "../i18n/persona";
+import useDefault from "../../hooks/useDefault";
+import { defaultSocialAspects } from "../../i18n/persona";
 import PersonaAddOption from "./PersonaAddOption";
 
-const PersonaStereotypesHabits = () => {
+const PersonaSocialAspects = () => {
   const { exibirTexto } = useDefault();
   const { control } = useFormContext();
 
   return (
     <div className="flex flex-col gap-[10px]">
       <h2 className="flex-1 font-bold">
-        {exibirTexto(" Estereótipos ou Manias", " Stereotypes or Quirks")}
+        {exibirTexto(" Aspectos Sociais", " Social Aspects")}
         <small className="text-red-600 ml-2">
           {exibirTexto(
             "Inclua ao menos 1 opção! Ou apenas escreva: Nada",
@@ -21,31 +21,31 @@ const PersonaStereotypesHabits = () => {
       <h2 className="flex-1">
         {" " +
           exibirTexto(
-            "Informe os estereótipos ou manias da persona",
-            "List the persona’s stereotypes or quirks",
+            "Informe os aspectos sociais da persona",
+            "Report the persona's social aspects",
           )}
       </h2>
       <Controller
-        name="stereotypes"
+        name="socialAspects"
         control={control}
         render={({ field: { value: values, onChange } }) => {
           return (
             <PersonaAddOption
-              fieldName="stereotypes"
-              fieldOptions={defaultStereotypes}
+              fieldName="socialAspects"
+              fieldOptions={defaultSocialAspects}
               fixedValuesText={exibirTexto(
-                "Estereótipos/Manias do GuideAut",
-                "Stereotypes/Quirks from GuideAut",
+                "Aspectos sociais e familiares do GuideAut",
+                "Social and familiar aspects from GuideAut",
               )}
               inputPlaceholder={exibirTexto(
-                "Escreva um estereótipo ou mania",
-                "Write a stereotype or quirk",
+                "Escreva um aspecto social ou familiar",
+                "Write a social or familiar aspect",
               )}
               includedValues={values}
               setIncludedValues={onChange}
               includedValuesText={exibirTexto(
-                "Estereótipos/Manias Selecionados",
-                "Selected Stereotypes/Quirks",
+                "Aspectos Selecionados",
+                "Selected Aspects",
               )}
             />
           );
@@ -55,4 +55,4 @@ const PersonaStereotypesHabits = () => {
   );
 };
 
-export default PersonaStereotypesHabits;
+export default PersonaSocialAspects;

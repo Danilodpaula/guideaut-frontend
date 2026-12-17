@@ -3,10 +3,10 @@ import { Input } from "@/components/ui/input";
 import { useEffect, useState } from "react";
 import { useFormContext } from "react-hook-form";
 import { toast } from "sonner";
-import useDefault from "../hooks/useDefault";
+import useDefault from "../../hooks/useDefault";
 import usePersonaDefaultValues from "../hooks/usePersonaDefaultValues";
-import AddOptionAlertDialog from "./AddOptionAlertDialog";
-import RemoveOptionAlertDialog from "./RemoveOptionAlertDialog";
+import AddOptionAlertDialog from "../../components/AddOptionAlertDialog";
+import RemoveOptionAlertDialog from "../../components/RemoveOptionAlertDialog";
 
 interface Props {
   fieldName: string;

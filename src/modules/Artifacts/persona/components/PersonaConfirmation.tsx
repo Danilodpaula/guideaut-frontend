@@ -1,10 +1,10 @@
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { CircleUserRound } from "lucide-react";
 import { useFormContext } from "react-hook-form";
-import useDefault from "../hooks/useDefault";
-import { languages } from "../i18n/autistic-languages";
-import { genders } from "../i18n/genders";
-import ExportPDFButton from "./ExportPDFButton";
+import useDefault from "../../hooks/useDefault";
+import { languages } from "../../i18n/autistic-languages";
+import { genders } from "../../i18n/genders";
+import ExportPDFButton from "../../components/ExportPDFButton";
 import VGA from "./VGA";
 
 const FirstModel = () => {

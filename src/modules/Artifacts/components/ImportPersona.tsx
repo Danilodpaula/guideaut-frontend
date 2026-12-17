@@ -15,7 +15,7 @@ import { Import } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useFormContext } from "react-hook-form";
 import useDefault from "../hooks/useDefault";
-import usePersonaApi from "../hooks/usePersonaApi";
+import usePersonaApi from "../persona/hooks/usePersonaApi";
 import { genders } from "../i18n/genders";
 import { PersonaDto } from "../types/dto/persona";
 

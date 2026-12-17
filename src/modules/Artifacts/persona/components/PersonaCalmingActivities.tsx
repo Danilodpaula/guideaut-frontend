@@ -1,6 +1,6 @@
 import { Controller, useFormContext } from "react-hook-form";
-import useDefault from "../hooks/useDefault";
-import { defaultCalmingActivities } from "../i18n/persona";
+import useDefault from "../../hooks/useDefault";
+import { defaultCalmingActivities } from "../../i18n/persona";
 import PersonaAddOption from "./PersonaAddOption";
 
 const PersonaCalmingActivities = () => {

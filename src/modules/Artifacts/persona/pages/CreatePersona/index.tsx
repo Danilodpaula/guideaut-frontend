@@ -1,31 +1,31 @@
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { FormProvider } from "react-hook-form";
-import BackToArtifactsPageButton from "../components/BackToArtifactsPageButton";
+import BackToArtifactsPageButton from "@/modules/Artifacts/components/BackToArtifactsPageButton";
 import StepsPagination, {
   type StepConfig,
-} from "../components/StepsPagination";
-import Behavior from "../components/Behavior";
-import Cognition from "../components/Cognition";
-import Communication from "../components/Communication";
-import Interaction from "../components/Interaction";
-import PersonaAbout from "../components/PersonaAbout";
-import PersonaCalmingActivities from "../components/PersonaCalmingActivities";
-import PersonaChooseModel from "../components/PersonaChooseModel";
-import PersonaConfirmation from "../components/PersonaConfirmation";
-import PersonaCreateWelcome from "../components/PersonaCreateWelcome";
-import PersonaDemographicData from "../components/PersonaDemographicData";
-import PersonaSocialAspects from "../components/PersonaSocialAspects";
-import PersonaSoftwareAspects from "../components/PersonaSoftwareAspects";
-import PersonaStereotypesHabits from "../components/PersonaStereotypesHabits";
-import PersonaStressfulActivities from "../components/PersonaStressfulActivities";
-import SubmitButton from "../components/SubmitButton";
-import useAuthGuard from "../hooks/useAuthGuard";
-import useDefault from "../hooks/useDefault";
-import usePersonaForm from "../hooks/usePersonaForm";
-import useStepsBlocking from "../hooks/useStepsBlocking";
+} from "@/modules/Artifacts/components/StepsPagination";
+import Behavior from "@/modules/Artifacts/components/Behavior";
+import Cognition from "@/modules/Artifacts/components/Cognition";
+import Communication from "@/modules/Artifacts/components/Communication";
+import Interaction from "@/modules/Artifacts/components/Interaction";
+import PersonaAbout from "@/modules/Artifacts/persona/components/PersonaAbout";
+import PersonaCalmingActivities from "@/modules/Artifacts/persona/components/PersonaCalmingActivities";
+import PersonaChooseModel from "@/modules/Artifacts/persona/components/PersonaChooseModel";
+import PersonaConfirmation from "@/modules/Artifacts/persona/components/PersonaConfirmation";
+import PersonaCreateWelcome from "@/modules/Artifacts/persona/components/PersonaCreateWelcome";
+import PersonaDemographicData from "@/modules/Artifacts/persona/components/PersonaDemographicData";
+import PersonaSocialAspects from "@/modules/Artifacts/persona/components/PersonaSocialAspects";
+import PersonaSoftwareAspects from "@/modules/Artifacts/persona/components/PersonaSoftwareAspects";
+import PersonaStereotypesHabits from "@/modules/Artifacts/persona/components/PersonaStereotypesHabits";
+import PersonaStressfulActivities from "@/modules/Artifacts/persona/components/PersonaStressfulActivities";
+import SubmitButton from "@/modules/Artifacts/components/SubmitButton";
+import useAuthGuard from "@/modules/Artifacts/hooks/useAuthGuard";
+import useDefault from "@/modules/Artifacts/hooks/useDefault";
+import usePersonaForm from "@/modules/Artifacts/persona/hooks/usePersonaForm";
+import useStepsBlocking from "@/modules/Artifacts/hooks/useStepsBlocking";
 
-const PersonaCreateForm = () => {
+const CreatePersona = () => {
   useAuthGuard();
   const [step, setStep] = useState(0);
   const { exibirTexto } = useDefault();
@@ -178,4 +178,4 @@ const PersonaCreateForm = () => {
   );
 };
 
-export default PersonaCreateForm;
+export default CreatePersona;

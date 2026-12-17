@@ -9,7 +9,7 @@ import {
   YAxis,
 } from "recharts";
 import { useVGA } from "../hooks/useVGA";
-import useDefault from "../hooks/useDefault";
+import useDefault from "../../hooks/useDefault";
 
 interface Props {
   interactionList: string[];

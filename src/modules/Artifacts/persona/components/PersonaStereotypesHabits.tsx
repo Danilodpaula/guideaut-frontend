@@ -1,16 +1,16 @@
 import { Controller, useFormContext } from "react-hook-form";
-import useDefault from "../hooks/useDefault";
-import { defaultSoftwareAspects } from "../i18n/persona";
+import useDefault from "../../hooks/useDefault";
+import { defaultStereotypes } from "../../i18n/persona";
 import PersonaAddOption from "./PersonaAddOption";
 
-const PersonaSoftwareAspects = () => {
+const PersonaStereotypesHabits = () => {
   const { exibirTexto } = useDefault();
   const { control } = useFormContext();
 
   return (
     <div className="flex flex-col gap-[10px]">
       <h2 className="flex-1 font-bold">
-        {exibirTexto(" Aspectos de Software", " Software Aspects")}
+        {exibirTexto(" Estereótipos ou Manias", " Stereotypes or Quirks")}
         <small className="text-red-600 ml-2">
           {exibirTexto(
             "Inclua ao menos 1 opção! Ou apenas escreva: Nada",
@@ -21,31 +21,31 @@ const PersonaSoftwareAspects = () => {
       <h2 className="flex-1">
         {" " +
           exibirTexto(
-            "Informe os aspectos de software da persona",
-            "Report the persona's software aspects",
+            "Informe os estereótipos ou manias da persona",
+            "List the persona’s stereotypes or quirks",
           )}
       </h2>
       <Controller
-        name="softwareAspects"
+        name="stereotypes"
         control={control}
         render={({ field: { value: values, onChange } }) => {
           return (
             <PersonaAddOption
-              fieldName="softwareAspects"
-              fieldOptions={defaultSoftwareAspects}
+              fieldName="stereotypes"
+              fieldOptions={defaultStereotypes}
               fixedValuesText={exibirTexto(
-                "Aspectos tecnológicos de software do GuideAut",
-                "Technological software aspects from GuideAut",
+                "Estereótipos/Manias do GuideAut",
+                "Stereotypes/Quirks from GuideAut",
               )}
               inputPlaceholder={exibirTexto(
-                "Escreva um aspecto tecnológico ou de software",
-                "Describe a technological or software-related aspect",
+                "Escreva um estereótipo ou mania",
+                "Write a stereotype or quirk",
               )}
               includedValues={values}
               setIncludedValues={onChange}
               includedValuesText={exibirTexto(
-                "Aspectos Selecionados",
-                "Selected Aspects",
+                "Estereótipos/Manias Selecionados",
+                "Selected Stereotypes/Quirks",
               )}
             />
           );
@@ -55,4 +55,4 @@ const PersonaSoftwareAspects = () => {
   );
 };
 
-export default PersonaSoftwareAspects;
+export default PersonaStereotypesHabits;

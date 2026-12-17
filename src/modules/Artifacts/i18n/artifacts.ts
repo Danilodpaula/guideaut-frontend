@@ -1,6 +1,6 @@
 import CanvasList from "../components/CanvasList";
 import EmpathyList from "../components/EmpathyList";
-import PersonasList from "../components/PersonasList";
+import PersonasList from "../persona/components/PersonasList";
 import ScriptSelection from "../components/ScriptSelection";
 
 export const artifacts = [

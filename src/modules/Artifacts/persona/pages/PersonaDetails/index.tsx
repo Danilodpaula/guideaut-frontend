@@ -1,16 +1,16 @@
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { CircleUserRound } from "lucide-react";
 import { useEffect } from "react";
-import BackToArtifactsPageButton from "../components/BackToArtifactsPageButton";
-import ExportPDFButton from "../components/ExportPDFButton";
-import VGA from "../components/VGA";
-import useAuthGuard from "../hooks/useAuthGuard";
-import useDefault from "../hooks/useDefault";
-import usePersonaApi from "../hooks/usePersonaApi";
-import { languages } from "../i18n/autistic-languages";
-import { genders } from "../i18n/genders";
+import BackToArtifactsPageButton from "@/modules/Artifacts/components/BackToArtifactsPageButton";
+import ExportPDFButton from "@/modules/Artifacts/components/ExportPDFButton";
+import VGA from "@/modules/Artifacts/persona/components/VGA";
+import useAuthGuard from "@/modules/Artifacts/hooks/useAuthGuard";
+import useDefault from "@/modules/Artifacts/hooks/useDefault";
+import usePersonaApi from "@/modules/Artifacts/persona/hooks/usePersonaApi";
+import { languages } from "@/modules/Artifacts/i18n/autistic-languages";
+import { genders } from "@/modules/Artifacts/i18n/genders";
 
-const Persona = () => {
+const PersonaDetails = () => {
   useAuthGuard();
   const { id, contentRef, exibirTexto } = useDefault();
   const { findOnePersona } = usePersonaApi({ id: id });
@@ -213,4 +213,4 @@ const Persona = () => {
   );
 };
 
-export default Persona;
+export default PersonaDetails;

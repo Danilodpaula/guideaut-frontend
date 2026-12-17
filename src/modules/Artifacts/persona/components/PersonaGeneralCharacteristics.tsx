@@ -18,8 +18,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Controller, useFormContext } from "react-hook-form";
-import useDefault from "../hooks/useDefault";
-import { languages } from "../i18n/autistic-languages";
+import useDefault from "../../hooks/useDefault";
+import { languages } from "../../i18n/autistic-languages";
 
 const autismLevels = ["1", "2", "3"];
 

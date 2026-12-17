@@ -17,7 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Controller, useFormContext } from "react-hook-form";
-import useDefault from "../hooks/useDefault";
+import useDefault from "../../hooks/useDefault";
 
 const modelsText = {
   1: {
