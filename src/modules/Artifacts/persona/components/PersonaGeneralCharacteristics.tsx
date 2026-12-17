@@ -2,12 +2,13 @@ import {
   Dialog,
   DialogClose,
   DialogContent,
-  DialogDescription,
   DialogOverlay,
   DialogPortal,
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { CircleHelp } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
@@ -115,24 +116,25 @@ const LanguageDialog = () => {
 
   return (
     <Dialog>
+      {/* P-02: trigger acessível */}
       <DialogTrigger asChild>
-        <i className="cursor-pointer">
+        <Button variant="ghost" size="sm" className="justify-start px-1">
+          <CircleHelp className="h-4 w-4" />
           {exibirTexto(
             "Dúvidas sobre linguagem da persona?",
             "Questions about the persona’s language?",
           )}
-        </i>
+        </Button>
       </DialogTrigger>
       <DialogPortal>
         <DialogOverlay />
-        <DialogContent>
+        <DialogContent aria-describedby={undefined}>
           <DialogTitle>
             {exibirTexto(
               "Os tipos de linguagem da persona são:",
               "The persona’s types of language are:",
             )}
           </DialogTitle>
-          <DialogDescription />
           <div className="flex flex-col">
             <ScrollArea className="h-72 pr-5">
               <p>
@@ -163,9 +165,7 @@ const LanguageDialog = () => {
             </ScrollArea>
           </div>
           <DialogClose asChild>
-            <button className="mt-4 rounded bg-blue-500 px-4 py-2 text-white">
-              OK
-            </button>
+            <Button className="mt-4">{exibirTexto("OK", "OK")}</Button>
           </DialogClose>
         </DialogContent>
       </DialogPortal>
@@ -178,24 +178,25 @@ const SupportLevelDialog = () => {
 
   return (
     <Dialog>
+      {/* P-02: trigger acessível */}
       <DialogTrigger asChild>
-        <i className="cursor-pointer">
+        <Button variant="ghost" size="sm" className="justify-start px-1">
+          <CircleHelp className="h-4 w-4" />
           {exibirTexto(
             "Dúvidas sobre nível de suporte?",
             "Questions about the support level?",
           )}
-        </i>
+        </Button>
       </DialogTrigger>
       <DialogPortal>
         <DialogOverlay />
-        <DialogContent>
+        <DialogContent aria-describedby={undefined}>
           <DialogTitle>
             {exibirTexto(
               "Os níveis de suporte são:",
               "The support levels are:",
             )}
           </DialogTitle>
-          <DialogDescription />
           <div className="flex flex-col">
             <ScrollArea className="h-72 pr-5">
               <p>
@@ -215,9 +216,7 @@ const SupportLevelDialog = () => {
             </ScrollArea>
           </div>
           <DialogClose asChild>
-            <button className="mt-4 rounded bg-blue-500 px-4 py-2 text-white">
-              OK
-            </button>
+            <Button className="mt-4">{exibirTexto("OK", "OK")}</Button>
           </DialogClose>
         </DialogContent>
       </DialogPortal>
@@ -239,7 +238,8 @@ const PersonaGeneralCharacteristics = () => {
         control={control}
         render={({ field: { onChange, value } }) => (
           <Select onValueChange={onChange} value={value}>
-            <SelectTrigger>
+            {/* P-03: id do trigger casa com o htmlFor do Label */}
+            <SelectTrigger id="language">
               <SelectValue
                 placeholder={exibirTexto(
                   "Selecione a linguagem",
@@ -269,7 +269,8 @@ const PersonaGeneralCharacteristics = () => {
         control={control}
         render={({ field: { onChange, value } }) => (
           <Select onValueChange={onChange} value={value}>
-            <SelectTrigger>
+            {/* P-03: id do trigger casa com o htmlFor do Label */}
+            <SelectTrigger id="autismLevel">
               <SelectValue
                 placeholder={exibirTexto(
                   "Selecione o nível de suporte",

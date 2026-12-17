@@ -50,7 +50,8 @@ const PersonalData = () => {
         control={control}
         render={({ field: { onChange, value } }) => (
           <Select onValueChange={onChange} value={value}>
-            <SelectTrigger>
+            {/* P-03: id do trigger casa com o htmlFor do Label */}
+            <SelectTrigger id="gender">
               <SelectValue
                 placeholder={exibirTexto(
                   "Selecione o gênero",

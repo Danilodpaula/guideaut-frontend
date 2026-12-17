@@ -2,12 +2,12 @@ import {
   Dialog,
   DialogClose,
   DialogContent,
-  DialogDescription,
   DialogOverlay,
   DialogPortal,
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Select,
@@ -16,6 +16,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { CircleHelp } from "lucide-react";
 import { Controller, useFormContext } from "react-hook-form";
 import useDefault from "../../hooks/useDefault";
 
@@ -55,21 +56,22 @@ const ModelsDialog = () => {
 
   return (
     <Dialog>
+      {/* P-02: trigger acessível (focável, role de botão) em vez de <i> */}
       <DialogTrigger asChild>
-        <i className="cursor-pointer">
+        <Button variant="ghost" size="sm" className="justify-start px-1">
+          <CircleHelp className="h-4 w-4" />
           {exibirTexto(
             "Dúvidas sobre os modelos?",
             "Questions about the models?",
           )}
-        </i>
+        </Button>
       </DialogTrigger>
       <DialogPortal>
         <DialogOverlay />
-        <DialogContent>
+        <DialogContent aria-describedby={undefined}>
           <DialogTitle>
             {exibirTexto("Os modelos são:", "The models are:")}
           </DialogTitle>
-          <DialogDescription />
           <div className="flex flex-col">
             <ScrollArea className="h-72 pr-5">
               <p>
@@ -84,9 +86,7 @@ const ModelsDialog = () => {
             </ScrollArea>
           </div>
           <DialogClose asChild>
-            <button className="mt-4 rounded bg-blue-500 px-4 py-2 text-white">
-              OK
-            </button>
+            <Button className="mt-4">{exibirTexto("OK", "OK")}</Button>
           </DialogClose>
         </DialogContent>
       </DialogPortal>
@@ -116,7 +116,13 @@ const PersonaChooseModel = () => {
           };
           return (
             <Select onValueChange={changeFunction} value={value}>
-              <SelectTrigger>
+              {/* P-03: nome acessível no trigger (não há Label visual aqui) */}
+              <SelectTrigger
+                aria-label={exibirTexto(
+                  "Escolha o modelo da persona",
+                  "Choose the persona's model",
+                )}
+              >
                 <SelectValue
                   placeholder={exibirTexto(
                     "Escolha o modelo",
