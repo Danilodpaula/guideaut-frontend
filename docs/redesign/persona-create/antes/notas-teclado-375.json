@@ -1,0 +1,127 @@
+[
+  {
+    "tag": "BUTTON",
+    "text": "Toggle Sidebar",
+    "visible": true
+  },
+  {
+    "tag": "BUTTON",
+    "text": "",
+    "visible": true
+  },
+  {
+    "tag": "BUTTON",
+    "text": "",
+    "visible": true
+  },
+  {
+    "tag": "BUTTON",
+    "text": "",
+    "visible": true
+  },
+  {
+    "tag": "BUTTON",
+    "text": "Voltar",
+    "visible": true
+  },
+  {
+    "tag": "BUTTON",
+    "text": "1Welcome",
+    "visible": true
+  },
+  {
+    "tag": "BUTTON",
+    "text": "2Choose Model",
+    "visible": true
+  },
+  {
+    "tag": "BUTTON",
+    "text": "3Demographic Data",
+    "visible": true
+  },
+  {
+    "tag": "BUTTON",
+    "text": "4Social Interaction",
+    "visible": true
+  },
+  {
+    "tag": "BUTTON",
+    "text": "5Communication",
+    "visible": true
+  },
+  {
+    "tag": "BUTTON",
+    "text": "6Behavior",
+    "visible": true
+  },
+  {
+    "tag": "BUTTON",
+    "text": "7Cognition",
+    "visible": true
+  },
+  {
+    "tag": "BUTTON",
+    "text": "8Confirmation",
+    "visible": true
+  },
+  {
+    "tag": "BUTTON",
+    "text": "Next",
+    "visible": true
+  },
+  {
+    "tag": "BODY",
+    "text": "Toggle SidebarGuideAutVoltarCreate Persona1Welcome2Choose Mo",
+    "visible": true
+  },
+  {
+    "tag": "BUTTON",
+    "text": "Toggle Sidebar",
+    "visible": true
+  },
+  {
+    "tag": "BUTTON",
+    "text": "",
+    "visible": true
+  },
+  {
+    "tag": "BUTTON",
+    "text": "",
+    "visible": true
+  },
+  {
+    "tag": "BUTTON",
+    "text": "",
+    "visible": true
+  },
+  {
+    "tag": "BUTTON",
+    "text": "Voltar",
+    "visible": true
+  },
+  {
+    "tag": "BUTTON",
+    "text": "1Welcome",
+    "visible": true
+  },
+  {
+    "tag": "BUTTON",
+    "text": "2Choose Model",
+    "visible": true
+  },
+  {
+    "tag": "BUTTON",
+    "text": "3Demographic Data",
+    "visible": true
+  },
+  {
+    "tag": "BUTTON",
+    "text": "4Social Interaction",
+    "visible": true
+  },
+  {
+    "tag": "BUTTON",
+    "text": "5Communication",
+    "visible": true
+  }
+]

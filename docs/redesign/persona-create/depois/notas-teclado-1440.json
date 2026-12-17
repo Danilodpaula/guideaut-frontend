@@ -1,0 +1,210 @@
+[
+  {
+    "i": 1,
+    "tag": "A",
+    "text": "Home",
+    "visible": true,
+    "outline": "2px solid rgba(0, 0, 0, 0)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(32, 180, 248) 0px 0px 0px 2px, rgba(0, 0"
+  },
+  {
+    "i": 2,
+    "tag": "A",
+    "text": "ProAut Process",
+    "visible": true,
+    "outline": "2px solid rgba(0, 0, 0, 0)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(32, 180, 248) 0px 0px 0px 2px, rgba(0, 0"
+  },
+  {
+    "i": 3,
+    "tag": "A",
+    "text": "Recommendations",
+    "visible": true,
+    "outline": "2px solid rgba(0, 0, 0, 0)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(32, 180, 248) 0px 0px 0px 2px, rgba(0, 0"
+  },
+  {
+    "i": 4,
+    "tag": "A",
+    "text": "Design Patterns",
+    "visible": true,
+    "outline": "2px solid rgba(0, 0, 0, 0)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(32, 180, 248) 0px 0px 0px 2px, rgba(0, 0"
+  },
+  {
+    "i": 5,
+    "tag": "A",
+    "text": "Developers",
+    "visible": true,
+    "outline": "2px solid rgba(0, 0, 0, 0)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(32, 180, 248) 0px 0px 0px 2px, rgba(0, 0"
+  },
+  {
+    "i": 6,
+    "tag": "A",
+    "text": "Help",
+    "visible": true,
+    "outline": "2px solid rgba(0, 0, 0, 0)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(32, 180, 248) 0px 0px 0px 2px, rgba(0, 0"
+  },
+  {
+    "i": 7,
+    "tag": "A",
+    "text": "Search",
+    "visible": true,
+    "outline": "2px solid rgba(0, 0, 0, 0)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(32, 180, 248) 0px 0px 0px 2px, rgba(0, 0"
+  },
+  {
+    "i": 8,
+    "tag": "A",
+    "text": "Artifacts",
+    "visible": true,
+    "outline": "2px solid rgba(0, 0, 0, 0)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(32, 180, 248) 0px 0px 0px 2px, rgba(0, 0"
+  },
+  {
+    "i": 9,
+    "tag": "A",
+    "text": "Personas",
+    "visible": true,
+    "outline": "2px solid rgba(0, 0, 0, 0)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(32, 180, 248) 0px 0px 0px 2px, rgba(0, 0"
+  },
+  {
+    "i": 10,
+    "tag": "A",
+    "text": "Empathy",
+    "visible": true,
+    "outline": "2px solid rgba(0, 0, 0, 0)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(32, 180, 248) 0px 0px 0px 2px, rgba(0, 0"
+  },
+  {
+    "i": 11,
+    "tag": "A",
+    "text": "Canvas",
+    "visible": true,
+    "outline": "2px solid rgba(0, 0, 0, 0)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(32, 180, 248) 0px 0px 0px 2px, rgba(0, 0"
+  },
+  {
+    "i": 12,
+    "tag": "A",
+    "text": "Scripts",
+    "visible": true,
+    "outline": "2px solid rgba(0, 0, 0, 0)",
+    "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 0px, rgb(32, 180, 248) 0px 0px 0px 2px, rgba(0, 0"
+  },
+  {
+    "i": 13,
+    "tag": "BUTTON",
+    "text": "Toggle Sidebar",
+    "visible": true,
+    "outline": "2px solid rgba(0, 0, 0, 0)",
+    "boxShadow": "rgb(250, 250, 250) 0px 0px 0px 2px, rgb(32, 180, 248) 0px 0px 0px 4px, rgba(0, 0"
+  },
+  {
+    "i": 14,
+    "tag": "BUTTON",
+    "text": "",
+    "visible": true,
+    "outline": "2px solid rgba(0, 0, 0, 0)",
+    "boxShadow": "rgb(250, 250, 250) 0px 0px 0px 2px, rgb(32, 180, 248) 0px 0px 0px 4px, rgba(0, 0"
+  },
+  {
+    "i": 15,
+    "tag": "BUTTON",
+    "text": "",
+    "visible": true,
+    "outline": "2px solid rgba(0, 0, 0, 0)",
+    "boxShadow": "rgb(250, 250, 250) 0px 0px 0px 2px, rgb(32, 180, 248) 0px 0px 0px 4px, rgba(0, 0"
+  },
+  {
+    "i": 16,
+    "tag": "BUTTON",
+    "text": "",
+    "visible": true,
+    "outline": "2px solid rgba(0, 0, 0, 0)",
+    "boxShadow": "rgb(250, 250, 250) 0px 0px 0px 2px, rgb(32, 180, 248) 0px 0px 0px 4px, rgba(0, 0"
+  },
+  {
+    "i": 17,
+    "tag": "BUTTON",
+    "text": "Back",
+    "visible": true,
+    "outline": "2px solid rgba(0, 0, 0, 0)",
+    "boxShadow": "rgb(250, 250, 250) 0px 0px 0px 2px, rgb(32, 180, 248) 0px 0px 0px 4px, rgba(0, 0"
+  },
+  {
+    "i": 18,
+    "tag": "BUTTON",
+    "text": "1Welcome",
+    "visible": true,
+    "outline": "2px solid rgba(0, 0, 0, 0)",
+    "boxShadow": "rgb(250, 250, 250) 0px 0px 0px 2px, rgb(32, 180, 248) 0px 0px 0px 4px, rgba(0, 0"
+  },
+  {
+    "i": 19,
+    "tag": "BUTTON",
+    "text": "2Choose Model",
+    "visible": true,
+    "outline": "2px solid rgba(0, 0, 0, 0)",
+    "boxShadow": "rgb(250, 250, 250) 0px 0px 0px 2px, rgb(32, 180, 248) 0px 0px 0px 4px, rgba(0, 0"
+  },
+  {
+    "i": 20,
+    "tag": "BUTTON",
+    "text": "3Demographic Data",
+    "visible": true,
+    "outline": "2px solid rgba(0, 0, 0, 0)",
+    "boxShadow": "rgb(250, 250, 250) 0px 0px 0px 2px, rgb(32, 180, 248) 0px 0px 0px 4px, rgba(0, 0"
+  },
+  {
+    "i": 21,
+    "tag": "BUTTON",
+    "text": "4Social Interaction",
+    "visible": true,
+    "outline": "2px solid rgba(0, 0, 0, 0)",
+    "boxShadow": "rgb(250, 250, 250) 0px 0px 0px 2px, rgb(32, 180, 248) 0px 0px 0px 4px, rgba(0, 0"
+  },
+  {
+    "i": 22,
+    "tag": "BUTTON",
+    "text": "5Communication",
+    "visible": true,
+    "outline": "2px solid rgba(0, 0, 0, 0)",
+    "boxShadow": "rgb(250, 250, 250) 0px 0px 0px 2px, rgb(32, 180, 248) 0px 0px 0px 4px, rgba(0, 0"
+  },
+  {
+    "i": 23,
+    "tag": "BUTTON",
+    "text": "6Behavior",
+    "visible": true,
+    "outline": "2px solid rgba(0, 0, 0, 0)",
+    "boxShadow": "rgb(250, 250, 250) 0px 0px 0px 2px, rgb(32, 180, 248) 0px 0px 0px 4px, rgba(0, 0"
+  },
+  {
+    "i": 24,
+    "tag": "BUTTON",
+    "text": "7Cognition",
+    "visible": true,
+    "outline": "2px solid rgba(0, 0, 0, 0)",
+    "boxShadow": "rgb(250, 250, 250) 0px 0px 0px 2px, rgb(32, 180, 248) 0px 0px 0px 4px, rgba(0, 0"
+  },
+  {
+    "i": 25,
+    "tag": "BUTTON",
+    "text": "Confirmation(complete)",
+    "visible": true,
+    "outline": "2px solid rgba(0, 0, 0, 0)",
+    "boxShadow": "rgb(250, 250, 250) 0px 0px 0px 2px, rgb(32, 180, 248) 0px 0px 0px 4px, rgba(0, 0"
+  }
+]
+// dialog test:
+{
+  "dialogFocus": "OK",
+  "afterEsc": {
+    "open": false,
+    "focus": "Questions about the models?"
+  }
+}
