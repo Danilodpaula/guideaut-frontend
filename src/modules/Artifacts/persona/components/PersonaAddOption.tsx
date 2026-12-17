@@ -83,50 +83,45 @@ const PersonaAddOption = ({
           {exibirTexto("Adiciona", "Add")}
         </Button>
       </div>
-      <div className="flex flex-row justify-evenly mt-[20px]">
-        <div>
-          <div className="flex flex-col items-center gap-2">
-            <h2 className="flex-1 font-bold">{fixedValuesText}</h2>
-            <div className="flex flex-col p-4 border rounded mb-4 gap-[20px] w-[300px] min-h-[400px]">
-              {fixedValues.map((value, i) => {
-                return (
-                  <div key={i} className="flex justify-between">
-                    <p className="text-left">
-                      {exibirTexto(value.pt, value.en)}
-                    </p>
-                    <AddOptionAlertDialog
-                      onClick={() => {
-                        setIncludedValues([
-                          ...includedValues,
-                          exibirTexto(value.pt, value.en),
-                        ]);
-                      }}
-                    />
-                  </div>
-                );
-              })}
-            </div>
+      {/* P-08: grid responsiva (1 coluna em mobile) em vez de colunas fixas w-[300px] */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-[20px] items-start">
+        <div className="flex flex-col items-center gap-2">
+          <h2 className="flex-1 font-bold">{fixedValuesText}</h2>
+          <div className="flex flex-col w-full p-4 border rounded mb-4 gap-[20px] min-h-40">
+            {fixedValues.map((value, i) => {
+              return (
+                <div key={i} className="flex justify-between">
+                  <p className="text-left">{exibirTexto(value.pt, value.en)}</p>
+                  <AddOptionAlertDialog
+                    onClick={() => {
+                      setIncludedValues([
+                        ...includedValues,
+                        exibirTexto(value.pt, value.en),
+                      ]);
+                    }}
+                  />
+                </div>
+              );
+            })}
           </div>
         </div>
-        <div>
-          <div className="flex flex-col items-center gap-2">
-            <h2 className="flex-1 font-bold">{includedValuesText}</h2>
-            <div className="flex flex-col p-4 border rounded mb-4 gap-[20px] w-[300px] min-h-[400px]">
-              {includedValues.map((value, i) => {
-                return (
-                  <div key={i} className="flex justify-between">
-                    <p className="text-left break-all">{value}</p>
-                    <RemoveOptionAlertDialog
-                      onClick={() => {
-                        setIncludedValues(
-                          includedValues.filter((val) => val !== value),
-                        );
-                      }}
-                    />
-                  </div>
-                );
-              })}
-            </div>
+        <div className="flex flex-col items-center gap-2">
+          <h2 className="flex-1 font-bold">{includedValuesText}</h2>
+          <div className="flex flex-col w-full p-4 border rounded mb-4 gap-[20px] min-h-40">
+            {includedValues.map((value, i) => {
+              return (
+                <div key={i} className="flex justify-between">
+                  <p className="text-left break-all">{value}</p>
+                  <RemoveOptionAlertDialog
+                    onClick={() => {
+                      setIncludedValues(
+                        includedValues.filter((val) => val !== value),
+                      );
+                    }}
+                  />
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
