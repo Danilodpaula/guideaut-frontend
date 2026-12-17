@@ -79,7 +79,11 @@ const PersonaAddOption = ({
           onChange={(e) => setInputValue(e.target.value)}
           placeholder={inputPlaceholder}
         />
-        <Button onClick={add} type="button">
+        <Button
+          onClick={add}
+          type="button"
+          className="bg-[hsl(var(--step-active))] text-[hsl(var(--step-active-foreground))] hover:brightness-95"
+        >
           {exibirTexto("Adiciona", "Add")}
         </Button>
       </div>

@@ -191,7 +191,10 @@ const EditPersona = () => {
               </Button>
             )}
             {step === steps.length - 1 && (
-              <SubmitButton disabled={hasMissingItems} />
+              <SubmitButton
+                disabled={hasMissingItems}
+                className="bg-[hsl(var(--step-active))] text-[hsl(var(--step-active-foreground))] hover:brightness-95"
+              />
             )}
           </div>
         </form>

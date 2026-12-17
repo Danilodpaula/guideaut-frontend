@@ -165,7 +165,9 @@ const LanguageDialog = () => {
             </ScrollArea>
           </div>
           <DialogClose asChild>
-            <Button className="mt-4">{exibirTexto("OK", "OK")}</Button>
+            <Button className="bg-[hsl(var(--step-active))] text-[hsl(var(--step-active-foreground))] hover:brightness-95 mt-4">
+              {exibirTexto("OK", "OK")}
+            </Button>
           </DialogClose>
         </DialogContent>
       </DialogPortal>
@@ -216,7 +218,9 @@ const SupportLevelDialog = () => {
             </ScrollArea>
           </div>
           <DialogClose asChild>
-            <Button className="mt-4">{exibirTexto("OK", "OK")}</Button>
+            <Button className="bg-[hsl(var(--step-active))] text-[hsl(var(--step-active-foreground))] hover:brightness-95 mt-4">
+              {exibirTexto("OK", "OK")}
+            </Button>
           </DialogClose>
         </DialogContent>
       </DialogPortal>
