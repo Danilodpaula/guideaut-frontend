@@ -143,7 +143,7 @@ const PersonaChooseModel = () => {
               htmlFor={`model-${model.id}`}
               className={`cursor-pointer rounded-md border-2 p-4 transition-colors hover:border-[hsl(var(--step-active))] focus-within:ring-2 focus-within:ring-ring ${
                 selected
-                  ? "border-[hsl(var(--step-active))] bg-accent"
+                  ? "border-[hsl(var(--step-active))] bg-[hsl(var(--step-active))]/10"
                   : "bg-background"
               }`}
             >
@@ -153,7 +153,7 @@ const PersonaChooseModel = () => {
                   {exibirTexto(model.label.pt, model.label.en)}
                 </span>
               </div>
-              <p className="mt-2 text-sm text-[hsl(var(--muted-strong-foreground))]">
+              <p className="mt-2 text-sm text-foreground">
                 {exibirTexto(
                   modelCardDescriptions[model.id].pt,
                   modelCardDescriptions[model.id].en,

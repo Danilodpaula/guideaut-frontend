@@ -80,10 +80,6 @@ const CreatePersona = () => {
       group: groupStart,
     },
     {
-      label: { pt: "Escolher modelo", en: "Choose Model" },
-      content: <PersonaChooseModel />,
-    },
-    {
       label: { pt: "Dados demográficos", en: "Demographic Data" },
       content: <PersonaDemographicData />,
       fields: ["name", "age", "gender", "language", "supportLevel"],
