@@ -41,3 +41,10 @@ export const resetPasswordWithCodeApi = (payload: {
 }) => {
   return api.post("/auth/reset-password", payload);
 };
+
+/**
+ * Logout — revoga o refresh token no backend.
+ */
+export const logoutApi = (payload: { refreshToken: string }) => {
+  return api.post("/auth/logout", payload);
+};

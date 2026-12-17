@@ -1,6 +1,6 @@
 export interface FormBase {
   name: string;
-  age: number;
+  age: number | "";
   gender: string;
   interaction: string[];
   cognition: string[];

@@ -133,7 +133,7 @@ const useEmpathyForm = ({ id }: Props) => {
     const result = await Empathy.safeParseAsync(data);
 
     if (result.success) {
-      await createEmpathy.mutateAsync(data);
+      await createEmpathy.mutateAsync({ ...data, age: Number(data.age) });
     } else {
       const errors = result.error.errors.map((e) => e.message);
       setErrors(errors);
@@ -239,7 +239,7 @@ const useEmpathyForm = ({ id }: Props) => {
     const result = await Empathy.safeParseAsync(data);
 
     if (result.success) {
-      await updateEmpathy.mutateAsync(data);
+      await updateEmpathy.mutateAsync({ ...data, age: Number(data.age) });
     } else {
       const errors = result.error.errors.map((e) => e.message);
       setErrors(errors);

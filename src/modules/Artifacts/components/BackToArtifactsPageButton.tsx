@@ -1,18 +1,22 @@
+import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import useDefault from "../hooks/useDefault";
 
-const BackToArtifactsPageButton = ({ value }: { value: string }) => {
-  const { navigate, exibirTexto } = useDefault();
+const BackToArtifactsPageButton = ({ path }: { path: string }) => {
+  const { navigate } = useDefault();
   const backFn = () => {
-    navigate("/artifacts", { state: { value: value } });
+    navigate(`/artifacts/${path}`);
   };
 
   return (
-    <Button onClick={backFn} type="button" className="my-[25px]">
-      {exibirTexto(
-        "Voltar para a página de Artefatos",
-        "Go back to Artifacts page",
-      )}
+    <Button
+      onClick={backFn}
+      type="button"
+      variant="ghost"
+      className="my-[25px]"
+    >
+      <ArrowLeft className="h-4 w-4" />
+      <span>Voltar</span>
     </Button>
   );
 };

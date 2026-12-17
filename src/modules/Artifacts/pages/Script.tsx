@@ -75,7 +75,7 @@ const Script = () => {
   return (
     <div className="mx-auto my-4 w-full max-w-3xl px-4 sm:my-8 2xl:max-w-4xl 3xl:max-w-5xl 4xl:max-w-6xl">
       <div className="flex items-center justify-between mb-6">
-        <BackToArtifactsPageButton value="4" />
+        <BackToArtifactsPageButton path="scripts" />
       </div>
       <Card ref={contentRef}>
         <CardHeader>

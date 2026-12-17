@@ -41,6 +41,10 @@ export const translations = {
       recommendations: "Recomendações",
       patterns: "Padrões de Design",
       artifacts: "Artefatos",
+      personas: "Personas",
+      empathy: "Empatia",
+      canvas: "Canvas",
+      scripts: "Roteiros",
       developers: "Desenvolvedores",
     },
     home: {
@@ -315,6 +319,10 @@ export const translations = {
       recommendations: "Recommendations",
       patterns: "Design Patterns",
       artifacts: "Artifacts",
+      personas: "Personas",
+      empathy: "Empathy",
+      canvas: "Canvas",
+      scripts: "Scripts",
       developers: "Developers",
     },
     home: {

@@ -78,10 +78,7 @@ export default function Developers() {
                     <CardTitle className="text-base">{displayName}</CardTitle>
                     <CardDescription className="flex items-center gap-1 text-xs">
                       <User className="h-3 w-3" />
-                      {dev.role ??
-                        (language === "pt-BR"
-                          ? "Desenvolvedor(a)"
-                          : "Developer")}
+                      {language === "pt-BR" ? "Desenvolvedor(a)" : "Developer"}
                     </CardDescription>
                     <p className="text-xs text-muted-foreground">
                       @{dev.login}

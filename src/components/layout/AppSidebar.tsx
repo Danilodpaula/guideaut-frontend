@@ -12,6 +12,10 @@ import {
   FileText as FileTextIcon,
   Code2,
   AlertTriangle,
+  User,
+  Heart,
+  LayoutDashboard,
+  ScrollText,
 } from "lucide-react";
 import { NavLink } from "react-router-dom";
 
@@ -24,6 +28,9 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
   useSidebar,
 } from "@/components/ui/sidebar";
 
@@ -44,10 +51,16 @@ export function AppSidebar() {
       icon: Lightbulb,
     },
     { title: t("nav.patterns"), url: "/design-patterns", icon: Palette },
-    { title: t("nav.artifacts"), url: "/artifacts", icon: FileTextIcon },
     { title: t("nav.developers"), url: "/developers", icon: Code2 },
     { title: t("nav.help"), url: "/help", icon: HelpCircle },
     { title: t("nav.search"), url: "/search", icon: Search },
+  ];
+
+  const artifactItems = [
+    { title: t("nav.personas"), url: "/artifacts/persona", icon: User },
+    { title: t("nav.empathy"), url: "/artifacts/empathy", icon: Heart },
+    { title: t("nav.canvas"), url: "/artifacts/canvas", icon: LayoutDashboard },
+    { title: t("nav.scripts"), url: "/artifacts/scripts", icon: ScrollText },
   ];
 
   const adminItems = [
@@ -82,6 +95,44 @@ export function AppSidebar() {
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
+
+              {/* Artefatos: item pai com sub-menu das categorias */}
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild>
+                  <NavLink
+                    to="/artifacts"
+                    end
+                    className={({ isActive }) =>
+                      isActive
+                        ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                        : "hover:bg-sidebar-accent/50"
+                    }
+                  >
+                    <FileTextIcon className="h-4 w-4" />
+                    <span>{t("nav.artifacts")}</span>
+                  </NavLink>
+                </SidebarMenuButton>
+                <SidebarMenuSub>
+                  {artifactItems.map((item) => (
+                    <SidebarMenuSubItem key={item.title}>
+                      <SidebarMenuSubButton asChild>
+                        <NavLink
+                          to={item.url}
+                          end
+                          className={({ isActive }) =>
+                            isActive
+                              ? "text-sidebar-primary font-medium"
+                              : "text-sidebar-foreground/70 hover:text-sidebar-foreground"
+                          }
+                        >
+                          <item.icon className="h-4 w-4" />
+                          <span>{item.title}</span>
+                        </NavLink>
+                      </SidebarMenuSubButton>
+                    </SidebarMenuSubItem>
+                  ))}
+                </SidebarMenuSub>
+              </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>

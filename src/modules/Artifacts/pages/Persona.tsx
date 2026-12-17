@@ -195,7 +195,7 @@ const Persona = () => {
 
   return (
     <div className="mx-auto w-full max-w-6xl 2xl:max-w-7xl 3xl:max-w-[90rem] 4xl:max-w-[110rem] p-3 sm:p-6">
-      <BackToArtifactsPageButton value="1" />
+      <BackToArtifactsPageButton path="persona" />
       <Card className="flex flex-col mt-[20px]" ref={contentRef}>
         <CardHeader></CardHeader>
         <CardContent>

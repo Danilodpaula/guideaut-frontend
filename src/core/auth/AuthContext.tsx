@@ -7,20 +7,25 @@ import {
   useState,
   useEffect,
   ReactNode,
-  useRef,
 } from "react";
-// REMOVIDO: import { supabase } from "@/integrations/supabase/client";
-import { loginApi, getProfileApi, signupApi } from "@/api/authService"; // IMPORTADO
-import { AuthRequest } from "@/api/types/authTypes"; // IMPORTADO
+import {
+  loginApi,
+  getProfileApi,
+  signupApi,
+  logoutApi,
+} from "@/api/authService";
+import { AuthRequest } from "@/api/types/authTypes";
 
 // ------------------------------------------------------------
-// 🧩 Tipagens (Simplificado para o backend Spring)
+// 🧩 Tipagens (meio de campo com o MeResponse do backend)
 // ------------------------------------------------------------
 interface User {
-  id: string; // Usaremos o email por enquanto
+  id: string;
   email: string;
   name: string;
   roles: string[];
+  displayName?: string | null;
+  bio?: string | null;
 }
 
 interface AuthContextType {
@@ -45,7 +50,6 @@ const REFRESH_KEY = "guideaut_refresh_token";
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const bootstrapped = useRef(false);
 
   // Efeito inicial: Tenta carregar dados do usuário se houver token
   useEffect(() => {
@@ -57,6 +61,18 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     }
   }, []);
 
+  // Sessão expirada (refresh falhou no interceptor do axios)
+  useEffect(() => {
+    const onSessionExpired = () => {
+      localStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(REFRESH_KEY);
+      setUser(null);
+    };
+    window.addEventListener("guideauth:session-expired", onSessionExpired);
+    return () =>
+      window.removeEventListener("guideauth:session-expired", onSessionExpired);
+  }, []);
+
   // ------------------------------------------------------------
   // 🧠 Função para carregar dados do usuário (do backend Spring)
   // ------------------------------------------------------------
@@ -65,13 +81,15 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       // O interceptor do Axios em 'api/client.ts' já injeta o token
       const { data } = await getProfileApi(); // Chama GET /me
 
-      // O backend /me só retorna o email (e roles, se o JWTAuthFilter for ajustado)
-      // Vamos simular os dados do usuário
+      // O backend retorna MeResponse:
+      // { id, name, email, roles, avatarUrl, displayName, bio }
       setUser({
-        id: data.email,
+        id: data.id ?? data.email,
         email: data.email,
-        name: data.email.split("@")[0], // Simples
-        roles: data.roles, // TODO: O backend precisa popular isso
+        name: data.name ?? data.email.split("@")[0],
+        roles: data.roles,
+        displayName: data.displayName,
+        bio: data.bio,
       });
     } catch (error) {
       console.error("❌ Erro ao carregar dados do usuário:", error);
@@ -97,10 +115,21 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const logout = async () => {
-    // TODO: Chamar /auth/logout do backend (passando o refresh token)
+    const refreshToken = localStorage.getItem(REFRESH_KEY);
+
+    // Limpa local primeiro; o logout no backend é fire-and-forget
     localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(REFRESH_KEY);
     setUser(null);
+
+    if (refreshToken) {
+      try {
+        // Revoga o refresh token no backend (POST /auth/logout)
+        await logoutApi({ refreshToken });
+      } catch {
+        // Ignora falha: a sessão local já foi encerrada
+      }
+    }
   };
 
   // ------------------------------------------------------------
@@ -128,14 +157,11 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   // ------------------------------------------------------------
-  // 🛡️ Verificação de permissões (simplificada)
+  // 🛡️ Verificação de permissões
   // ------------------------------------------------------------
   const can = (role: string): boolean => {
     if (!user) return false;
-    console.log("user", user);
-    console.log("user.roles", user.roles);
-    console.log("user.roles.includes(role)", user.roles.includes(role));
-    // O backend precisa popular 'roles' no JWT para isso funcionar 100%
+    // O JWT já carrega as roles (claim "roles") — ex.: ["ADMIN"]
     return user.roles.includes(role);
   };
 

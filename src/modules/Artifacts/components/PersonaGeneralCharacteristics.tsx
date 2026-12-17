@@ -240,7 +240,12 @@ const PersonaGeneralCharacteristics = () => {
         render={({ field: { onChange, value } }) => (
           <Select onValueChange={onChange} value={value}>
             <SelectTrigger>
-              <SelectValue placeholder="" />
+              <SelectValue
+                placeholder={exibirTexto(
+                  "Selecione a linguagem",
+                  "Select the language",
+                )}
+              />
             </SelectTrigger>
             <SelectContent>
               {languages.map((lang) => {
@@ -265,7 +270,12 @@ const PersonaGeneralCharacteristics = () => {
         render={({ field: { onChange, value } }) => (
           <Select onValueChange={onChange} value={value}>
             <SelectTrigger>
-              <SelectValue placeholder="" />
+              <SelectValue
+                placeholder={exibirTexto(
+                  "Selecione o nível de suporte",
+                  "Select the support level",
+                )}
+              />
             </SelectTrigger>
             <SelectContent>
               {autismLevels.map((level) => {

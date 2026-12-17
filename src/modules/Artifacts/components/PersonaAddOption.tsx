@@ -80,7 +80,7 @@ const PersonaAddOption = ({
           placeholder={inputPlaceholder}
         />
         <Button onClick={add} type="button">
-          {exibirTexto("Adicione", "Add")}
+          {exibirTexto("Adiciona", "Add")}
         </Button>
       </div>
       <div className="flex flex-row justify-evenly mt-[20px]">

@@ -39,7 +39,7 @@ const Canvas = () => {
 
   return (
     <div className="mx-auto w-full max-w-7xl 2xl:max-w-[100rem] 3xl:max-w-[120rem] 4xl:max-w-[150rem] space-y-6 p-3 sm:p-8">
-      <BackToArtifactsPageButton value="3" />
+      <BackToArtifactsPageButton path="canvas" />
       <Card ref={contentRef}>
         <CardHeader>
           <div className="flex items-start justify-between">

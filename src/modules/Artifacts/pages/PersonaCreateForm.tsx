@@ -1,7 +1,11 @@
 import { Button } from "@/components/ui/button";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { FormProvider } from "react-hook-form";
+import { toast } from "sonner";
 import BackToArtifactsPageButton from "../components/BackToArtifactsPageButton";
+import StepsPagination, {
+  type StepConfig,
+} from "../components/StepsPagination";
 import Behavior from "../components/Behavior";
 import Cognition from "../components/Cognition";
 import Communication from "../components/Communication";
@@ -11,8 +15,7 @@ import PersonaCalmingActivities from "../components/PersonaCalmingActivities";
 import PersonaChooseModel from "../components/PersonaChooseModel";
 import PersonaConfirmation from "../components/PersonaConfirmation";
 import PersonaCreateWelcome from "../components/PersonaCreateWelcome";
-import PersonaGeneralCharacteristics from "../components/PersonaGeneralCharacteristics";
-import PersonalData from "../components/PersonalData";
+import PersonaDemographicData from "../components/PersonaDemographicData";
 import PersonaSocialAspects from "../components/PersonaSocialAspects";
 import PersonaSoftwareAspects from "../components/PersonaSoftwareAspects";
 import PersonaStereotypesHabits from "../components/PersonaStereotypesHabits";
@@ -28,55 +31,148 @@ const PersonaCreateForm = () => {
   const { exibirTexto } = useDefault();
   const { errors, onCreateSubmit, formMethods } = usePersonaForm({});
 
-  const baseSteps = useMemo(
-    () => [
-      <PersonaCreateWelcome />,
-      <PersonalData />,
-      <PersonaGeneralCharacteristics />,
-      <Behavior />,
-      <Cognition />,
-      <Communication />,
-      <Interaction />,
-      <PersonaChooseModel />,
-    ],
-    [],
-  );
+  const baseSteps: StepConfig[] = [
+    {
+      label: { pt: "Bem-vindo", en: "Welcome" },
+      content: <PersonaCreateWelcome />,
+    },
+    {
+      label: { pt: "Escolher modelo", en: "Choose Model" },
+      content: <PersonaChooseModel />,
+    },
+    {
+      label: { pt: "Dados demográficos", en: "Demographic Data" },
+      content: <PersonaDemographicData />,
+    },
+    {
+      label: { pt: "Interação social", en: "Social Interaction" },
+      content: <Interaction />,
+      field: "interaction",
+    },
+    {
+      label: { pt: "Comunicação", en: "Communication" },
+      content: <Communication />,
+      field: "communication",
+    },
+    {
+      label: { pt: "Comportamento", en: "Behavior" },
+      content: <Behavior />,
+      field: "behavior",
+    },
+    {
+      label: { pt: "Cognição", en: "Cognition" },
+      content: <Cognition />,
+      field: "cognition",
+    },
+  ];
 
-  const model1Steps = useMemo(
-    () => [
-      <PersonaStressfulActivities />,
-      <PersonaCalmingActivities />,
-      <PersonaStereotypesHabits />,
-      <PersonaSocialAspects />,
-      <PersonaSoftwareAspects />,
-    ],
-    [],
-  );
+  const model1Steps: StepConfig[] = [
+    {
+      label: { pt: "Atividades que estressam", en: "Stressful Activities" },
+      content: <PersonaStressfulActivities />,
+      field: "stressfulActivities",
+    },
+    {
+      label: { pt: "Atividades que acalmam", en: "Calming Activities" },
+      content: <PersonaCalmingActivities />,
+      field: "calmingActivities",
+    },
+    {
+      label: { pt: "Esteriotipias e manias", en: "Stereotypies and Habits" },
+      content: <PersonaStereotypesHabits />,
+      field: "stereotypes",
+    },
+    {
+      label: {
+        pt: "Aspectos sociais e familiares",
+        en: "Social and Family Aspects",
+      },
+      content: <PersonaSocialAspects />,
+      field: "socialAspects",
+    },
+    {
+      label: { pt: "Aspectos tecnológicos", en: "Technological Aspects" },
+      content: <PersonaSoftwareAspects />,
+      field: "softwareAspects",
+    },
+  ];
 
-  const model2Steps = useMemo(() => [<PersonaAbout />], []);
+  const model2Steps: StepConfig[] = [
+    {
+      label: { pt: "Sobre", en: "About" },
+      content: <PersonaAbout />,
+    },
+  ];
 
-  const confirmationSteps = useMemo(() => [<PersonaConfirmation />], []);
-
-  const [steps, setSteps] = useState([...baseSteps, ...confirmationSteps]);
+  const confirmationSteps: StepConfig[] = [
+    {
+      label: { pt: "Confirmação", en: "Confirmation" },
+      content: <PersonaConfirmation />,
+    },
+  ];
 
   const model = formMethods.watch("model");
 
-  useEffect(() => {
-    if (model === "1") {
-      setSteps([...baseSteps, ...model1Steps, ...confirmationSteps]);
-    } else if (model === "2") {
-      setSteps([...baseSteps, ...model2Steps, ...confirmationSteps]);
-    } else {
-      setSteps([...baseSteps, ...confirmationSteps]);
-    }
-  }, [model, baseSteps, confirmationSteps, model1Steps, model2Steps]);
+  const steps =
+    model === "1"
+      ? [...baseSteps, ...model1Steps, ...confirmationSteps]
+      : model === "2"
+        ? [...baseSteps, ...model2Steps, ...confirmationSteps]
+        : [...baseSteps, ...confirmationSteps];
 
   const next = () => setStep((s) => Math.min(s + 1, steps.length - 1));
   const back = () => setStep((s) => Math.max(s - 1, 0));
 
+  // Página atual exige ao menos 1 item selecionado para avançar?
+  const currentField = steps[step].field;
+  const currentValues = currentField
+    ? formMethods.watch(currentField as never)
+    : undefined;
+  const currentEmpty =
+    Array.isArray(currentValues) && currentValues.length === 0;
+
+  // Alguma página do fluxo (pelo modelo escolhido) está sem item marcado?
+  const hasMissingItems = steps.some((s) => {
+    if (!s.field) return false;
+    const values = formMethods.getValues(s.field as never);
+    return !Array.isArray(values) || values.length === 0;
+  });
+
+  // Navegação pela paginação: impede pular páginas incompletas
+  const modelIndex = steps.findIndex((s) => s.label.en === "Choose Model");
+  const blockJump = () =>
+    toast.error(
+      exibirTexto(
+        "Complete esta página antes de avançar!",
+        "Complete this page before moving on!",
+      ),
+    );
+
+  const handleSelect = (index: number) => {
+    if (index <= step) {
+      setStep(index);
+      return;
+    }
+    for (let i = step; i < index; i++) {
+      if (i === modelIndex && model === "") {
+        blockJump();
+        return;
+      }
+      const field = steps[i].field;
+      if (field) {
+        const values = formMethods.getValues(field as never);
+        if (!Array.isArray(values) || values.length === 0) {
+          blockJump();
+          return;
+        }
+      }
+    }
+    setStep(index);
+  };
+
   return (
     <div className="mx-auto w-full p-2 sm:p-4 max-w-6xl 2xl:max-w-7xl 3xl:max-w-[90rem] 4xl:max-w-[110rem]">
-      <BackToArtifactsPageButton value="1" />
+      <BackToArtifactsPageButton path="persona" />
       <FormProvider {...formMethods}>
         <form
           onSubmit={formMethods.handleSubmit(onCreateSubmit)}
@@ -85,7 +181,12 @@ const PersonaCreateForm = () => {
           <h2 className="font-bold text-[30px] text-[#20B4F8] pb-[25px]">
             {exibirTexto("Criar Persona", "Create Persona")}
           </h2>
-          <div className="p-4 border rounded mb-4">{steps[step]}</div>
+          <StepsPagination
+            steps={steps}
+            current={step}
+            onSelect={handleSelect}
+          />
+          <div className="p-4 border rounded mb-4">{steps[step].content}</div>
           <div className="flex flex-wrap gap-3 sm:gap-5">
             {step !== 0 && (
               <Button onClick={back} type="button">
@@ -95,13 +196,15 @@ const PersonaCreateForm = () => {
             {step !== steps.length - 1 && (
               <Button
                 onClick={next}
-                disabled={step === 7 && model === ""}
+                disabled={(step === 1 && model === "") || currentEmpty}
                 type="button"
               >
                 {exibirTexto("Próximo", "Next")}
               </Button>
             )}
-            {step === steps.length - 1 && <SubmitButton />}
+            {step === steps.length - 1 && (
+              <SubmitButton disabled={hasMissingItems} />
+            )}
           </div>
         </form>
       </FormProvider>

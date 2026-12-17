@@ -17,7 +17,7 @@ const PersonalData = () => {
   return (
     <div className="flex flex-col gap-[10px]">
       <h2 className="flex-1 mb-[10px] font-bold">
-        {" " + exibirTexto("Dados Pessoais", "Personal Data")}
+        {" " + exibirTexto("Dados Demográficos", "Demographic Data")}
       </h2>
       <Label htmlFor="name">
         {exibirTexto(
@@ -51,7 +51,12 @@ const PersonalData = () => {
         render={({ field: { onChange, value } }) => (
           <Select onValueChange={onChange} value={value}>
             <SelectTrigger>
-              <SelectValue placeholder="" />
+              <SelectValue
+                placeholder={exibirTexto(
+                  "Selecione o gênero",
+                  "Select the gender",
+                )}
+              />
             </SelectTrigger>
             <SelectContent>
               {genders.map((gender) => {

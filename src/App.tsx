@@ -8,7 +8,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { I18nProvider } from "@/core/i18n/I18nContext";
 import { ThemeProvider } from "@/core/theme/ThemeContext";
@@ -75,7 +75,13 @@ const AppLayout = () => (
             <Route path="analysis-phase" element={<AnalysisPhase />} />
             <Route path="ideation-phase" element={<IdeationPhase />} />
             <Route path="prototyping-phase" element={<PrototypingPhase />} />
-            <Route path="artifacts" element={<Artifacts />} />
+            <Route path="artifacts">
+              <Route
+                index
+                element={<Navigate to="/artifacts/persona" replace />}
+              />
+              <Route path=":artifactId" element={<Artifacts />} />
+            </Route>
             <Route path="recommendations" element={<Recommendations />} />
             <Route path="developers" element={<Developers />} />
             <Route path="search" element={<Search />} />

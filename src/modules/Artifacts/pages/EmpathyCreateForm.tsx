@@ -36,7 +36,7 @@ const EmpathyCreateForm = () => {
 
   return (
     <div className="mx-auto p-4">
-      <BackToArtifactsPageButton value="2" />
+      <BackToArtifactsPageButton path="empathy" />
       <FormProvider {...formMethods}>
         <form
           onSubmit={formMethods.handleSubmit(onCreateSubmit)}

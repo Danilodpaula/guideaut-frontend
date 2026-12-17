@@ -41,7 +41,7 @@ const EmpathyDesignPatterns = () => {
 
   return (
     <div className="w-full max-w-3xl 2xl:max-w-4xl 3xl:max-w-5xl 4xl:max-w-6xl mx-auto px-4">
-      <BackToArtifactsPageButton value="2" />
+      <BackToArtifactsPageButton path="empathy" />
       <Card className="flex flex-col" ref={contentRef}>
         <CardHeader>
           <div className="flex items-baseline">
