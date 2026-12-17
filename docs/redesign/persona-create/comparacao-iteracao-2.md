@@ -55,3 +55,14 @@ Performance 68 vs 69 do baseline é **paridade dentro do ruído** (2 rodadas em 
 - `depois-iter2/axe/` — 24 JSONs por rodada.
 - `depois-iter2/lighthouse/` — 2 rodadas da iteração-2 final + **2 rodadas do baseline reconstruído no mesmo horário** (`baseline-iter1-{1,2}.json`, worktree do commit 3b4b584) para evidenciar a deriva de medição.
 - `depois-iter2/notas-teclado-{1440,375}.{json,md}`.
+
+## P-31 — passo "Sobre" do Modelo 2 (verificação funcional, `verify-about.mjs`, adaptados ao fluxo)
+
+| O que mediu                                                                | Antes                                                         | Depois                                                                                                                          |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Nome acessível da área de texto                                            | nenhum (textarea sem label/id)                                | `For About` via `htmlFor`+`id` (getByRole textbox responde)                                                                     |
+| Limite do zod (20–200)                                                     | invisível ao usuário                                          | contador anunciável (`aria-live=polite`) "15 / 200 caracteres (mínimo 20)"                                                      |
+| Erro <20 caracteres                                                        | só no submit final, no resumo genérico                        | inline no blur: "O sobre deve ter pelo menos 20 caracteres!" + `aria-invalid` (verificação funcional)                           |
+| Correção o limiar                                                          | —                                                             | erro limpa e contador volta ao neutro ("49 / 200") sem submeter                                                                 |
+| axe no passo Sobre (desktop 1440, claro, mouse sobre o Next = hover ativo) | 5 nós (1 na rota: `.ml-auto` em `hover:bg-primary/90` 2,18:1) | 4 nós — todos de layout global (logo/nav/footer); 0 na rota                                                                     |
+| CTAs das rotas de persona em hover                                         | fundo vira `primary/90` (2,18:1)                              | fundo permanece `--step-active` (#0A74A9 escuro) com `brightness(0.95)` (medido via `getComputedStyle` com mouse sobre o botão) |
