@@ -33,9 +33,11 @@
     --secondary-foreground: 222 84% 5%;
 
     /* P-01/P-06: passo ativo do stepper — azul escuro o suficiente
-       para contraste AA do texto branco sobre fundo primário (4,7:1) */
-    --step-active: 200 89% 38%;
+       para contraste AA do texto branco sobre fundo primário (5,3:1) */
+    --step-active: 200 89% 35%;
     --step-active-foreground: 0 0% 100%;
+    /* Cinza "strong": para passos inativos e placeholders (AA nos dois temas) */
+    --muted-strong-foreground: 215 16% 47%;
 
     /* Áreas neutras (chips, abas, placeholders) */
     --muted: 210 40% 96%;
@@ -104,6 +106,7 @@
     /* P-01/P-06: no escuro, passo ativo usa o azul claro com texto escuro (8:1) */
     --step-active: 199 94% 55%;
     --step-active-foreground: 222 84% 5%;
+    --muted-strong-foreground: 217 33% 72%;
     --secondary: 48 100% 67%;
     --secondary-foreground: 222 84% 5%; /* Texto do badge 'secondary' (escuro) */
     --accent: 142 71% 45%;

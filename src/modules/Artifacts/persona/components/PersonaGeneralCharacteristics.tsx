@@ -239,7 +239,10 @@ const PersonaGeneralCharacteristics = () => {
         render={({ field: { onChange, value } }) => (
           <Select onValueChange={onChange} value={value}>
             {/* P-03: id do trigger casa com o htmlFor do Label */}
-            <SelectTrigger id="language">
+            <SelectTrigger
+              id="language"
+              className="placeholder:text-[hsl(var(--muted-strong-foreground))]"
+            >
               <SelectValue
                 placeholder={exibirTexto(
                   "Selecione a linguagem",
@@ -270,7 +273,10 @@ const PersonaGeneralCharacteristics = () => {
         render={({ field: { onChange, value } }) => (
           <Select onValueChange={onChange} value={value}>
             {/* P-03: id do trigger casa com o htmlFor do Label */}
-            <SelectTrigger id="autismLevel">
+            <SelectTrigger
+              id="autismLevel"
+              className="placeholder:text-[hsl(var(--muted-strong-foreground))]"
+            >
               <SelectValue
                 placeholder={exibirTexto(
                   "Selecione o nível de suporte",

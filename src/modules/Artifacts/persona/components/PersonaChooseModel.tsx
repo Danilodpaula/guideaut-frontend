@@ -122,6 +122,7 @@ const PersonaChooseModel = () => {
                   "Escolha o modelo da persona",
                   "Choose the persona's model",
                 )}
+                className="placeholder:text-[hsl(var(--muted-strong-foreground))]"
               >
                 <SelectValue
                   placeholder={exibirTexto(

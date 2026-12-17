@@ -52,7 +52,7 @@ const StepsPagination = ({
             className={
               isCurrent
                 ? "bg-[hsl(var(--step-active))] text-[hsl(var(--step-active-foreground))]"
-                : "text-muted-foreground"
+                : "text-[hsl(var(--muted-strong-foreground))]"
             }
             onClick={() => onSelect(index)}
           >
