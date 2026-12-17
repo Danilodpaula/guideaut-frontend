@@ -32,6 +32,24 @@ const CreatePersona = () => {
   // P-13: limpar o rascunho após criado com sucesso (via ref, para não criar
   // dependência circular entre usePersonaForm e useDraftPersistence)
   const clearDraftRef = useRef<() => void>(() => {});
+  const hasMounted = useRef(false);
+  useEffect(() => {
+    // P-24 (iter. 2): na troca de passo, o conteúdo volta ao topo e o label
+    // do passo é anunciável (foco no container; sem animação com reduced motion)
+    if (!hasMounted.current) {
+      hasMounted.current = true;
+      return;
+    }
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    contentRef.current?.scrollIntoView({
+      behavior: prefersReduced ? "auto" : "smooth",
+      block: "start",
+    });
+    contentRef.current?.focus({ preventScroll: true });
+  }, [step]);
+
   const { errors, onCreateSubmit, formMethods } = usePersonaForm({
     onSaved: () => clearDraftRef.current(),
   });
@@ -160,6 +178,8 @@ const CreatePersona = () => {
 
   const next = () => setStep((s) => Math.min(s + 1, steps.length - 1));
   const back = () => setStep((s) => Math.max(s - 1, 0));
+  // P-24: container do passo recebe foco na transição
+  const contentRef = useRef<HTMLDivElement>(null);
 
   // Bloqueio de avanço/pulo: página atual e páginas do fluxo precisam estar completas
   const { isStepComplete, hasMissingItems, handleSelect } = useStepsBlocking({
@@ -217,7 +237,16 @@ const CreatePersona = () => {
             onSelect={handleSelect}
             isStepComplete={(index) => isStepComplete(index)}
           />
-          <div className="p-4 border rounded mb-4">{steps[step].content}</div>
+          {/* P-24: container do passo é alvo de foco e scroll na transição */}
+          <div
+            ref={contentRef}
+            tabIndex={-1}
+            role="group"
+            aria-label={exibirTexto(steps[step].label.pt, steps[step].label.en)}
+            className="p-4 border rounded mb-4 focus:outline-none"
+          >
+            {steps[step].content}
+          </div>
           <div className="flex flex-wrap gap-3 sm:gap-5">
             {/* P-25 (iter. 2): Back seguro em weight secundário; CTA primário à direita */}
             {step !== 0 && (

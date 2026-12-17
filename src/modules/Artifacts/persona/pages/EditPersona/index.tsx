@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FormProvider } from "react-hook-form";
 import BackToArtifactsPageButton from "@/modules/Artifacts/components/BackToArtifactsPageButton";
 import StepsPagination, {
@@ -147,6 +147,24 @@ const EditPersona = () => {
     }
   }, [data]);
 
+  // P-24 (iter. 2): transição de passo igual ao CreatePersona
+  const hasMounted = useRef(false);
+  const contentRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!hasMounted.current) {
+      hasMounted.current = true;
+      return;
+    }
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    contentRef.current?.scrollIntoView({
+      behavior: prefersReduced ? "auto" : "smooth",
+      block: "start",
+    });
+    contentRef.current?.focus({ preventScroll: true });
+  }, [step]);
+
   const steps =
     model === "1"
       ? [...baseSteps, ...model1Steps, ...confirmationSteps]
@@ -198,7 +216,16 @@ const EditPersona = () => {
             onSelect={handleSelect}
             isStepComplete={(index) => isStepComplete(index)}
           />
-          <div className="p-4 border rounded mb-4">{steps[step].content}</div>
+          {/* P-24: container do passo é alvo de foco e scroll na transição */}
+          <div
+            ref={contentRef}
+            tabIndex={-1}
+            role="group"
+            aria-label={exibirTexto(steps[step].label.pt, steps[step].label.en)}
+            className="p-4 border rounded mb-4 focus:outline-none"
+          >
+            {steps[step].content}
+          </div>
           <div className="flex flex-wrap gap-3 sm:gap-5">
             {/* P-25 (iter. 2): hierarquia Back/Next igual ao CreatePersona */}
             {step !== 0 && (
