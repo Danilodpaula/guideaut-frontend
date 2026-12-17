@@ -33,8 +33,21 @@ const VGA = ({
 
   const { exibirTexto } = useDefault();
 
+  // P-14: equivalente textual do gráfico para leitores de tela
+  const summary = dataVGA
+    .map((item) => `${exibirTexto(item.pt, item.en)}: ${item.percentage}%`)
+    .join("; ");
+
   return (
     <div>
+      {/* P-14: resumo textual anunciável — WCAG 1.1.1 */}
+      <p className="sr-only">
+        {exibirTexto(
+          "Nível de comprometimento por dimensão: ",
+          "Level of impairment per dimension: ",
+        )}
+        {summary}
+      </p>
       <ResponsiveContainer width={"100%"} height={300}>
         <LineChart
           data={dataVGA}
@@ -46,14 +59,19 @@ const VGA = ({
           }}
         >
           <CartesianGrid strokeDasharray={"3 3"} />
-          <XAxis dataKey={exibirTexto("pt", "en")} />
+          {/* P-14: interval=0 + fonte menor — todas as 4 dimensões visíveis no eixo X */}
+          <XAxis
+            dataKey={exibirTexto("pt", "en")}
+            interval={0}
+            tick={{ fontSize: 11 }}
+          />
           <YAxis unit={"%"} />
           <Tooltip formatter={(value) => `${value}%`} />
           <Legend />
           <Line
             type={"linear"}
             dataKey={"percentage"}
-            stroke={"#20B4F8"}
+            stroke={"#0B7AB8"}
             name={exibirTexto(
               "Nível de Comprometimento",
               "Level of Impairment",
