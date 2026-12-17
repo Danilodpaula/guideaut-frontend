@@ -42,10 +42,28 @@ const CreatePersona = () => {
   });
   clearDraftRef.current = clearDraft;
 
+  // P-17 (iter. 2): fases do wizard — reduzem a carga do stepper (Hick:
+  // 5 grupos < 13 passos de mesmo peso)
+  const groupStart = { pt: "Início", en: "Start" };
+  const groupData = { pt: "Dados", en: "Data" };
+  const groupCharacteristics = { pt: "Características", en: "Characteristics" };
+  const groupRoutine = { pt: "Rotina", en: "Routine" };
+  const groupDetails = {
+    pt: "Mais sobre a persona",
+    en: "More about the persona",
+  };
+  const groupReview = { pt: "Revisão", en: "Review" };
+
   const baseSteps: StepConfig[] = [
     {
       label: { pt: "Bem-vindo", en: "Welcome" },
       content: <PersonaCreateWelcome />,
+      group: groupStart,
+    },
+    {
+      label: { pt: "Escolher modelo", en: "Choose Model" },
+      content: <PersonaChooseModel />,
+      group: groupStart,
     },
     {
       label: { pt: "Escolher modelo", en: "Choose Model" },
@@ -55,26 +73,31 @@ const CreatePersona = () => {
       label: { pt: "Dados demográficos", en: "Demographic Data" },
       content: <PersonaDemographicData />,
       fields: ["name", "age", "gender", "language", "supportLevel"],
+      group: groupData,
     },
     {
       label: { pt: "Interação social", en: "Social Interaction" },
       content: <Interaction />,
       field: "interaction",
+      group: groupCharacteristics,
     },
     {
       label: { pt: "Comunicação", en: "Communication" },
       content: <Communication />,
       field: "communication",
+      group: groupCharacteristics,
     },
     {
       label: { pt: "Comportamento", en: "Behavior" },
       content: <Behavior />,
       field: "behavior",
+      group: groupCharacteristics,
     },
     {
       label: { pt: "Cognição", en: "Cognition" },
       content: <Cognition />,
       field: "cognition",
+      group: groupCharacteristics,
     },
   ];
 
@@ -83,16 +106,19 @@ const CreatePersona = () => {
       label: { pt: "Atividades que estressam", en: "Stressful Activities" },
       content: <PersonaStressfulActivities />,
       field: "stressfulActivities",
+      group: groupRoutine,
     },
     {
       label: { pt: "Atividades que acalmam", en: "Calming Activities" },
       content: <PersonaCalmingActivities />,
       field: "calmingActivities",
+      group: groupRoutine,
     },
     {
       label: { pt: "Esteriotipias e manias", en: "Stereotypies and Habits" },
       content: <PersonaStereotypesHabits />,
       field: "stereotypes",
+      group: groupRoutine,
     },
     {
       label: {
@@ -101,11 +127,13 @@ const CreatePersona = () => {
       },
       content: <PersonaSocialAspects />,
       field: "socialAspects",
+      group: groupRoutine,
     },
     {
       label: { pt: "Aspectos tecnológicos", en: "Technological Aspects" },
       content: <PersonaSoftwareAspects />,
       field: "softwareAspects",
+      group: groupRoutine,
     },
   ];
 
@@ -113,6 +141,7 @@ const CreatePersona = () => {
     {
       label: { pt: "Sobre", en: "About" },
       content: <PersonaAbout />,
+      group: groupDetails,
     },
   ];
 
@@ -120,6 +149,7 @@ const CreatePersona = () => {
     {
       label: { pt: "Confirmação", en: "Confirmation" },
       content: <PersonaConfirmation />,
+      group: groupReview,
     },
   ];
 
@@ -193,12 +223,9 @@ const CreatePersona = () => {
           />
           <div className="p-4 border rounded mb-4">{steps[step].content}</div>
           <div className="flex flex-wrap gap-3 sm:gap-5">
+            {/* P-25 (iter. 2): Back seguro em weight secundário; CTA primário à direita */}
             {step !== 0 && (
-              <Button
-                onClick={back}
-                type="button"
-                className="bg-[hsl(var(--step-active))] text-[hsl(var(--step-active-foreground))] hover:brightness-95"
-              >
+              <Button onClick={back} type="button" variant="outline">
                 {exibirTexto("Voltar", "Back")}
               </Button>
             )}
@@ -208,7 +235,7 @@ const CreatePersona = () => {
                 disabled={!isStepComplete(step)}
                 type="button"
                 // P-01: CTA com azul AA (o branco sobre bg-primary falha 2,34:1)
-                className="bg-[hsl(var(--step-active))] text-[hsl(var(--step-active-foreground))] hover:brightness-95"
+                className="ml-auto bg-[hsl(var(--step-active))] text-[hsl(var(--step-active-foreground))] hover:brightness-95"
                 title={nextDisabledReason}
                 aria-describedby={
                   nextDisabledReason ? "next-disabled-reason" : undefined
@@ -226,7 +253,7 @@ const CreatePersona = () => {
             {step === steps.length - 1 && (
               <SubmitButton
                 disabled={hasMissingItems}
-                className="bg-[hsl(var(--step-active))] text-[hsl(var(--step-active-foreground))] hover:brightness-95"
+                className="ml-auto bg-[hsl(var(--step-active))] text-[hsl(var(--step-active-foreground))] hover:brightness-95"
               />
             )}
           </div>

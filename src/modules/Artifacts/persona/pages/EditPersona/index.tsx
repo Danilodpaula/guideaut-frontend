@@ -33,35 +33,52 @@ const EditPersona = () => {
   const [step, setStep] = useState(0);
   const { onUpdateSubmit, errors, formMethods } = usePersonaForm({ id: id });
 
+  // P-17 (iter. 2): mesmas fases do CreatePersona (Nielsen #4 — consistência)
+  const groupData = { pt: "Dados", en: "Data" };
+  const groupCharacteristics = { pt: "Características", en: "Characteristics" };
+  const groupModel = { pt: "Modelo", en: "Model" };
+  const groupRoutine = { pt: "Rotina", en: "Routine" };
+  const groupDetails = {
+    pt: "Mais sobre a persona",
+    en: "More about the persona",
+  };
+  const groupReview = { pt: "Revisão", en: "Review" };
+
   const baseSteps: StepConfig[] = [
     {
       label: { pt: "Dados demográficos", en: "Demographic Data" },
       content: <PersonaDemographicData />,
       fields: ["name", "age", "gender", "language", "supportLevel"],
+      group: groupData,
     },
     {
       label: { pt: "Interação social", en: "Social Interaction" },
       content: <Interaction />,
       field: "interaction",
+      group: groupCharacteristics,
     },
     {
       label: { pt: "Comunicação", en: "Communication" },
       content: <Communication />,
       field: "communication",
+      group: groupCharacteristics,
     },
     {
       label: { pt: "Comportamento", en: "Behavior" },
       content: <Behavior />,
       field: "behavior",
+      group: groupCharacteristics,
     },
     {
       label: { pt: "Cognição", en: "Cognition" },
       content: <Cognition />,
       field: "cognition",
+      group: groupCharacteristics,
     },
     {
       label: { pt: "Escolher modelo", en: "Choose Model" },
       content: <PersonaChooseModel />,
+      group: groupModel,
     },
   ];
 
@@ -70,16 +87,19 @@ const EditPersona = () => {
       label: { pt: "Atividades que estressam", en: "Stressful Activities" },
       content: <PersonaStressfulActivities />,
       field: "stressfulActivities",
+      group: groupRoutine,
     },
     {
       label: { pt: "Atividades que acalmam", en: "Calming Activities" },
       content: <PersonaCalmingActivities />,
       field: "calmingActivities",
+      group: groupRoutine,
     },
     {
       label: { pt: "Esteriotipias e manias", en: "Stereotypies and Habits" },
       content: <PersonaStereotypesHabits />,
       field: "stereotypes",
+      group: groupRoutine,
     },
     {
       label: {
@@ -88,11 +108,13 @@ const EditPersona = () => {
       },
       content: <PersonaSocialAspects />,
       field: "socialAspects",
+      group: groupRoutine,
     },
     {
       label: { pt: "Aspectos tecnológicos", en: "Technological Aspects" },
       content: <PersonaSoftwareAspects />,
       field: "softwareAspects",
+      group: groupRoutine,
     },
   ];
 
@@ -100,6 +122,7 @@ const EditPersona = () => {
     {
       label: { pt: "Sobre", en: "About" },
       content: <PersonaAbout />,
+      group: groupDetails,
     },
   ];
 
@@ -107,6 +130,7 @@ const EditPersona = () => {
     {
       label: { pt: "Confirmação", en: "Confirmation" },
       content: <PersonaConfirmation />,
+      group: groupReview,
     },
   ];
 
@@ -176,12 +200,9 @@ const EditPersona = () => {
           />
           <div className="p-4 border rounded mb-4">{steps[step].content}</div>
           <div className="flex flex-wrap gap-3 sm:gap-5">
+            {/* P-25 (iter. 2): hierarquia Back/Next igual ao CreatePersona */}
             {step !== 0 && (
-              <Button
-                onClick={back}
-                type="button"
-                className="bg-[hsl(var(--step-active))] text-[hsl(var(--step-active-foreground))] hover:brightness-95"
-              >
+              <Button onClick={back} type="button" variant="outline">
                 {exibirTexto("Voltar", "Back")}
               </Button>
             )}
@@ -190,6 +211,7 @@ const EditPersona = () => {
                 onClick={next}
                 disabled={!isStepComplete(step)}
                 type="button"
+                className="ml-auto bg-[hsl(var(--step-active))] text-[hsl(var(--step-active-foreground))] hover:brightness-95"
               >
                 {exibirTexto("Próximo", "Next")}
               </Button>
@@ -197,7 +219,7 @@ const EditPersona = () => {
             {step === steps.length - 1 && (
               <SubmitButton
                 disabled={hasMissingItems}
-                className="bg-[hsl(var(--step-active))] text-[hsl(var(--step-active-foreground))] hover:brightness-95"
+                className="ml-auto bg-[hsl(var(--step-active))] text-[hsl(var(--step-active-foreground))] hover:brightness-95"
               />
             )}
           </div>
