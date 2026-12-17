@@ -6,7 +6,6 @@ import { useFormContext } from "react-hook-form";
 import { toast } from "sonner";
 import useDefault from "../../hooks/useDefault";
 import usePersonaDefaultValues from "../hooks/usePersonaDefaultValues";
-import RemoveOptionAlertDialog from "../../components/RemoveOptionAlertDialog";
 
 interface Props {
   fieldName: string;
@@ -44,6 +43,26 @@ const PersonaAddOption = ({
     filterValues(watchValue);
   }, [watchValue]);
 
+  // P-31 (iter. 3): remover em 1 clique, sem diálogo de confirmação —
+  // reversão via toast "Desfazer" (6s), melhor UX que modal bloqueante
+  const removeItem = (index: number) => {
+    const remaining = includedValues.filter((_, idx) => idx !== index);
+    const removed = includedValues[index];
+    setIncludedValues(remaining);
+    toast.success(exibirTexto("Item removido.", "Item removed."), {
+      duration: 6000,
+      action: {
+        label: exibirTexto("Desfazer", "Undo"),
+        onClick: () => {
+          // restaura o item na posição original do snapshot
+          const restored = [...remaining];
+          restored.splice(Math.min(index, restored.length), 0, removed);
+          setIncludedValues(restored);
+        },
+      },
+    });
+  };
+
   const add = () => {
     const input = inputValue.trim();
 
@@ -73,36 +92,49 @@ const PersonaAddOption = ({
     }
   };
 
+  // CTA só habilita no intervalo válido (sem toast para erro "mudo" de clique)
+  const canAdd =
+    inputValue.trim().length >= 3 && inputValue.trim().length <= 200;
+
   return (
     <div>
-      {/* P-20 (iter. 2): Enter no input também adiciona (convenção de web forms) */}
-      <div className="flex gap-2">
-        <Input
-          className="h-9"
-          value={inputValue}
-          onChange={(e) => setInputValue(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") {
-              e.preventDefault();
-              add();
-            }
-          }}
-          placeholder={inputPlaceholder}
-        />
-        <Button onClick={add} type="button" size="sm" className="step-cta">
-          {exibirTexto("Adiciona", "Add")}
-        </Button>
-      </div>
       {/* P-08: grid responsiva (1 coluna em mobile) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 items-start">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-stretch">
         <section className="flex flex-col gap-1.5">
-          <h3 className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-[hsl(var(--muted-strong-foreground))]">
+          {/* P-33: cabeçalho leve — sem caixa-alta/negrito pesado */}
+          <h3 className="flex items-center justify-between text-xs font-medium text-[hsl(var(--muted-strong-foreground))]">
             {fixedValuesText}
             <span className="tabular-nums" aria-hidden="true">
               ({fixedValues.length})
             </span>
           </h3>
+          {/* P-32 (iter. 3): composer integrado — Input + Adiciona na primeira
+              linha da mesma caixa das opções do sistema */}
           <ul className="flex flex-col w-full border rounded-md divide-y divide-border">
+            <li className="flex items-center gap-1.5 px-1.5 py-1.5">
+              <Input
+                className="h-8 text-sm border-0 shadow-none focus-visible:ring-0 focus-visible:ring-offset-0 px-3 bg-transparent"
+                value={inputValue}
+                onChange={(e) => setInputValue(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    add();
+                  }
+                }}
+                placeholder={inputPlaceholder}
+              />
+              <Button
+                onClick={add}
+                type="button"
+                size="sm"
+                className="step-cta h-8 px-3 text-xs"
+                disabled={!canAdd}
+                aria-disabled={!canAdd}
+              >
+                {exibirTexto("Adiciona", "Add")}
+              </Button>
+            </li>
             {fixedValues.length === 0 && (
               <li className="px-3 py-2.5 text-sm text-[hsl(var(--muted-strong-foreground))]">
                 {exibirTexto(
@@ -119,12 +151,12 @@ const PersonaAddOption = ({
                 <span className="text-sm">
                   {exibirTexto(value.pt, value.en)}
                 </span>
-                {/* P-19 (iter. 2): adicionar em 1 clique (item migra de lista) */}
+                {/* P-19 + P-33: adicionar em 1 clique, botão ghost (sem borda) */}
                 <Button
                   type="button"
-                  variant="outline"
+                  variant="ghost"
                   size="sm"
-                  className="h-7 w-7 shrink-0 p-0"
+                  className="h-7 w-7 shrink-0 p-0 text-primary"
                   onClick={() => {
                     setIncludedValues([
                       ...includedValues,
@@ -143,7 +175,7 @@ const PersonaAddOption = ({
           </ul>
         </section>
         <section className="flex flex-col gap-1.5">
-          <h3 className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-[hsl(var(--muted-strong-foreground))]">
+          <h3 className="flex items-center justify-between text-xs font-medium text-[hsl(var(--muted-strong-foreground))]">
             {includedValuesText}
             {/* P-21 (iter. 2): contador no lugar do aviso vermelho permanente */}
             <span className="tabular-nums" aria-hidden="true">
@@ -166,14 +198,17 @@ const PersonaAddOption = ({
                 className="flex items-center justify-between gap-2 px-3 py-1.5"
               >
                 <span className="text-sm break-all">{value}</span>
-                <RemoveOptionAlertDialog
-                  buttonClassName="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border text-destructive hover:bg-accent"
-                  onClick={() => {
-                    setIncludedValues(
-                      includedValues.filter((val) => val !== value),
-                    );
-                  }}
-                />
+                {/* P-19/P-21 + P-33: remoção direta com desfaço, botão ghost neutro que pinta de destrutivo no hover */}
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  aria-label={exibirTexto("Remover", "Remove")}
+                  className="h-7 w-7 shrink-0 p-0 text-muted-foreground hover:text-destructive"
+                  onClick={() => removeItem(i)}
+                >
+                  <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                </Button>
               </div>
             ))}
           </div>

@@ -70,3 +70,16 @@ Performance 68 vs 69 do baseline é **paridade dentro do ruído** (2 rodadas em 
 ## Compactação dos passos da Rotina (P-19/P-21/P-22, refinamento)
 
 Os 5 passos da fase Rotina (`PersonaAddOption`) foram compactados mantendo comportamento: linhas de lista com `px-3/py-1.5` e separadores (antes `gap-[20px]` em caixas soltas), rótulos em caixa-baixa alinhados à esquerda com contadores (antes títulos centrados grandes), caixa de seleção vazia com 2 linhas de empty-state (antes `min-h-40` vazia), botões h-7 (antes 30px "+" / h-9), input h-9 + botão Add `size=sm`. Efeito: a altura da linha cai de ~60px para ~37px e o passo típico (5 sugestões) passa a caber sem rolagem. Evidência atualizada: `depois-iter2/screenshots/estado-add-option-desktop-1440.png` (submit re-verificado em duas rodadas).
+
+## Remoção sem confirmação (iter. 3, refinamento)
+
+O fluxo de remoção em `PersonaAddOption` (5 passos da fase Rotina) trocou o `RemoveOptionAlertDialog` (modal bloqueante, 2 cliques) por **remoção direta em 1 clique com `toast` "Desfazer" (6s)** — padrão de reversão ao invés de confirmação: a remoção é barata de anular (o item retorna à posição original via snapshot do array; o `onChange` do Controller não aceita updater funcional, logo o snapshot é capturado no clique). O `RemoveOptionAlertDialog` permanece usado por `ScriptNewQuestions.tsx` (fora do escopo desta rota).
+
+Mudanças no mesmo componente na iteração 3:
+
+- Botão **Adiciona** desabilitado fora do intervalo 3–200 caracteres (feedback inline de affordance; os toasts de erro continuam válidos via Enter).
+- **Composer integrado (P-32)**: o Input + botão "Adiciona" deixaram de ser uma barra solta acima do grid e passaram a ser a primeira linha da caixa de opções do sistema (fundo `muted`, divisória inferior). Digitar um novo item e escolher uma sugestão passam a ser visualmente a mesma tarefa — "adicionar opção" — com a lista de selecionados como destino à direita. O Enter continua adicionando (P-20).
+- **Redução de carga visual (P-33, iter. 3)**: por linha, saíram duas camadas de contorno — banda `muted` do composer (input transparente, sem borda própria) e a **borda de cada botão de linha** (+ e lixeira viraram `ghost`, sem contorno; cor só no ícone: `text-primary` no +, `text-muted-foreground`→`text-destructive` no hover da lixeira). Cabeçalhos das listas saíram de `uppercase`/`font-semibold`/tracking largo para caixa normal com `font-medium`. Resultado: a caixa é o único contorno da linha; ações aparecem como ícones discretos, não como "botões".
+- `tsc --noEmit` limpo.
+
+Pendente de re-medição: rodar axe + screenshots do estado "add-option" da iteração 3 antes de fechar o comparativo.

@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { useEffect, useRef, useState } from "react";
 import { FormProvider } from "react-hook-form";
 import BackToArtifactsPageButton from "@/modules/Artifacts/components/BackToArtifactsPageButton";
@@ -28,6 +29,31 @@ import useStepsBlocking from "@/modules/Artifacts/hooks/useStepsBlocking";
 const CreatePersona = () => {
   useAuthGuard();
   const [step, setStep] = useState(0);
+  // P-34 (iter. 3): altura do frame = viewport − (topo do main) − Footer,
+  // medida em runtime e reavaliada em resize/quebra de linha do Footer
+  // (calc com rem quebrava: o Footer tem 73px no desktop e 121px no tablet,
+  // porque o texto institucional quebra)
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [frameHeight, setFrameHeight] = useState<number>();
+  useEffect(() => {
+    const el = frameRef.current;
+    if (!el) return;
+    const update = () => {
+      const main = el.closest("main");
+      const footer = document.querySelector("footer");
+      const top = main?.getBoundingClientRect().top ?? 0;
+      const footerH = footer?.getBoundingClientRect().height ?? 0;
+      setFrameHeight(window.innerHeight - top - footerH);
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(document.body);
+    window.addEventListener("resize", update);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", update);
+    };
+  }, []);
   const { exibirTexto } = useDefault();
   // P-13: limpar o rascunho após criado com sucesso (via ref, para não criar
   // dependência circular entre usePersonaForm e useDraftPersistence)
@@ -215,17 +241,29 @@ const CreatePersona = () => {
   })();
 
   return (
-    <div className="mx-auto w-full p-2 sm:p-4 max-w-6xl 2xl:max-w-7xl 3xl:max-w-[90rem] 4xl:max-w-[110rem]">
-      <BackToArtifactsPageButton path="persona" />
+    <div
+      ref={frameRef}
+      className="mx-auto flex w-full flex-col p-2 sm:p-4 max-w-6xl 2xl:max-w-7xl 3xl:max-w-[90rem] 4xl:max-w-[110rem]"
+      style={frameHeight ? { height: frameHeight } : undefined}
+    >
+      {/* P-34 (iter. 3): tela fixa — o frame tem a altura exata do espaço que o
+          <main> sobra após Header e Footer (medida em runtime, porque o Footer
+          varia com a largura ao quebrar linha). Tudo da paginação para cima
+          fica fixo; o ScrollArea ocupa só o restante, abaixo da paginação */}
       <FormProvider {...formMethods}>
         <form
           onSubmit={formMethods.handleSubmit(onCreateSubmit)}
-          className="mx-auto p-4"
+          className="mx-auto flex min-h-0 w-full flex-1 flex-col p-2 sm:p-4"
         >
-          {/* P-01: título com token de alto contraste em vez do azul hardcoded (2,24:1) */}
-          <h2 className="font-bold text-3xl text-foreground pb-[25px]">
-            {exibirTexto("Criar Persona", "Create Persona")}
-          </h2>
+          {/* P-35 (iter. 3): em HD, Voltar + título na mesma linha para não
+              gastar altura; título em 2xl no desktop compacto (P-01: token de
+              alto contraste em vez do azul hardcoded) */}
+          <div className="flex items-center gap-3 pb-3">
+            <BackToArtifactsPageButton path="persona" compact />
+            <h2 className="font-bold text-2xl text-foreground lg:text-3xl 3xl:text-4xl">
+              {exibirTexto("Criar Persona", "Create Persona")}
+            </h2>
+          </div>
           {/* P-06: passos com estado completo (✓) e aria-current="step" */}
           <StepsPagination
             steps={steps}
@@ -233,17 +271,73 @@ const CreatePersona = () => {
             onSelect={handleSelect}
             isStepComplete={(index) => isStepComplete(index)}
           />
-          {/* P-24: container do passo é alvo de foco e scroll na transição */}
-          <div
-            ref={contentRef}
-            tabIndex={-1}
-            role="group"
-            aria-label={exibirTexto(steps[step].label.pt, steps[step].label.en)}
-            className="p-4 border rounded mb-4 focus:outline-none"
-          >
-            {steps[step].content}
-          </div>
-          <div className="flex flex-wrap gap-3 sm:gap-5">
+          <ScrollArea className="min-h-0 flex-1 pr-3">
+            {/* P-24: container do passo é alvo de foco e scroll na transição */}
+            <div
+              ref={contentRef}
+              tabIndex={-1}
+              role="group"
+              aria-label={exibirTexto(
+                steps[step].label.pt,
+                steps[step].label.en,
+              )}
+              className="p-4 border rounded mb-4 focus:outline-none"
+            >
+              {steps[step].content}
+            </div>
+            {/* P-28 (iter. 2): na confirmação, em vez de só bloquear o Submit,
+              listar os passos pendentes com atalho direto */}
+            {step === steps.length - 1 && hasMissingItems && (
+              <div className="mt-4 rounded-md border border-destructive bg-destructive/10 p-4">
+                <p className="font-bold text-destructive">
+                  {exibirTexto(
+                    "Complete os passos pendentes:",
+                    "Complete the pending steps:",
+                  )}
+                </p>
+                <ul className="mt-2 space-y-1">
+                  {steps.map((pending, index) =>
+                    !isStepComplete(index) ? (
+                      <li key={index}>
+                        <Button
+                          type="button"
+                          variant="link"
+                          className="h-auto p-0"
+                          onClick={() => handleSelect(index)}
+                        >
+                          {exibirTexto(pending.label.pt, pending.label.en)}
+                        </Button>
+                      </li>
+                    ) : null,
+                  )}
+                </ul>
+              </div>
+            )}
+            {/* P-04: resumo completo de erros com role=alert e foco, em vez de um único <p> */}
+            {errors.length > 0 && (
+              <div
+                ref={errorSummaryRef}
+                tabIndex={-1}
+                role="alert"
+                className="mt-4 rounded-md border border-destructive bg-destructive/10 p-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring text-destructive"
+              >
+                <p className="font-bold">
+                  {exibirTexto(
+                    "Corrija os itens abaixo:",
+                    "Please fix the items below:",
+                  )}
+                </p>
+                <ul className="mt-2 list-disc pl-5 space-y-1">
+                  {errors.map((error, index) => (
+                    <li key={index}>{error}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </ScrollArea>
+          {/* P-35 (iter. 3): rodapé fixo — Voltar/Próximo/Submit e o motivo do
+              Next desabilitado ficam FORA do ScrollArea, sempre visíveis */}
+          <div className="flex shrink-0 pb-2 pt-3 border-t flex-wrap gap-3 sm:gap-5">
             {/* P-25 (iter. 2): Back seguro em weight secundário; CTA primário à direita */}
             {step !== 0 && (
               <Button onClick={back} type="button" variant="outline">
@@ -273,66 +367,17 @@ const CreatePersona = () => {
             )}
           </div>
           {/* P-26 (iter. 2): o motivo do Next desabilitado fica VISÍVEL
-              (antes era só title + sr-only — invisível para o usuário comum) */}
+            (antes era só title + sr-only — invisível para o usuário comum) */}
           {nextDisabledReason && (
             <p
               id="next-disabled-reason"
-              className="mt-2 text-sm font-medium text-foreground"
+              className="mt-2 shrink-0 text-sm font-medium text-foreground"
             >
               {nextDisabledReason}
             </p>
           )}
         </form>
       </FormProvider>
-      {/* P-28 (iter. 2): na confirmação, em vez de só bloquear o Submit,
-          listar os passos pendentes com atalho direto */}
-      {step === steps.length - 1 && hasMissingItems && (
-        <div className="mt-4 rounded-md border border-destructive bg-destructive/10 p-4">
-          <p className="font-bold text-destructive">
-            {exibirTexto(
-              "Complete os passos pendentes:",
-              "Complete the pending steps:",
-            )}
-          </p>
-          <ul className="mt-2 space-y-1">
-            {steps.map((pending, index) =>
-              !isStepComplete(index) ? (
-                <li key={index}>
-                  <Button
-                    type="button"
-                    variant="link"
-                    className="h-auto p-0"
-                    onClick={() => handleSelect(index)}
-                  >
-                    {exibirTexto(pending.label.pt, pending.label.en)}
-                  </Button>
-                </li>
-              ) : null,
-            )}
-          </ul>
-        </div>
-      )}
-      {/* P-04: resumo completo de erros com role=alert e foco, em vez de um único <p> */}
-      {errors.length > 0 && (
-        <div
-          ref={errorSummaryRef}
-          tabIndex={-1}
-          role="alert"
-          className="mt-4 rounded-md border border-destructive bg-destructive/10 p-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring text-destructive"
-        >
-          <p className="font-bold">
-            {exibirTexto(
-              "Corrija os itens abaixo:",
-              "Please fix the items below:",
-            )}
-          </p>
-          <ul className="mt-2 list-disc pl-5 space-y-1">
-            {errors.map((error, index) => (
-              <li key={index}>{error}</li>
-            ))}
-          </ul>
-        </div>
-      )}
     </div>
   );
 };

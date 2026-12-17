@@ -183,6 +183,9 @@ const StepsPagination = ({
                       size="sm"
                       variant={isCurrent ? "default" : "outline"}
                       aria-current={isCurrent ? "step" : undefined}
+                      // P-35 (iter. 3): rótulos só quando há largura de sobra
+                      // (3xl+); abaixo disso, número com tooltip com o nome
+                      title={labelOf(step)}
                       className={
                         isCurrent
                           ? "bg-[hsl(var(--step-active))] text-[hsl(var(--step-active-foreground))]"
@@ -195,7 +198,7 @@ const StepsPagination = ({
                       ) : (
                         <span className="tabular-nums">{index + 1}</span>
                       )}
-                      <span className={isCurrent ? "" : "hidden xl:inline"}>
+                      <span className={isCurrent ? "" : "hidden 3xl:inline"}>
                         {labelOf(step)}
                       </span>
                       {complete && !isCurrent && (
