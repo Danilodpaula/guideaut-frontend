@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-17T09:23:50.659Z",
+  "timestamp": "2026-12-17T09:26:13.618Z",
   "url": "http://localhost:5173/persona/create",
   "toolOptions": {
     "runOnly": {
@@ -1806,38 +1806,6 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check h-4 w-4\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"></path></svg>",
-          "target": [
-            "div:nth-child(2) > .flex-wrap > .gap-2.flex > .border-input.h-9.bg-background > .lucide-check.h-4[aria-hidden=\"true\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
           "html": "<span aria-hidden=\"true\" class=\"h-px w-3 shrink-0 bg-border\"></span>",
           "target": [
             ".gap-2.flex:nth-child(1) > .h-px.w-3.bg-border"
@@ -1936,7 +1904,7 @@
           "impact": null,
           "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check h-4 w-4\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"></path></svg>",
           "target": [
-            "div:nth-child(5) > .flex-wrap > .gap-2.flex > .border-input.h-9.bg-background > .lucide-check.h-4[aria-hidden=\"true\"]"
+            ".lucide-check"
           ]
         },
         {
@@ -3440,25 +3408,7 @@
           "impact": null,
           "html": "<button class=\"inline-flex items-ce...\" type=\"button\">",
           "target": [
-            "div:nth-child(3) > .flex-wrap > .gap-2.flex > .border-input.h-9.bg-background"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "button-has-visible-text",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "Element has inner text that is visible to screen readers"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\">",
-          "target": [
-            "div:nth-child(4) > .flex-wrap > .gap-2.flex:nth-child(1) > .border-input.h-9.bg-background"
+            "div:nth-child(3) > .flex-wrap > .gap-2.flex:nth-child(1) > .border-input.h-9.bg-background"
           ]
         },
         {
@@ -3530,7 +3480,7 @@
           "impact": null,
           "html": "<button class=\"inline-flex items-ce...\" type=\"button\">",
           "target": [
-            "div:nth-child(5) > .flex-wrap > .gap-2.flex > .border-input.h-9.bg-background"
+            "div:nth-child(4) > .flex-wrap > .gap-2.flex > .border-input.h-9.bg-background"
           ]
         },
         {
@@ -4214,6 +4164,31 @@
                 "fgColor": "#65758b",
                 "bgColor": "#fafafa",
                 "contrastRatio": 4.5,
+                "fontSize": "8.3pt (11px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 4.5"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"block text-[11px] font-semibold uppercase tracking-wide text-[hsl(var(--muted-strong-foreground))]\">Data</span>",
+          "target": [
+            "div:nth-child(2) > .text-\\[11px\\].block.uppercase"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#65758b",
+                "bgColor": "#fafafa",
+                "contrastRatio": 4.5,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
@@ -4226,7 +4201,32 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span class=\"hidden xl:inline\">Choose Model</span>",
+          "html": "<span class=\"tabular-nums\">2</span>",
+          "target": [
+            "div:nth-child(2) > .flex-wrap > .gap-2.flex > .border-input.h-9.bg-background > .tabular-nums"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#65758b",
+                "bgColor": "#fafafa",
+                "contrastRatio": 4.5,
+                "fontSize": "10.5pt (14px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 4.5"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<span class=\"hidden xl:inline\">Demographic Data</span>",
           "target": [
             "div:nth-child(2) > .flex-wrap > .gap-2.flex > .border-input.h-9.bg-background > .xl\\:inline.hidden"
           ]
@@ -4251,7 +4251,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span class=\"block text-[11px] font-semibold uppercase tracking-wide text-[hsl(var(--muted-strong-foreground))]\">Data</span>",
+          "html": "<span class=\"block text-[11px] font-semibold uppercase tracking-wide text-[hsl(var(--muted-strong-foreground))]\">Characteristics</span>",
           "target": [
             "div:nth-child(3) > .text-\\[11px\\].block.uppercase"
           ]
@@ -4278,82 +4278,7 @@
           "impact": null,
           "html": "<span class=\"tabular-nums\">3</span>",
           "target": [
-            "div:nth-child(3) > .flex-wrap > .gap-2.flex > .border-input.h-9.bg-background > .tabular-nums"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#65758b",
-                "bgColor": "#fafafa",
-                "contrastRatio": 4.5,
-                "fontSize": "10.5pt (14px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 4.5"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"hidden xl:inline\">Demographic Data</span>",
-          "target": [
-            "div:nth-child(3) > .flex-wrap > .gap-2.flex > .border-input.h-9.bg-background > .xl\\:inline.hidden"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#65758b",
-                "bgColor": "#fafafa",
-                "contrastRatio": 4.5,
-                "fontSize": "8.3pt (11px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 4.5"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"block text-[11px] font-semibold uppercase tracking-wide text-[hsl(var(--muted-strong-foreground))]\">Characteristics</span>",
-          "target": [
-            "div:nth-child(4) > .text-\\[11px\\].block.uppercase"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#65758b",
-                "bgColor": "#fafafa",
-                "contrastRatio": 4.5,
-                "fontSize": "10.5pt (14px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 4.5"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<span class=\"tabular-nums\">4</span>",
-          "target": [
-            "div:nth-child(4) > .flex-wrap > .gap-2.flex:nth-child(1) > .border-input.h-9.bg-background > .tabular-nums"
+            "div:nth-child(3) > .flex-wrap > .gap-2.flex:nth-child(1) > .border-input.h-9.bg-background > .tabular-nums"
           ]
         },
         {
@@ -4378,7 +4303,7 @@
           "impact": null,
           "html": "<span class=\"hidden xl:inline\">Social Interaction</span>",
           "target": [
-            "div:nth-child(4) > .flex-wrap > .gap-2.flex:nth-child(1) > .border-input.h-9.bg-background > .xl\\:inline.hidden"
+            "div:nth-child(3) > .flex-wrap > .gap-2.flex:nth-child(1) > .border-input.h-9.bg-background > .xl\\:inline.hidden"
           ]
         },
         {
@@ -4401,7 +4326,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span class=\"tabular-nums\">5</span>",
+          "html": "<span class=\"tabular-nums\">4</span>",
           "target": [
             ".gap-2.flex:nth-child(2) > .border-input.h-9.bg-background > .tabular-nums"
           ]
@@ -4451,7 +4376,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span class=\"tabular-nums\">6</span>",
+          "html": "<span class=\"tabular-nums\">5</span>",
           "target": [
             ".gap-2.flex:nth-child(3) > .border-input.h-9.bg-background > .tabular-nums"
           ]
@@ -4501,7 +4426,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span class=\"tabular-nums\">7</span>",
+          "html": "<span class=\"tabular-nums\">6</span>",
           "target": [
             ".gap-2.flex:nth-child(4) > .border-input.h-9.bg-background > .tabular-nums"
           ]
@@ -4553,7 +4478,7 @@
           "impact": null,
           "html": "<span class=\"block text-[11px] font-semibold uppercase tracking-wide text-[hsl(var(--muted-strong-foreground))]\">Review</span>",
           "target": [
-            "div:nth-child(5) > .text-\\[11px\\].block.uppercase"
+            "div:nth-child(4) > .text-\\[11px\\].block.uppercase"
           ]
         },
         {
@@ -4578,7 +4503,7 @@
           "impact": null,
           "html": "<span class=\"hidden xl:inline\">Confirmation</span>",
           "target": [
-            "div:nth-child(5) > .flex-wrap > .gap-2.flex > .border-input.h-9.bg-background > .xl\\:inline.hidden"
+            "div:nth-child(4) > .flex-wrap > .gap-2.flex > .border-input.h-9.bg-background > .xl\\:inline.hidden"
           ]
         },
         {
@@ -4661,22 +4586,22 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#65758b",
+                "fgColor": "#232934",
                 "bgColor": "#fafafa",
-                "contrastRatio": 4.5,
+                "contrastRatio": 13.98,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 4.5"
+              "message": "Element has sufficient color contrast of 13.98"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"mt-2 text-sm text-[hsl(var(--muted-strong-foreground))]\">Persona presented as bullet points.</p>",
+          "html": "<p class=\"mt-2 text-sm text-foreground\">Persona presented as bullet points.</p>",
           "target": [
             "label[for=\"model-1\"] > .mt-2"
           ]
@@ -4728,7 +4653,7 @@
           "impact": null,
           "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">Calming activities</li>",
           "target": [
-            "label[for=\"model-1\"] > .gap-1\\.5.mt-1 > .bg-muted.py-0\\.5.text-foreground:nth-child(1)"
+            "label[for=\"model-1\"] > .gap-1\\.5.mt-1 > .bg-muted.py-0\\.5.rounded-full:nth-child(1)"
           ]
         },
         {
@@ -4753,7 +4678,7 @@
           "impact": null,
           "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">Stressful activities</li>",
           "target": [
-            ".bg-muted.py-0\\.5.text-foreground:nth-child(2)"
+            ".bg-muted.py-0\\.5.rounded-full:nth-child(2)"
           ]
         },
         {
@@ -4778,7 +4703,7 @@
           "impact": null,
           "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">Social and family aspects</li>",
           "target": [
-            ".bg-muted.py-0\\.5.text-foreground:nth-child(3)"
+            ".bg-muted.py-0\\.5.rounded-full:nth-child(3)"
           ]
         },
         {
@@ -4803,7 +4728,7 @@
           "impact": null,
           "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">Technological aspects</li>",
           "target": [
-            ".bg-muted.py-0\\.5.text-foreground:nth-child(4)"
+            ".bg-muted.py-0\\.5.rounded-full:nth-child(4)"
           ]
         },
         {
@@ -4828,7 +4753,7 @@
           "impact": null,
           "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">Stereotypies and habits</li>",
           "target": [
-            ".bg-muted.py-0\\.5.text-foreground:nth-child(5)"
+            ".bg-muted.py-0\\.5.rounded-full:nth-child(5)"
           ]
         },
         {
@@ -4861,22 +4786,22 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#65758b",
+                "fgColor": "#232934",
                 "bgColor": "#fafafa",
-                "contrastRatio": 4.5,
+                "contrastRatio": 13.98,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 4.5"
+              "message": "Element has sufficient color contrast of 13.98"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"mt-2 text-sm text-[hsl(var(--muted-strong-foreground))]\">Persona presented as a story.</p>",
+          "html": "<p class=\"mt-2 text-sm text-foreground\">Persona presented as a story.</p>",
           "target": [
             "label[for=\"model-2\"] > .mt-2"
           ]
@@ -4928,7 +4853,7 @@
           "impact": null,
           "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">About (story)</li>",
           "target": [
-            "label[for=\"model-2\"] > .gap-1\\.5.mt-1 > .bg-muted.py-0\\.5.text-foreground"
+            "label[for=\"model-2\"] > .gap-1\\.5.mt-1 > .bg-muted.py-0\\.5.rounded-full"
           ]
         },
         {
@@ -5966,7 +5891,7 @@
           "impact": null,
           "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">Calming activities</li>",
           "target": [
-            "label[for=\"model-1\"] > .gap-1\\.5.mt-1 > .bg-muted.py-0\\.5.text-foreground:nth-child(1)"
+            "label[for=\"model-1\"] > .gap-1\\.5.mt-1 > .bg-muted.py-0\\.5.rounded-full:nth-child(1)"
           ]
         },
         {
@@ -5984,7 +5909,7 @@
           "impact": null,
           "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">Stressful activities</li>",
           "target": [
-            ".bg-muted.py-0\\.5.text-foreground:nth-child(2)"
+            ".bg-muted.py-0\\.5.rounded-full:nth-child(2)"
           ]
         },
         {
@@ -6002,7 +5927,7 @@
           "impact": null,
           "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">Social and family aspects</li>",
           "target": [
-            ".bg-muted.py-0\\.5.text-foreground:nth-child(3)"
+            ".bg-muted.py-0\\.5.rounded-full:nth-child(3)"
           ]
         },
         {
@@ -6020,7 +5945,7 @@
           "impact": null,
           "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">Technological aspects</li>",
           "target": [
-            ".bg-muted.py-0\\.5.text-foreground:nth-child(4)"
+            ".bg-muted.py-0\\.5.rounded-full:nth-child(4)"
           ]
         },
         {
@@ -6038,7 +5963,7 @@
           "impact": null,
           "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">Stereotypies and habits</li>",
           "target": [
-            ".bg-muted.py-0\\.5.text-foreground:nth-child(5)"
+            ".bg-muted.py-0\\.5.rounded-full:nth-child(5)"
           ]
         },
         {
@@ -6056,7 +5981,7 @@
           "impact": null,
           "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">About (story)</li>",
           "target": [
-            "label[for=\"model-2\"] > .gap-1\\.5.mt-1 > .bg-muted.py-0\\.5.text-foreground"
+            "label[for=\"model-2\"] > .gap-1\\.5.mt-1 > .bg-muted.py-0\\.5.rounded-full"
           ]
         }
       ]
@@ -6275,25 +6200,7 @@
           "impact": null,
           "html": "<button class=\"inline-flex items-ce...\" type=\"button\">",
           "target": [
-            "div:nth-child(3) > .flex-wrap > .gap-2.flex > .border-input.h-9.bg-background"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "no-focusable-content",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element does not have focusable descendants"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\">",
-          "target": [
-            "div:nth-child(4) > .flex-wrap > .gap-2.flex:nth-child(1) > .border-input.h-9.bg-background"
+            "div:nth-child(3) > .flex-wrap > .gap-2.flex:nth-child(1) > .border-input.h-9.bg-background"
           ]
         },
         {
@@ -6365,7 +6272,7 @@
           "impact": null,
           "html": "<button class=\"inline-flex items-ce...\" type=\"button\">",
           "target": [
-            "div:nth-child(5) > .flex-wrap > .gap-2.flex > .border-input.h-9.bg-background"
+            "div:nth-child(4) > .flex-wrap > .gap-2.flex > .border-input.h-9.bg-background"
           ]
         },
         {
@@ -7074,38 +6981,6 @@
               "id": "target-size",
               "data": {
                 "minSize": 24,
-                "width": 145.2,
-                "height": 36
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Control has sufficient size (145.2px by 36px, should be at least 24px by 24px)"
-            },
-            {
-              "id": "target-offset",
-              "data": {
-                "closestOffset": 24,
-                "minOffset": 24
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Target has sufficient space from its closest neighbors. Safe clickable space has a diameter of 24px which is at least 24px."
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\">",
-          "target": [
-            "div:nth-child(2) > .flex-wrap > .gap-2.flex > .border-input.h-9.bg-background"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "target-size",
-              "data": {
-                "minSize": 24,
                 "width": 167.8,
                 "height": 36
               },
@@ -7129,7 +7004,7 @@
           "impact": null,
           "html": "<button class=\"inline-flex items-ce...\" type=\"button\">",
           "target": [
-            "div:nth-child(3) > .flex-wrap > .gap-2.flex > .border-input.h-9.bg-background"
+            "div:nth-child(2) > .flex-wrap > .gap-2.flex > .border-input.h-9.bg-background"
           ]
         },
         {
@@ -7161,7 +7036,7 @@
           "impact": null,
           "html": "<button class=\"inline-flex items-ce...\" type=\"button\">",
           "target": [
-            "div:nth-child(4) > .flex-wrap > .gap-2.flex:nth-child(1) > .border-input.h-9.bg-background"
+            "div:nth-child(3) > .flex-wrap > .gap-2.flex:nth-child(1) > .border-input.h-9.bg-background"
           ]
         },
         {
@@ -7289,7 +7164,7 @@
           "impact": null,
           "html": "<button class=\"inline-flex items-ce...\" type=\"button\">",
           "target": [
-            "div:nth-child(5) > .flex-wrap > .gap-2.flex > .border-input.h-9.bg-background"
+            "div:nth-child(4) > .flex-wrap > .gap-2.flex > .border-input.h-9.bg-background"
           ]
         },
         {

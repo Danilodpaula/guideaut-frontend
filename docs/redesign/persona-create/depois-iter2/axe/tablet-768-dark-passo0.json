@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-17T09:23:16.022Z",
+  "timestamp": "2026-12-17T09:26:07.698Z",
   "url": "http://localhost:5173/persona/create",
   "toolOptions": {
     "runOnly": {
@@ -1107,7 +1107,7 @@
             }
           ],
           "impact": null,
-          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"13\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 13%;\"></div></div>",
+          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"14\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 14%;\"></div></div>",
           "target": [
             ".h-1\\.5"
           ]
@@ -1509,7 +1509,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"13\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 13%;\"></div></div>",
+          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"14\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 14%;\"></div></div>",
           "target": [
             ".h-1\\.5"
           ]
@@ -1671,7 +1671,7 @@
             }
           ],
           "impact": null,
-          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"13\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 13%;\"></div></div>",
+          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"14\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 14%;\"></div></div>",
           "target": [
             ".h-1\\.5"
           ]
@@ -1865,38 +1865,6 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check h-4 w-4\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"></path></svg>",
-          "target": [
-            "div:nth-child(2) > .flex-wrap > .gap-2.flex > .border-input.h-9.bg-background > .lucide-check.h-4[aria-hidden=\"true\"]"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
           "html": "<span aria-hidden=\"true\" class=\"h-px w-3 shrink-0 bg-border\"></span>",
           "target": [
             ".gap-2.flex:nth-child(1) > .h-px.w-3.bg-border"
@@ -1995,7 +1963,7 @@
           "impact": null,
           "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check h-4 w-4\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"></path></svg>",
           "target": [
-            "div:nth-child(5) > .flex-wrap > .gap-2.flex > .border-input.h-9.bg-background > .lucide-check.h-4[aria-hidden=\"true\"]"
+            ".lucide-check"
           ]
         },
         {
@@ -2093,7 +2061,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"13\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 13%;\"></div></div>",
+          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"14\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 14%;\"></div></div>",
           "target": [
             ".h-1\\.5"
           ]
@@ -2255,7 +2223,7 @@
             }
           ],
           "impact": null,
-          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"13\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 13%;\"></div></div>",
+          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"14\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 14%;\"></div></div>",
           "target": [
             ".h-1\\.5"
           ]
@@ -2417,7 +2385,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"13\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 13%;\"></div></div>",
+          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"14\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 14%;\"></div></div>",
           "target": [
             ".h-1\\.5"
           ]
@@ -2571,7 +2539,7 @@
             }
           ],
           "impact": null,
-          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"13\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 13%;\"></div></div>",
+          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"14\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 14%;\"></div></div>",
           "target": [
             ".h-1\\.5"
           ]
@@ -2973,7 +2941,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"13\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 13%;\"></div></div>",
+          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"14\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 14%;\"></div></div>",
           "target": [
             ".h-1\\.5"
           ]
@@ -3295,7 +3263,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"13\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 13%;\"></div></div>",
+          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"14\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 14%;\"></div></div>",
           "target": [
             ".h-1\\.5"
           ]
@@ -4263,7 +4231,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span class=\"shrink-0 text-xs tabular-nums text-[hsl(var(--muted-strong-foreground))]\">Step 1 of 8</span>",
+          "html": "<span class=\"shrink-0 text-xs tabular-nums text-[hsl(var(--muted-strong-foreground))]\">Step 1 of 7</span>",
           "target": [
             ".tabular-nums.shrink-0.text-xs"
           ]
@@ -4373,22 +4341,22 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#a0b2cf",
+                "fgColor": "#f8fafc",
                 "bgColor": "#020817",
-                "contrastRatio": 9.3,
+                "contrastRatio": 19.12,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 9.3"
+              "message": "Element has sufficient color contrast of 19.12"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"mt-2 text-sm text-[hsl(var(--muted-strong-foreground))]\">Persona presented as bullet points.</p>",
+          "html": "<p class=\"mt-2 text-sm text-foreground\">Persona presented as bullet points.</p>",
           "target": [
             "label[for=\"model-1\"] > .mt-2"
           ]
@@ -4440,7 +4408,7 @@
           "impact": null,
           "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">Calming activities</li>",
           "target": [
-            "label[for=\"model-1\"] > .gap-1\\.5.mt-1 > .bg-muted.py-0\\.5.text-foreground:nth-child(1)"
+            "label[for=\"model-1\"] > .gap-1\\.5.mt-1 > .bg-muted.py-0\\.5.rounded-full:nth-child(1)"
           ]
         },
         {
@@ -4465,7 +4433,7 @@
           "impact": null,
           "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">Stressful activities</li>",
           "target": [
-            ".bg-muted.py-0\\.5.text-foreground:nth-child(2)"
+            ".bg-muted.py-0\\.5.rounded-full:nth-child(2)"
           ]
         },
         {
@@ -4490,7 +4458,7 @@
           "impact": null,
           "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">Social and family aspects</li>",
           "target": [
-            ".bg-muted.py-0\\.5.text-foreground:nth-child(3)"
+            ".bg-muted.py-0\\.5.rounded-full:nth-child(3)"
           ]
         },
         {
@@ -4515,7 +4483,7 @@
           "impact": null,
           "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">Technological aspects</li>",
           "target": [
-            ".bg-muted.py-0\\.5.text-foreground:nth-child(4)"
+            ".bg-muted.py-0\\.5.rounded-full:nth-child(4)"
           ]
         },
         {
@@ -4540,7 +4508,7 @@
           "impact": null,
           "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">Stereotypies and habits</li>",
           "target": [
-            ".bg-muted.py-0\\.5.text-foreground:nth-child(5)"
+            ".bg-muted.py-0\\.5.rounded-full:nth-child(5)"
           ]
         },
         {
@@ -4573,22 +4541,22 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#a0b2cf",
+                "fgColor": "#f8fafc",
                 "bgColor": "#020817",
-                "contrastRatio": 9.3,
+                "contrastRatio": 19.12,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 9.3"
+              "message": "Element has sufficient color contrast of 19.12"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"mt-2 text-sm text-[hsl(var(--muted-strong-foreground))]\">Persona presented as a story.</p>",
+          "html": "<p class=\"mt-2 text-sm text-foreground\">Persona presented as a story.</p>",
           "target": [
             "label[for=\"model-2\"] > .mt-2"
           ]
@@ -4640,7 +4608,7 @@
           "impact": null,
           "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">About (story)</li>",
           "target": [
-            "label[for=\"model-2\"] > .gap-1\\.5.mt-1 > .bg-muted.py-0\\.5.text-foreground"
+            "label[for=\"model-2\"] > .gap-1\\.5.mt-1 > .bg-muted.py-0\\.5.rounded-full"
           ]
         },
         {
@@ -5728,7 +5696,7 @@
           "impact": null,
           "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">Calming activities</li>",
           "target": [
-            "label[for=\"model-1\"] > .gap-1\\.5.mt-1 > .bg-muted.py-0\\.5.text-foreground:nth-child(1)"
+            "label[for=\"model-1\"] > .gap-1\\.5.mt-1 > .bg-muted.py-0\\.5.rounded-full:nth-child(1)"
           ]
         },
         {
@@ -5746,7 +5714,7 @@
           "impact": null,
           "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">Stressful activities</li>",
           "target": [
-            ".bg-muted.py-0\\.5.text-foreground:nth-child(2)"
+            ".bg-muted.py-0\\.5.rounded-full:nth-child(2)"
           ]
         },
         {
@@ -5764,7 +5732,7 @@
           "impact": null,
           "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">Social and family aspects</li>",
           "target": [
-            ".bg-muted.py-0\\.5.text-foreground:nth-child(3)"
+            ".bg-muted.py-0\\.5.rounded-full:nth-child(3)"
           ]
         },
         {
@@ -5782,7 +5750,7 @@
           "impact": null,
           "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">Technological aspects</li>",
           "target": [
-            ".bg-muted.py-0\\.5.text-foreground:nth-child(4)"
+            ".bg-muted.py-0\\.5.rounded-full:nth-child(4)"
           ]
         },
         {
@@ -5800,7 +5768,7 @@
           "impact": null,
           "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">Stereotypies and habits</li>",
           "target": [
-            ".bg-muted.py-0\\.5.text-foreground:nth-child(5)"
+            ".bg-muted.py-0\\.5.rounded-full:nth-child(5)"
           ]
         },
         {
@@ -5818,7 +5786,7 @@
           "impact": null,
           "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">About (story)</li>",
           "target": [
-            "label[for=\"model-2\"] > .gap-1\\.5.mt-1 > .bg-muted.py-0\\.5.text-foreground"
+            "label[for=\"model-2\"] > .gap-1\\.5.mt-1 > .bg-muted.py-0\\.5.rounded-full"
           ]
         }
       ]
@@ -6017,7 +5985,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"13\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 13%;\"></div></div>",
+          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"14\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 14%;\"></div></div>",
           "target": [
             ".h-1\\.5"
           ]

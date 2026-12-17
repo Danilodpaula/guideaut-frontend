@@ -62,6 +62,14 @@ const useStepsBlocking = ({
         isValueFilled(formMethods.getValues(name as never)),
       );
     }
+    // Confirmação: só é "completa" quando todos os passos anteriores estiverem
+    // (o pill não exibe ✓ enquanto houver pendência)
+    if (step.label.en === "Confirmation") {
+      return steps.every(
+        (other, otherIndex) =>
+          otherIndex === index || isStepComplete(otherIndex),
+      );
+    }
     return true;
   };
 

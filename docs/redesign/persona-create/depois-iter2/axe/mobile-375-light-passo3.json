@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-17T09:22:05.325Z",
+  "timestamp": "2026-12-17T09:25:54.341Z",
   "url": "http://localhost:5173/persona/create",
   "toolOptions": {
     "runOnly": {
@@ -309,6 +309,25 @@
       "nodes": []
     },
     {
+      "id": "form-field-multiple-labels",
+      "impact": null,
+      "tags": [
+        "cat.forms",
+        "wcag2a",
+        "wcag332",
+        "TTv5",
+        "TT5.c",
+        "EN-301-549",
+        "EN-9.3.3.2",
+        "RGAAv4",
+        "RGAA-11.2.1"
+      ],
+      "description": "Ensure form field does not have multiple label elements",
+      "help": "Form field must not have multiple label elements",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/form-field-multiple-labels?application=playwright",
+      "nodes": []
+    },
+    {
       "id": "frame-focusable-content",
       "impact": null,
       "tags": [
@@ -446,6 +465,28 @@
       "description": "Ensure that elements labelled through their content must have their visible text as part of their accessible name",
       "help": "Elements must have their visible text as part of their accessible name",
       "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label-content-name-mismatch?application=playwright",
+      "nodes": []
+    },
+    {
+      "id": "label",
+      "impact": null,
+      "tags": [
+        "cat.forms",
+        "wcag2a",
+        "wcag412",
+        "section508",
+        "section508.22.n",
+        "TTv5",
+        "TT5.c",
+        "EN-301-549",
+        "EN-9.4.1.2",
+        "ACT",
+        "RGAAv4",
+        "RGAA-11.1.1"
+      ],
+      "description": "Ensure every form element has a label",
+      "help": "Form elements must have labels",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label?application=playwright",
       "nodes": []
     },
     {
@@ -1128,7 +1169,7 @@
             }
           ],
           "impact": null,
-          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"23\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 23%;\"></div></div>",
+          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"25\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 25%;\"></div></div>",
           "target": [
             ".h-1\\.5"
           ]
@@ -1168,7 +1209,7 @@
             }
           ],
           "impact": null,
-          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Demographic Data\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
+          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Social Interaction\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
           "target": [
             ".rounded"
           ]
@@ -1208,9 +1249,9 @@
             }
           ],
           "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:re:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"gender\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#gender"
+            "label:nth-child(1) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -1248,9 +1289,9 @@
             }
           ],
           "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rf:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"language\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#language"
+            "label:nth-child(2) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -1288,9 +1329,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rg:\" data-state=\"closed\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "button[aria-controls=\"radix-:rg:\"]"
+            "label:nth-child(3) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -1328,9 +1369,9 @@
             }
           ],
           "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rj:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"autismLevel\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#autismLevel"
+            "label:nth-child(4) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -1368,9 +1409,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rk:\" data-state=\"closed\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "button[aria-controls=\"radix-:rk:\"]"
+            "label:nth-child(5) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -1408,7 +1449,167 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" disabled=\"\" title=\"Fill in all fields o...\" aria-describedby=\"next-disabled-reason\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(6) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(7) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(8) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(9) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" disabled=\"\" title=\"Select at least one ...\" aria-describedby=\"next-disabled-reason\">",
           "target": [
             ".ml-auto"
           ]
@@ -1570,7 +1771,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"23\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 23%;\"></div></div>",
+          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"25\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 25%;\"></div></div>",
           "target": [
             ".h-1\\.5"
           ]
@@ -1588,7 +1789,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Demographic Data\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
+          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Social Interaction\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
           "target": [
             ".rounded"
           ]
@@ -1606,9 +1807,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:re:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"gender\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#gender"
+            "label:nth-child(1) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -1624,9 +1825,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rf:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"language\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#language"
+            "label:nth-child(2) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -1642,9 +1843,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rg:\" data-state=\"closed\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "button[aria-controls=\"radix-:rg:\"]"
+            "label:nth-child(3) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -1660,9 +1861,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rj:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"autismLevel\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#autismLevel"
+            "label:nth-child(4) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -1678,9 +1879,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rk:\" data-state=\"closed\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "button[aria-controls=\"radix-:rk:\"]"
+            "label:nth-child(5) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -1696,7 +1897,79 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" disabled=\"\" title=\"Fill in all fields o...\" aria-describedby=\"next-disabled-reason\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(6) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(7) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(8) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(9) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" disabled=\"\" title=\"Select at least one ...\" aria-describedby=\"next-disabled-reason\">",
           "target": [
             ".ml-auto"
           ]
@@ -1750,7 +2023,7 @@
             }
           ],
           "impact": null,
-          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"23\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 23%;\"></div></div>",
+          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"25\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 25%;\"></div></div>",
           "target": [
             ".h-1\\.5"
           ]
@@ -1768,7 +2041,7 @@
             }
           ],
           "impact": null,
-          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Demographic Data\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
+          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Social Interaction\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
           "target": [
             ".rounded"
           ]
@@ -1786,9 +2059,9 @@
             }
           ],
           "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:re:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"gender\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#gender"
+            "label:nth-child(1) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -1804,9 +2077,9 @@
             }
           ],
           "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rf:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"language\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#language"
+            "label:nth-child(2) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -1822,9 +2095,117 @@
             }
           ],
           "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rj:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"autismLevel\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#autismLevel"
+            "label:nth-child(3) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "deprecatedrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "minor",
+              "message": "ARIA role is not deprecated"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(4) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "deprecatedrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "minor",
+              "message": "ARIA role is not deprecated"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(5) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "deprecatedrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "minor",
+              "message": "ARIA role is not deprecated"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(6) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "deprecatedrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "minor",
+              "message": "ARIA role is not deprecated"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(7) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "deprecatedrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "minor",
+              "message": "ARIA role is not deprecated"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(8) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "deprecatedrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "minor",
+              "message": "ARIA role is not deprecated"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(9) > .peer.rounded-sm.border-primary"
           ]
         }
       ]
@@ -1860,7 +2241,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<body>",
+          "html": "<body style=\"\">",
           "target": [
             "body"
           ]
@@ -1914,7 +2295,7 @@
           "impact": null,
           "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down h-4 w-4 shrink-0\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"></path></svg>",
           "target": [
-            "#radix-\\:r7\\: > .lucide-chevron-down.h-4.w-4"
+            ".lucide-chevron-down"
           ]
         },
         {
@@ -1946,7 +2327,7 @@
           "impact": null,
           "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check h-4 w-4\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"></path></svg>",
           "target": [
-            "div:nth-child(1) > .flex-wrap > .flex.gap-2.items-center > .h-9.text-\\[hsl\\(var\\(--muted-strong-foreground\\)\\)\\].border-input > .lucide-check.h-4.w-4"
+            "div:nth-child(1) > .flex-wrap > .flex.items-center.gap-2 > .h-9.border-input.bg-background > .lucide-check"
           ]
         },
         {
@@ -1978,7 +2359,7 @@
           "impact": null,
           "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check h-4 w-4\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"></path></svg>",
           "target": [
-            "div:nth-child(2) > .flex-wrap > .flex.gap-2.items-center > .h-9.text-\\[hsl\\(var\\(--muted-strong-foreground\\)\\)\\].border-input > .lucide-check.h-4.w-4"
+            "div:nth-child(2) > .flex-wrap > .flex.items-center.gap-2 > .h-9.border-input.bg-background > .lucide-check"
           ]
         },
         {
@@ -2010,7 +2391,7 @@
           "impact": null,
           "html": "<span aria-hidden=\"true\" class=\"h-px w-3 shrink-0 bg-border\"></span>",
           "target": [
-            "div:nth-child(4) > .flex-wrap > .flex.gap-2.items-center:nth-child(1) > .h-px.w-3.bg-border"
+            "div:nth-child(3) > .flex-wrap > .flex.items-center.gap-2:nth-child(1) > .h-px.w-3.bg-border"
           ]
         },
         {
@@ -2042,7 +2423,7 @@
           "impact": null,
           "html": "<span aria-hidden=\"true\" class=\"h-px w-3 shrink-0 bg-border\"></span>",
           "target": [
-            "div:nth-child(4) > .flex-wrap > .flex.gap-2.items-center:nth-child(2) > .h-px.w-3.bg-border"
+            "div:nth-child(3) > .flex-wrap > .flex.items-center.gap-2:nth-child(2) > .h-px.w-3.bg-border"
           ]
         },
         {
@@ -2074,7 +2455,7 @@
           "impact": null,
           "html": "<span aria-hidden=\"true\" class=\"h-px w-3 shrink-0 bg-border\"></span>",
           "target": [
-            "div:nth-child(4) > .flex-wrap > .flex.gap-2.items-center:nth-child(3) > .h-px.w-3.bg-border"
+            "div:nth-child(3) > .flex-wrap > .flex.items-center.gap-2:nth-child(3) > .h-px.w-3.bg-border"
           ]
         },
         {
@@ -2106,7 +2487,7 @@
           "impact": null,
           "html": "<span aria-hidden=\"true\" class=\"h-px w-3 shrink-0 bg-border\"></span>",
           "target": [
-            "div:nth-child(5) > .flex-wrap > .flex.gap-2.items-center:nth-child(1) > .h-px.w-3.bg-border"
+            "div:nth-child(4) > .flex-wrap > .flex.items-center.gap-2:nth-child(1) > .h-px.w-3.bg-border"
           ]
         },
         {
@@ -2138,7 +2519,7 @@
           "impact": null,
           "html": "<span aria-hidden=\"true\" class=\"h-px w-3 shrink-0 bg-border\"></span>",
           "target": [
-            "div:nth-child(5) > .flex-wrap > .flex.gap-2.items-center:nth-child(2) > .h-px.w-3.bg-border"
+            "div:nth-child(4) > .flex-wrap > .flex.items-center.gap-2:nth-child(2) > .h-px.w-3.bg-border"
           ]
         },
         {
@@ -2170,7 +2551,7 @@
           "impact": null,
           "html": "<span aria-hidden=\"true\" class=\"h-px w-3 shrink-0 bg-border\"></span>",
           "target": [
-            "div:nth-child(5) > .flex-wrap > .flex.gap-2.items-center:nth-child(3) > .h-px.w-3.bg-border"
+            "div:nth-child(4) > .flex-wrap > .flex.items-center.gap-2:nth-child(3) > .h-px.w-3.bg-border"
           ]
         },
         {
@@ -2202,7 +2583,7 @@
           "impact": null,
           "html": "<span aria-hidden=\"true\" class=\"h-px w-3 shrink-0 bg-border\"></span>",
           "target": [
-            ".flex.gap-2.items-center:nth-child(4) > .h-px.w-3.bg-border"
+            ".flex.items-center.gap-2:nth-child(4) > .h-px.w-3.bg-border"
           ]
         },
         {
@@ -2234,7 +2615,7 @@
           "impact": null,
           "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check h-4 w-4\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"></path></svg>",
           "target": [
-            "div:nth-child(6) > .flex-wrap > .flex.gap-2.items-center > .h-9.text-\\[hsl\\(var\\(--muted-strong-foreground\\)\\)\\].border-input > .lucide-check.h-4.w-4"
+            "div:nth-child(5) > .flex-wrap > .flex.items-center.gap-2 > .h-9.border-input.bg-background > .lucide-check"
           ]
         },
         {
@@ -2264,9 +2645,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down h-4 w-4 opacity-50\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"></path></svg>",
+          "html": "<input type=\"checkbox\" aria-hidden=\"true\" tabindex=\"-1\" value=\"on\" style=\"position: absolute; pointer-events: none; opacity: 0; margin: 0px; transform: translateX(-100%); width: 16px; height: 16px;\">",
           "target": [
-            "#gender > .opacity-50.lucide-chevron-down.h-4"
+            "label:nth-child(1) > input"
           ]
         },
         {
@@ -2296,9 +2677,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<select aria-hidden=\"true\" tabindex=\"-1\" style=\"position: absolute; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; overflow-wrap: normal;\">",
+          "html": "<input type=\"checkbox\" aria-hidden=\"true\" tabindex=\"-1\" value=\"on\" style=\"position: absolute; pointer-events: none; opacity: 0; margin: 0px; transform: translateX(-100%); width: 16px; height: 16px;\">",
           "target": [
-            ".gap-\\[10px\\].flex-col:nth-child(1) > select"
+            "label:nth-child(2) > input"
           ]
         },
         {
@@ -2328,9 +2709,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down h-4 w-4 opacity-50\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"></path></svg>",
+          "html": "<input type=\"checkbox\" aria-hidden=\"true\" tabindex=\"-1\" value=\"on\" style=\"position: absolute; pointer-events: none; opacity: 0; margin: 0px; transform: translateX(-100%); width: 16px; height: 16px;\">",
           "target": [
-            "#language > .opacity-50.lucide-chevron-down.h-4"
+            "label:nth-child(3) > input"
           ]
         },
         {
@@ -2360,9 +2741,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<select aria-hidden=\"true\" tabindex=\"-1\" style=\"position: absolute; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; overflow-wrap: normal;\">",
+          "html": "<input type=\"checkbox\" aria-hidden=\"true\" tabindex=\"-1\" value=\"on\" style=\"position: absolute; pointer-events: none; opacity: 0; margin: 0px; transform: translateX(-100%); width: 16px; height: 16px;\">",
           "target": [
-            "select:nth-child(3)"
+            "label:nth-child(4) > input"
           ]
         },
         {
@@ -2392,9 +2773,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down h-4 w-4 opacity-50\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"></path></svg>",
+          "html": "<input type=\"checkbox\" aria-hidden=\"true\" tabindex=\"-1\" value=\"on\" style=\"position: absolute; pointer-events: none; opacity: 0; margin: 0px; transform: translateX(-100%); width: 16px; height: 16px;\">",
           "target": [
-            "#autismLevel > .opacity-50.lucide-chevron-down.h-4"
+            "label:nth-child(5) > input"
           ]
         },
         {
@@ -2424,9 +2805,105 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<select aria-hidden=\"true\" tabindex=\"-1\" style=\"position: absolute; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; overflow-wrap: normal;\">",
+          "html": "<input type=\"checkbox\" aria-hidden=\"true\" tabindex=\"-1\" value=\"on\" style=\"position: absolute; pointer-events: none; opacity: 0; margin: 0px; transform: translateX(-100%); width: 16px; height: 16px;\">",
           "target": [
-            ".gap-\\[10px\\].flex-col:nth-child(3) > select:nth-child(8)"
+            "label:nth-child(6) > input"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<input type=\"checkbox\" aria-hidden=\"true\" tabindex=\"-1\" value=\"on\" style=\"position: absolute; pointer-events: none; opacity: 0; margin: 0px; transform: translateX(-100%); width: 16px; height: 16px;\">",
+          "target": [
+            "label:nth-child(7) > input"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<input type=\"checkbox\" aria-hidden=\"true\" tabindex=\"-1\" value=\"on\" style=\"position: absolute; pointer-events: none; opacity: 0; margin: 0px; transform: translateX(-100%); width: 16px; height: 16px;\">",
+          "target": [
+            "label:nth-child(8) > input"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<input type=\"checkbox\" aria-hidden=\"true\" tabindex=\"-1\" value=\"on\" style=\"position: absolute; pointer-events: none; opacity: 0; margin: 0px; transform: translateX(-100%); width: 16px; height: 16px;\">",
+          "target": [
+            "label:nth-child(9) > input"
           ]
         }
       ]
@@ -2460,7 +2937,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"23\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 23%;\"></div></div>",
+          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"25\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 25%;\"></div></div>",
           "target": [
             ".h-1\\.5"
           ]
@@ -2622,7 +3099,7 @@
             }
           ],
           "impact": null,
-          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"23\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 23%;\"></div></div>",
+          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"25\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 25%;\"></div></div>",
           "target": [
             ".h-1\\.5"
           ]
@@ -2640,7 +3117,7 @@
             }
           ],
           "impact": null,
-          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Demographic Data\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
+          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Social Interaction\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
           "target": [
             ".rounded"
           ]
@@ -2658,9 +3135,9 @@
             }
           ],
           "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:re:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"gender\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#gender"
+            "label:nth-child(1) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -2676,9 +3153,9 @@
             }
           ],
           "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rf:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"language\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#language"
+            "label:nth-child(2) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -2694,9 +3171,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rg:\" data-state=\"closed\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "button[aria-controls=\"radix-:rg:\"]"
+            "label:nth-child(3) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -2712,9 +3189,9 @@
             }
           ],
           "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rj:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"autismLevel\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#autismLevel"
+            "label:nth-child(4) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -2730,9 +3207,9 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rk:\" data-state=\"closed\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "button[aria-controls=\"radix-:rk:\"]"
+            "label:nth-child(5) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -2748,7 +3225,79 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" disabled=\"\" title=\"Fill in all fields o...\" aria-describedby=\"next-disabled-reason\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(6) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(7) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(8) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(9) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" disabled=\"\" title=\"Select at least one ...\" aria-describedby=\"next-disabled-reason\">",
           "target": [
             ".ml-auto"
           ]
@@ -2802,7 +3351,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"23\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 23%;\"></div></div>",
+          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"25\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 25%;\"></div></div>",
           "target": [
             ".h-1\\.5"
           ]
@@ -2820,7 +3369,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Demographic Data\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
+          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Social Interaction\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
           "target": [
             ".rounded"
           ]
@@ -2838,9 +3387,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:re:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"gender\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#gender"
+            "label:nth-child(1) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -2856,9 +3405,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rf:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"language\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#language"
+            "label:nth-child(2) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -2874,9 +3423,117 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rj:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"autismLevel\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#autismLevel"
+            "label:nth-child(3) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-required-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "All required ARIA attributes are present"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(4) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-required-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "All required ARIA attributes are present"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(5) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-required-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "All required ARIA attributes are present"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(6) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-required-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "All required ARIA attributes are present"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(7) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-required-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "All required ARIA attributes are present"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(8) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-required-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "All required ARIA attributes are present"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(9) > .peer.rounded-sm.border-primary"
           ]
         }
       ]
@@ -2956,7 +3613,7 @@
             }
           ],
           "impact": null,
-          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"23\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 23%;\"></div></div>",
+          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"25\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 25%;\"></div></div>",
           "target": [
             ".h-1\\.5"
           ]
@@ -2988,7 +3645,7 @@
             }
           ],
           "impact": null,
-          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Demographic Data\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
+          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Social Interaction\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
           "target": [
             ".rounded"
           ]
@@ -3020,9 +3677,9 @@
             }
           ],
           "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:re:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"gender\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#gender"
+            "label:nth-child(1) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -3052,9 +3709,9 @@
             }
           ],
           "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rf:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"language\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#language"
+            "label:nth-child(2) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -3084,16 +3741,208 @@
             }
           ],
           "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rj:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"autismLevel\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#autismLevel"
+            "label:nth-child(3) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "invalidrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA role is valid"
+            },
+            {
+              "id": "abstractrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Abstract roles are not used"
+            },
+            {
+              "id": "unsupportedrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA role is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(4) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "invalidrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA role is valid"
+            },
+            {
+              "id": "abstractrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Abstract roles are not used"
+            },
+            {
+              "id": "unsupportedrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA role is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(5) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "invalidrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA role is valid"
+            },
+            {
+              "id": "abstractrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Abstract roles are not used"
+            },
+            {
+              "id": "unsupportedrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA role is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(6) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "invalidrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA role is valid"
+            },
+            {
+              "id": "abstractrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Abstract roles are not used"
+            },
+            {
+              "id": "unsupportedrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA role is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(7) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "invalidrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA role is valid"
+            },
+            {
+              "id": "abstractrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Abstract roles are not used"
+            },
+            {
+              "id": "unsupportedrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA role is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(8) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "invalidrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA role is valid"
+            },
+            {
+              "id": "abstractrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Abstract roles are not used"
+            },
+            {
+              "id": "unsupportedrole",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA role is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(9) > .peer.rounded-sm.border-primary"
           ]
         }
       ]
     },
     {
       "id": "aria-valid-attr-value",
-      "impact": "critical",
+      "impact": null,
       "tags": [
         "cat.aria",
         "wcag2a",
@@ -3358,7 +4207,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"23\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 23%;\"></div></div>",
+          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"25\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 25%;\"></div></div>",
           "target": [
             ".h-1\\.5"
           ]
@@ -3390,7 +4239,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Demographic Data\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
+          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Social Interaction\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
           "target": [
             ".rounded"
           ]
@@ -3422,9 +4271,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:re:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"gender\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#gender"
+            "label:nth-child(1) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -3454,9 +4303,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rf:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"language\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#language"
+            "label:nth-child(2) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -3486,9 +4335,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rj:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"autismLevel\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#autismLevel"
+            "label:nth-child(3) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -3518,7 +4367,199 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" disabled=\"\" title=\"Fill in all fields o...\" aria-describedby=\"next-disabled-reason\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(4) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(5) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(6) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(7) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(8) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(9) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" disabled=\"\" title=\"Select at least one ...\" aria-describedby=\"next-disabled-reason\">",
           "target": [
             ".ml-auto"
           ]
@@ -3680,7 +4721,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"23\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 23%;\"></div></div>",
+          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"25\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 25%;\"></div></div>",
           "target": [
             ".h-1\\.5"
           ]
@@ -3698,7 +4739,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Demographic Data\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
+          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Social Interaction\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
           "target": [
             ".rounded"
           ]
@@ -3716,9 +4757,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:re:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"gender\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#gender"
+            "label:nth-child(1) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -3734,9 +4775,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rf:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"language\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#language"
+            "label:nth-child(2) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -3752,9 +4793,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rg:\" data-state=\"closed\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "button[aria-controls=\"radix-:rg:\"]"
+            "label:nth-child(3) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -3770,9 +4811,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rj:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"autismLevel\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#autismLevel"
+            "label:nth-child(4) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -3788,9 +4829,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rk:\" data-state=\"closed\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "button[aria-controls=\"radix-:rk:\"]"
+            "label:nth-child(5) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -3806,7 +4847,79 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" disabled=\"\" title=\"Fill in all fields o...\" aria-describedby=\"next-disabled-reason\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(6) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(7) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(8) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(9) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" disabled=\"\" title=\"Select at least one ...\" aria-describedby=\"next-disabled-reason\">",
           "target": [
             ".ml-auto"
           ]
@@ -3855,105 +4968,41 @@
           ],
           "none": [],
           "impact": null,
+          "html": "<body style=\"\">",
+          "target": [
+            "body"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "important-letter-spacing",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Letter-spacing in the style attribute is not set to !important, or meets the minimum"
+            },
+            {
+              "id": "important-word-spacing",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "word-spacing in the style attribute is not set to !important, or meets the minimum"
+            },
+            {
+              "id": "important-line-height",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "line-height in the style attribute is not set to !important, or meets the minimum"
+            }
+          ],
+          "none": [],
+          "impact": null,
           "html": "<div class=\"group/sidebar-wrapper flex min-h-svh w-full has-[[data-variant=inset]]:bg-sidebar\" style=\"--sidebar-width: 16rem; --sidebar-width-icon: 3rem;\">",
           "target": [
             ".group\\/sidebar-wrapper"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "important-letter-spacing",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Letter-spacing in the style attribute is not set to !important, or meets the minimum"
-            },
-            {
-              "id": "important-word-spacing",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "word-spacing in the style attribute is not set to !important, or meets the minimum"
-            },
-            {
-              "id": "important-line-height",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "line-height in the style attribute is not set to !important, or meets the minimum"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<span style=\"pointer-events: none;\">Select the gender</span>",
-          "target": [
-            "#gender > span"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "important-letter-spacing",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Letter-spacing in the style attribute is not set to !important, or meets the minimum"
-            },
-            {
-              "id": "important-word-spacing",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "word-spacing in the style attribute is not set to !important, or meets the minimum"
-            },
-            {
-              "id": "important-line-height",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "line-height in the style attribute is not set to !important, or meets the minimum"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<span style=\"pointer-events: none;\">Select the language</span>",
-          "target": [
-            "#language > span"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "important-letter-spacing",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Letter-spacing in the style attribute is not set to !important, or meets the minimum"
-            },
-            {
-              "id": "important-word-spacing",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "word-spacing in the style attribute is not set to !important, or meets the minimum"
-            },
-            {
-              "id": "important-line-height",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "line-height in the style attribute is not set to !important, or meets the minimum"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<span style=\"pointer-events: none;\">Select the support level</span>",
-          "target": [
-            "#autismLevel > span"
           ]
         }
       ]
@@ -4090,118 +5139,244 @@
         {
           "any": [
             {
-              "id": "explicit-label",
+              "id": "implicit-label",
               "data": {
-                "explicitLabel": "And what is their gender?"
+                "implicitLabel": "Little or no eye contact (Cannot maintain eye contact with the person speaking to them);"
               },
               "relatedNodes": [
                 {
-                  "html": "<label class=\"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70\" for=\"gender\">And what is their gender?</label>",
+                  "html": "<label class=\"text-sm peer-disabled:cursor-not-allowed peer-disabled:opacity-70 flex items-start gap-2 font-normal leading-snug\">",
                   "target": [
-                    "label[for=\"gender\"]"
+                    "label:nth-child(1)"
                   ]
                 }
               ],
               "impact": "critical",
-              "message": "Element has an explicit <label>"
+              "message": "Element has an implicit (wrapped) <label>"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:re:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"gender\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#gender"
+            "label:nth-child(1) > .peer.rounded-sm.border-primary"
           ]
         },
         {
           "any": [
             {
-              "id": "explicit-label",
+              "id": "implicit-label",
               "data": {
-                "explicitLabel": "Persona's language"
+                "implicitLabel": "Rigid or fixed eye contact (keeps their gaze fixed on a point, person, or object for long periods of time);"
               },
               "relatedNodes": [
                 {
-                  "html": "<label class=\"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70\" for=\"language\">Persona's language</label>",
+                  "html": "<label class=\"text-sm peer-disabled:cursor-not-allowed peer-disabled:opacity-70 flex items-start gap-2 font-normal leading-snug\">",
                   "target": [
-                    "label[for=\"language\"]"
+                    "label:nth-child(2)"
                   ]
                 }
               ],
               "impact": "critical",
-              "message": "Element has an explicit <label>"
+              "message": "Element has an implicit (wrapped) <label>"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rf:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"language\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#language"
+            "label:nth-child(2) > .peer.rounded-sm.border-primary"
           ]
         },
         {
           "any": [
             {
-              "id": "button-has-visible-text",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "Element has inner text that is visible to screen readers"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rg:\" data-state=\"closed\">",
-          "target": [
-            "button[aria-controls=\"radix-:rg:\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "explicit-label",
+              "id": "implicit-label",
               "data": {
-                "explicitLabel": "Support Level"
+                "implicitLabel": "Reduced or absent response to social smiling (if someone smiles at them, they rarely or never smile back);"
               },
               "relatedNodes": [
                 {
-                  "html": "<label class=\"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70\" for=\"autismLevel\">Support Level</label>",
+                  "html": "<label class=\"text-sm peer-disabled:cursor-not-allowed peer-disabled:opacity-70 flex items-start gap-2 font-normal leading-snug\">",
                   "target": [
-                    "label[for=\"autismLevel\"]"
+                    "label:nth-child(3)"
                   ]
                 }
               ],
               "impact": "critical",
-              "message": "Element has an explicit <label>"
+              "message": "Element has an implicit (wrapped) <label>"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rj:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"autismLevel\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#autismLevel"
+            "label:nth-child(3) > .peer.rounded-sm.border-primary"
           ]
         },
         {
           "any": [
             {
-              "id": "button-has-visible-text",
-              "data": null,
-              "relatedNodes": [],
+              "id": "implicit-label",
+              "data": {
+                "implicitLabel": "Reduced or absent facial expression variations (rarely or never shows facial expressions of emotions such as anger, pain, sadness, surprise, etc.);"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"text-sm peer-disabled:cursor-not-allowed peer-disabled:opacity-70 flex items-start gap-2 font-normal leading-snug\">",
+                  "target": [
+                    "label:nth-child(4)"
+                  ]
+                }
+              ],
               "impact": "critical",
-              "message": "Element has inner text that is visible to screen readers"
+              "message": "Element has an implicit (wrapped) <label>"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rk:\" data-state=\"closed\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "button[aria-controls=\"radix-:rk:\"]"
+            "label:nth-child(4) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "implicit-label",
+              "data": {
+                "implicitLabel": "Social isolation, tendency toward solitude (prefers to be alone);"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"text-sm peer-disabled:cursor-not-allowed peer-disabled:opacity-70 flex items-start gap-2 font-normal leading-snug\">",
+                  "target": [
+                    "label:nth-child(5)"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an implicit (wrapped) <label>"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(5) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "implicit-label",
+              "data": {
+                "implicitLabel": "Little or no initiative to approach other people of the same or different ages, whether familiar or unfamiliar;"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"text-sm peer-disabled:cursor-not-allowed peer-disabled:opacity-70 flex items-start gap-2 font-normal leading-snug\">",
+                  "target": [
+                    "label:nth-child(6)"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an implicit (wrapped) <label>"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(6) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "implicit-label",
+              "data": {
+                "implicitLabel": "Reacts negatively when approached by someone (for example, turns away, appears indifferent, or avoids interaction when someone tries to engage with them);"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"text-sm peer-disabled:cursor-not-allowed peer-disabled:opacity-70 flex items-start gap-2 font-normal leading-snug\">",
+                  "target": [
+                    "label:nth-child(7)"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an implicit (wrapped) <label>"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(7) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "implicit-label",
+              "data": {
+                "implicitLabel": "Inability to participate in group activities;"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"text-sm peer-disabled:cursor-not-allowed peer-disabled:opacity-70 flex items-start gap-2 font-normal leading-snug\">",
+                  "target": [
+                    "label:nth-child(8)"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an implicit (wrapped) <label>"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(8) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "implicit-label",
+              "data": {
+                "implicitLabel": "Inability to show interest and/or satisfaction when showing or sharing objects with others;"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"text-sm peer-disabled:cursor-not-allowed peer-disabled:opacity-70 flex items-start gap-2 font-normal leading-snug\">",
+                  "target": [
+                    "label:nth-child(9)"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an implicit (wrapped) <label>"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(9) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -4242,7 +5417,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" disabled=\"\" title=\"Fill in all fields o...\" aria-describedby=\"next-disabled-reason\">",
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" disabled=\"\" title=\"Select at least one ...\" aria-describedby=\"next-disabled-reason\">",
           "target": [
             ".ml-auto"
           ]
@@ -4338,9 +5513,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span class=\"shrink-0 text-xs tabular-nums text-[hsl(var(--muted-strong-foreground))]\">Step 3 of 13</span>",
+          "html": "<span class=\"shrink-0 text-xs tabular-nums text-[hsl(var(--muted-strong-foreground))]\">Step 3 of 12</span>",
           "target": [
-            ".text-xs.tabular-nums.shrink-0"
+            ".text-xs.tabular-nums.text-\\[hsl\\(var\\(--muted-strong-foreground\\)\\)\\]"
           ]
         },
         {
@@ -4363,7 +5538,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span class=\"truncate font-medium text-foreground\">Demographic Data</span>",
+          "html": "<span class=\"truncate font-medium text-foreground\">Social Interaction</span>",
           "target": [
             ".text-foreground.truncate.font-medium"
           ]
@@ -4388,9 +5563,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h2 class=\"flex-1 mb-[10px] font-bold\">Demographic Data</h2>",
+          "html": "<h2 class=\"flex-1 mb-[10px] font-bold\">Social Interaction<small class=\"ml-2 font-semibold text-destructive\">Include at least 1 option!</small></h2>",
           "target": [
-            ".gap-\\[10px\\].flex-col > .gap-\\[10px\\].flex-col:nth-child(1) > .mb-\\[10px\\]"
+            ".mb-\\[10px\\]"
           ]
         },
         {
@@ -4413,34 +5588,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<label class=\"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70\" for=\"name\">What is the name of the autistic persona?</label>",
+          "html": "<span>Little or no eye contact (Cannot maintain eye contact with the person speaking to them);</span>",
           "target": [
-            "label[for=\"name\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#232934",
-                "bgColor": "#fafafa",
-                "contrastRatio": 13.98,
-                "fontSize": "12.0pt (16px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 13.98"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<input type=\"text\" class=\"flex h-10 w-full rou...\" id=\"name\" value=\"\" style=\"\">",
-          "target": [
-            "#name"
+            "label:nth-child(1) > span"
           ]
         },
         {
@@ -4463,34 +5613,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<label class=\"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70\" for=\"age\">And what is their age?</label>",
+          "html": "<span>Rigid or fixed eye contact (keeps their gaze fixed on a point, person, or object for long periods of time);</span>",
           "target": [
-            "label[for=\"age\"]"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#232934",
-                "bgColor": "#fafafa",
-                "contrastRatio": 13.98,
-                "fontSize": "12.0pt (16px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 13.98"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<input type=\"text\" class=\"flex h-10 w-full rou...\" id=\"age\" inputmode=\"numeric\" value=\"\" style=\"\">",
-          "target": [
-            "#age"
+            "label:nth-child(2) > span"
           ]
         },
         {
@@ -4513,9 +5638,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<label class=\"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70\" for=\"gender\">And what is their gender?</label>",
+          "html": "<span>Reduced or absent response to social smiling (if someone smiles at them, they rarely or never smile back);</span>",
           "target": [
-            "label[for=\"gender\"]"
+            "label:nth-child(3) > span"
           ]
         },
         {
@@ -4538,54 +5663,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span style=\"pointer-events: none;\">Select the gender</span>",
+          "html": "<span>Reduced or absent facial expression variations (rarely or never shows facial expressions of emotions such as anger, pain, sadness, surprise, etc.);</span>",
           "target": [
-            "#gender > span"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "messageKey": "hidden"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element is hidden"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<select aria-hidden=\"true\" tabindex=\"-1\" style=\"position: absolute; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; overflow-wrap: normal;\">",
-          "target": [
-            ".gap-\\[10px\\].flex-col:nth-child(1) > select"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#232934",
-                "bgColor": "#fafafa",
-                "contrastRatio": 13.98,
-                "fontSize": "12.0pt (16px)",
-                "fontWeight": "bold",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 13.98"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<h2 class=\"flex-1 mt-6 mb-[10px] font-bold\">General Characteristics</h2>",
-          "target": [
-            ".mt-6"
+            "label:nth-child(4) > span"
           ]
         },
         {
@@ -4608,9 +5688,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<label class=\"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70\" for=\"language\">Persona's language</label>",
+          "html": "<span>Social isolation, tendency toward solitude (prefers to be alone);</span>",
           "target": [
-            "label[for=\"language\"]"
+            "label:nth-child(5) > span"
           ]
         },
         {
@@ -4633,29 +5713,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span style=\"pointer-events: none;\">Select the language</span>",
+          "html": "<span>Little or no initiative to approach other people of the same or different ages, whether familiar or unfamiliar;</span>",
           "target": [
-            "#language > span"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "messageKey": "hidden"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element is hidden"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<select aria-hidden=\"true\" tabindex=\"-1\" style=\"position: absolute; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; overflow-wrap: normal;\">",
-          "target": [
-            "select:nth-child(3)"
+            "label:nth-child(6) > span"
           ]
         },
         {
@@ -4678,9 +5738,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rg:\" data-state=\"closed\">",
+          "html": "<span>Reacts negatively when approached by someone (for example, turns away, appears indifferent, or avoids interaction when someone tries to engage with them);</span>",
           "target": [
-            "button[aria-controls=\"radix-:rg:\"]"
+            "label:nth-child(7) > span"
           ]
         },
         {
@@ -4703,9 +5763,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<label class=\"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70\" for=\"autismLevel\">Support Level</label>",
+          "html": "<span>Inability to participate in group activities;</span>",
           "target": [
-            "label[for=\"autismLevel\"]"
+            "label:nth-child(8) > span"
           ]
         },
         {
@@ -4728,54 +5788,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span style=\"pointer-events: none;\">Select the support level</span>",
+          "html": "<span>Inability to show interest and/or satisfaction when showing or sharing objects with others;</span>",
           "target": [
-            "#autismLevel > span"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "messageKey": "hidden"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element is hidden"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<select aria-hidden=\"true\" tabindex=\"-1\" style=\"position: absolute; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; overflow-wrap: normal;\">",
-          "target": [
-            ".gap-\\[10px\\].flex-col:nth-child(3) > select:nth-child(8)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#232934",
-                "bgColor": "#fafafa",
-                "contrastRatio": 13.98,
-                "fontSize": "10.5pt (14px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 13.98"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rk:\" data-state=\"closed\">",
-          "target": [
-            "button[aria-controls=\"radix-:rk:\"]"
+            "label:nth-child(9) > span"
           ]
         },
         {
@@ -4864,96 +5879,6 @@
           "any": [
             {
               "id": "duplicate-id-aria",
-              "data": "name",
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<input type=\"text\" class=\"flex h-10 w-full rou...\" id=\"name\" value=\"\" style=\"\">",
-          "target": [
-            "#name"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "duplicate-id-aria",
-              "data": "age",
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<input type=\"text\" class=\"flex h-10 w-full rou...\" id=\"age\" inputmode=\"numeric\" value=\"\" style=\"\">",
-          "target": [
-            "#age"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "duplicate-id-aria",
-              "data": "gender",
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:re:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"gender\">",
-          "target": [
-            "#gender"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "duplicate-id-aria",
-              "data": "language",
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rf:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"language\">",
-          "target": [
-            "#language"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "duplicate-id-aria",
-              "data": "autismLevel",
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rj:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"autismLevel\">",
-          "target": [
-            "#autismLevel"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "duplicate-id-aria",
               "data": "next-disabled-reason",
               "relatedNodes": [],
               "impact": "critical",
@@ -4963,79 +5888,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p id=\"next-disabled-reason\" class=\"mt-2 text-sm font-medium text-destructive\">Fill in all fields on this page to continue.</p>",
+          "html": "<p id=\"next-disabled-reason\" class=\"mt-2 text-sm font-medium text-destructive\">Select at least one option to continue.</p>",
           "target": [
             "#next-disabled-reason"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "form-field-multiple-labels",
-      "impact": null,
-      "tags": [
-        "cat.forms",
-        "wcag2a",
-        "wcag332",
-        "TTv5",
-        "TT5.c",
-        "EN-301-549",
-        "EN-9.3.3.2",
-        "RGAAv4",
-        "RGAA-11.2.1"
-      ],
-      "description": "Ensure form field does not have multiple label elements",
-      "help": "Form field must not have multiple label elements",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/form-field-multiple-labels?application=playwright",
-      "nodes": [
-        {
-          "any": [],
-          "all": [],
-          "none": [
-            {
-              "id": "multiple-label",
-              "data": null,
-              "relatedNodes": [
-                {
-                  "html": "<label class=\"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70\" for=\"name\">What is the name of the autistic persona?</label>",
-                  "target": [
-                    "label[for=\"name\"]"
-                  ]
-                }
-              ],
-              "impact": "moderate",
-              "message": "Form field does not have multiple label elements"
-            }
-          ],
-          "impact": null,
-          "html": "<input type=\"text\" class=\"flex h-10 w-full rou...\" id=\"name\" value=\"\" style=\"\">",
-          "target": [
-            "#name"
-          ]
-        },
-        {
-          "any": [],
-          "all": [],
-          "none": [
-            {
-              "id": "multiple-label",
-              "data": null,
-              "relatedNodes": [
-                {
-                  "html": "<label class=\"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70\" for=\"age\">And what is their age?</label>",
-                  "target": [
-                    "label[for=\"age\"]"
-                  ]
-                }
-              ],
-              "impact": "moderate",
-              "message": "Form field does not have multiple label elements"
-            }
-          ],
-          "impact": null,
-          "html": "<input type=\"text\" class=\"flex h-10 w-full rou...\" id=\"age\" inputmode=\"numeric\" value=\"\" style=\"\">",
-          "target": [
-            "#age"
           ]
         }
       ]
@@ -5216,99 +6071,6 @@
           "html": "<img src=\"/src/assets/uea_green.svg\" alt=\"Logo UEA (modo claro)\" class=\"block dark:hidden shrink-0 h-6 sm:h-7 md:h-8 w-auto object-contain opacity-90 hover:opacity-100 transition-opacity duration-300\">",
           "target": [
             ".dark\\:hidden"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "label",
-      "impact": null,
-      "tags": [
-        "cat.forms",
-        "wcag2a",
-        "wcag412",
-        "section508",
-        "section508.22.n",
-        "TTv5",
-        "TT5.c",
-        "EN-301-549",
-        "EN-9.4.1.2",
-        "ACT",
-        "RGAAv4",
-        "RGAA-11.1.1"
-      ],
-      "description": "Ensure every form element has a label",
-      "help": "Form elements must have labels",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label?application=playwright",
-      "nodes": [
-        {
-          "any": [
-            {
-              "id": "explicit-label",
-              "data": {
-                "explicitLabel": "What is the name of the autistic persona?"
-              },
-              "relatedNodes": [
-                {
-                  "html": "<label class=\"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70\" for=\"name\">What is the name of the autistic persona?</label>",
-                  "target": [
-                    "label[for=\"name\"]"
-                  ]
-                }
-              ],
-              "impact": "critical",
-              "message": "Element has an explicit <label>"
-            }
-          ],
-          "all": [],
-          "none": [
-            {
-              "id": "hidden-explicit-label",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "Form element has a visible explicit <label>"
-            }
-          ],
-          "impact": null,
-          "html": "<input type=\"text\" class=\"flex h-10 w-full rou...\" id=\"name\" value=\"\" style=\"\">",
-          "target": [
-            "#name"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "explicit-label",
-              "data": {
-                "explicitLabel": "And what is their age?"
-              },
-              "relatedNodes": [
-                {
-                  "html": "<label class=\"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70\" for=\"age\">And what is their age?</label>",
-                  "target": [
-                    "label[for=\"age\"]"
-                  ]
-                }
-              ],
-              "impact": "critical",
-              "message": "Element has an explicit <label>"
-            }
-          ],
-          "all": [],
-          "none": [
-            {
-              "id": "hidden-explicit-label",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "Form element has a visible explicit <label>"
-            }
-          ],
-          "impact": null,
-          "html": "<input type=\"text\" class=\"flex h-10 w-full rou...\" id=\"age\" inputmode=\"numeric\" value=\"\" style=\"\">",
-          "target": [
-            "#age"
           ]
         }
       ]
@@ -5543,7 +6305,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"23\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 23%;\"></div></div>",
+          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"25\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 25%;\"></div></div>",
           "target": [
             ".h-1\\.5"
           ]
@@ -5561,9 +6323,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rg:\" data-state=\"closed\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "button[aria-controls=\"radix-:rg:\"]"
+            "label:nth-child(1) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -5579,9 +6341,135 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rk:\" data-state=\"closed\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "button[aria-controls=\"radix-:rk:\"]"
+            "label:nth-child(2) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(3) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(4) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(5) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(6) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(7) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(8) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "no-focusable-content",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element does not have focusable descendants"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(9) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -5615,7 +6503,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" disabled=\"\" title=\"Fill in all fields o...\" aria-describedby=\"next-disabled-reason\">",
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" disabled=\"\" title=\"Select at least one ...\" aria-describedby=\"next-disabled-reason\">",
           "target": [
             ".ml-auto"
           ]
@@ -5867,17 +6755,6 @@
         {
           "any": [
             {
-              "id": "target-size",
-              "data": {
-                "minSize": 24,
-                "width": 293,
-                "height": 40
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Control has sufficient size (293px by 40px, should be at least 24px by 24px)"
-            },
-            {
               "id": "target-offset",
               "data": {
                 "closestOffset": 24,
@@ -5891,25 +6768,14 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<input type=\"text\" class=\"flex h-10 w-full rou...\" id=\"name\" value=\"\" style=\"\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#name"
+            "label:nth-child(1) > .peer.rounded-sm.border-primary"
           ]
         },
         {
           "any": [
             {
-              "id": "target-size",
-              "data": {
-                "minSize": 24,
-                "width": 293,
-                "height": 40
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Control has sufficient size (293px by 40px, should be at least 24px by 24px)"
-            },
-            {
               "id": "target-offset",
               "data": {
                 "closestOffset": 24,
@@ -5923,25 +6789,14 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<input type=\"text\" class=\"flex h-10 w-full rou...\" id=\"age\" inputmode=\"numeric\" value=\"\" style=\"\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#age"
+            "label:nth-child(2) > .peer.rounded-sm.border-primary"
           ]
         },
         {
           "any": [
             {
-              "id": "target-size",
-              "data": {
-                "minSize": 24,
-                "width": 293,
-                "height": 40
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Control has sufficient size (293px by 40px, should be at least 24px by 24px)"
-            },
-            {
               "id": "target-offset",
               "data": {
                 "closestOffset": 24,
@@ -5955,25 +6810,14 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:re:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"gender\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#gender"
+            "label:nth-child(3) > .peer.rounded-sm.border-primary"
           ]
         },
         {
           "any": [
             {
-              "id": "target-size",
-              "data": {
-                "minSize": 24,
-                "width": 293,
-                "height": 40
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Control has sufficient size (293px by 40px, should be at least 24px by 24px)"
-            },
-            {
               "id": "target-offset",
               "data": {
                 "closestOffset": 24,
@@ -5987,25 +6831,14 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rf:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"language\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#language"
+            "label:nth-child(4) > .peer.rounded-sm.border-primary"
           ]
         },
         {
           "any": [
             {
-              "id": "target-size",
-              "data": {
-                "minSize": 24,
-                "width": 293,
-                "height": 36
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Control has sufficient size (293px by 36px, should be at least 24px by 24px)"
-            },
-            {
               "id": "target-offset",
               "data": {
                 "closestOffset": 24,
@@ -6019,25 +6852,14 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rg:\" data-state=\"closed\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "button[aria-controls=\"radix-:rg:\"]"
+            "label:nth-child(5) > .peer.rounded-sm.border-primary"
           ]
         },
         {
           "any": [
             {
-              "id": "target-size",
-              "data": {
-                "minSize": 24,
-                "width": 293,
-                "height": 40
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Control has sufficient size (293px by 40px, should be at least 24px by 24px)"
-            },
-            {
               "id": "target-offset",
               "data": {
                 "closestOffset": 24,
@@ -6051,24 +6873,34 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rj:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"autismLevel\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "#autismLevel"
+            "label:nth-child(6) > .peer.rounded-sm.border-primary"
           ]
         },
         {
           "any": [
             {
-              "id": "target-size",
+              "id": "target-offset",
               "data": {
-                "minSize": 24,
-                "width": 293,
-                "height": 36
+                "closestOffset": 24,
+                "minOffset": 24
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Control has sufficient size (293px by 36px, should be at least 24px by 24px)"
-            },
+              "message": "Target has sufficient space from its closest neighbors. Safe clickable space has a diameter of 24px which is at least 24px."
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(7) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [
             {
               "id": "target-offset",
               "data": {
@@ -6083,9 +6915,30 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rk:\" data-state=\"closed\">",
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
           "target": [
-            "button[aria-controls=\"radix-:rk:\"]"
+            "label:nth-child(8) > .peer.rounded-sm.border-primary"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "target-offset",
+              "data": {
+                "closestOffset": 24,
+                "minOffset": 24
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Target has sufficient space from its closest neighbors. Safe clickable space has a diameter of 24px which is at least 24px."
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"checkbox\" aria-checked=\"false\" data-state=\"unchecked\" value=\"on\" class=\"peer h-4 w-4 shrink-...\">",
+          "target": [
+            "label:nth-child(9) > .peer.rounded-sm.border-primary"
           ]
         },
         {
@@ -6123,70 +6976,7 @@
       ]
     }
   ],
-  "incomplete": [
-    {
-      "id": "aria-valid-attr-value",
-      "impact": "critical",
-      "tags": [
-        "cat.aria",
-        "wcag2a",
-        "wcag412",
-        "EN-301-549",
-        "EN-9.4.1.2",
-        "RGAAv4",
-        "RGAA-7.1.1"
-      ],
-      "description": "Ensure all ARIA attributes have valid values",
-      "help": "ARIA attributes must conform to valid values",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-valid-attr-value?application=playwright",
-      "nodes": [
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "aria-valid-attr-value",
-              "data": {
-                "messageKey": "controlsWithinPopup",
-                "needsReview": "aria-controls=\"radix-:rg:\""
-              },
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "Unable to determine if aria-controls referenced ID exists on the page while using aria-haspopup: aria-controls=\"radix-:rg:\""
-            }
-          ],
-          "none": [],
-          "impact": "critical",
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rg:\" data-state=\"closed\">",
-          "target": [
-            "button[aria-controls=\"radix-:rg:\"]"
-          ],
-          "failureSummary": "Fix all of the following:\n  Unable to determine if aria-controls referenced ID exists on the page while using aria-haspopup: aria-controls=\"radix-:rg:\""
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "aria-valid-attr-value",
-              "data": {
-                "messageKey": "controlsWithinPopup",
-                "needsReview": "aria-controls=\"radix-:rk:\""
-              },
-              "relatedNodes": [],
-              "impact": "critical",
-              "message": "Unable to determine if aria-controls referenced ID exists on the page while using aria-haspopup: aria-controls=\"radix-:rk:\""
-            }
-          ],
-          "none": [],
-          "impact": "critical",
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rk:\" data-state=\"closed\">",
-          "target": [
-            "button[aria-controls=\"radix-:rk:\"]"
-          ],
-          "failureSummary": "Fix all of the following:\n  Unable to determine if aria-controls referenced ID exists on the page while using aria-haspopup: aria-controls=\"radix-:rk:\""
-        }
-      ]
-    }
-  ],
+  "incomplete": [],
   "violations": [
     {
       "id": "color-contrast",
@@ -6228,7 +7018,7 @@
                   ]
                 },
                 {
-                  "html": "<body>",
+                  "html": "<body style=\"\">",
                   "target": [
                     "body"
                   ]
@@ -6255,6 +7045,40 @@
                 "fgColor": "#ef4343",
                 "bgColor": "#fafafa",
                 "contrastRatio": 3.62,
+                "fontSize": "9.6pt (12.8px)",
+                "fontWeight": "normal",
+                "messageKey": null,
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<body style=\"\">",
+                  "target": [
+                    "body"
+                  ]
+                }
+              ],
+              "impact": "serious",
+              "message": "Element has insufficient color contrast of 3.62 (foreground color: #ef4343, background color: #fafafa, font size: 9.6pt (12.8px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": "serious",
+          "html": "<small class=\"ml-2 font-semibold text-destructive\">Include at least 1 option!</small>",
+          "target": [
+            "small"
+          ],
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.62 (foreground color: #ef4343, background color: #fafafa, font size: 9.6pt (12.8px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#ef4343",
+                "bgColor": "#fafafa",
+                "contrastRatio": 3.62,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "messageKey": null,
@@ -6262,7 +7086,7 @@
               },
               "relatedNodes": [
                 {
-                  "html": "<body>",
+                  "html": "<body style=\"\">",
                   "target": [
                     "body"
                   ]
@@ -6275,7 +7099,7 @@
           "all": [],
           "none": [],
           "impact": "serious",
-          "html": "<p id=\"next-disabled-reason\" class=\"mt-2 text-sm font-medium text-destructive\">Fill in all fields on this page to continue.</p>",
+          "html": "<p id=\"next-disabled-reason\" class=\"mt-2 text-sm font-medium text-destructive\">Select at least one option to continue.</p>",
           "target": [
             "#next-disabled-reason"
           ],
@@ -6302,7 +7126,7 @@
                   ]
                 },
                 {
-                  "html": "<body>",
+                  "html": "<body style=\"\">",
                   "target": [
                     "body"
                   ]
@@ -6317,7 +7141,7 @@
           "impact": "serious",
           "html": "<div class=\"leading-none text-[10px] sm:text-[11px] md:text-xs truncate\">© 2026 GuideAut — All rights reserved.</div>",
           "target": [
-            ".text-\\[10px\\].sm\\:text-\\[11px\\].md\\:text-xs:nth-child(1)"
+            ".leading-none.text-\\[10px\\].sm\\:text-\\[11px\\]"
           ],
           "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.37 (foreground color: #65758b, background color: #f5f7f9, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
         },
@@ -6342,7 +7166,7 @@
                   ]
                 },
                 {
-                  "html": "<body>",
+                  "html": "<body style=\"\">",
                   "target": [
                     "body"
                   ]

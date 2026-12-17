@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-17T09:22:08.132Z",
+  "timestamp": "2026-12-17T09:25:57.155Z",
   "url": "http://localhost:5173/persona/create",
   "toolOptions": {
     "runOnly": {
@@ -309,25 +309,6 @@
       "nodes": []
     },
     {
-      "id": "form-field-multiple-labels",
-      "impact": null,
-      "tags": [
-        "cat.forms",
-        "wcag2a",
-        "wcag332",
-        "TTv5",
-        "TT5.c",
-        "EN-301-549",
-        "EN-9.3.3.2",
-        "RGAAv4",
-        "RGAA-11.2.1"
-      ],
-      "description": "Ensure form field does not have multiple label elements",
-      "help": "Form field must not have multiple label elements",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/form-field-multiple-labels?application=playwright",
-      "nodes": []
-    },
-    {
       "id": "frame-focusable-content",
       "impact": null,
       "tags": [
@@ -468,28 +449,6 @@
       "nodes": []
     },
     {
-      "id": "label",
-      "impact": null,
-      "tags": [
-        "cat.forms",
-        "wcag2a",
-        "wcag412",
-        "section508",
-        "section508.22.n",
-        "TTv5",
-        "TT5.c",
-        "EN-301-549",
-        "EN-9.4.1.2",
-        "ACT",
-        "RGAAv4",
-        "RGAA-11.1.1"
-      ],
-      "description": "Ensure every form element has a label",
-      "help": "Form elements must have labels",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label?application=playwright",
-      "nodes": []
-    },
-    {
       "id": "link-in-text-block",
       "impact": null,
       "tags": [
@@ -530,6 +489,23 @@
       "description": "Ensure links have discernible text",
       "help": "Links must have discernible text",
       "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-name?application=playwright",
+      "nodes": []
+    },
+    {
+      "id": "listitem",
+      "impact": null,
+      "tags": [
+        "cat.structure",
+        "wcag2a",
+        "wcag131",
+        "EN-301-549",
+        "EN-9.1.3.1",
+        "RGAAv4",
+        "RGAA-9.3.1"
+      ],
+      "description": "Ensure <li> elements are used semantically",
+      "help": "<li> elements must be contained in a <ul> or <ol>",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/listitem?application=playwright",
       "nodes": []
     },
     {
@@ -1152,7 +1128,7 @@
             }
           ],
           "impact": null,
-          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"15\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 15%;\"></div></div>",
+          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"17\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 17%;\"></div></div>",
           "target": [
             ".h-1\\.5"
           ]
@@ -1192,7 +1168,7 @@
             }
           ],
           "impact": null,
-          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Choose Model\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
+          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Demographic Data\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
           "target": [
             ".rounded"
           ]
@@ -1232,9 +1208,9 @@
             }
           ],
           "impact": null,
-          "html": "<div role=\"radiogroup\" aria-required=\"false\" dir=\"ltr\" class=\"grid gap-3 sm:grid-cols-2\" aria-label=\"Choose the persona's model\" tabindex=\"0\" style=\"outline: none;\">",
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:re:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"gender\">",
           "target": [
-            ".sm\\:grid-cols-2"
+            "#gender"
           ]
         },
         {
@@ -1272,9 +1248,9 @@
             }
           ],
           "impact": null,
-          "html": "<button type=\"button\" role=\"radio\" aria-checked=\"true\" data-state=\"checked\" value=\"1\" class=\"aspect-square h-4 w-...\" id=\"model-1\" tabindex=\"0\" data-radix-collectio...=\"\">",
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rf:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"language\">",
           "target": [
-            "#model-1"
+            "#language"
           ]
         },
         {
@@ -1312,9 +1288,9 @@
             }
           ],
           "impact": null,
-          "html": "<button type=\"button\" role=\"radio\" aria-checked=\"false\" data-state=\"unchecked\" value=\"2\" class=\"aspect-square h-4 w-...\" id=\"model-2\" tabindex=\"-1\" data-radix-collectio...=\"\">",
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rg:\" data-state=\"closed\">",
           "target": [
-            "#model-2"
+            "button[aria-controls=\"radix-:rg:\"]"
           ]
         },
         {
@@ -1352,9 +1328,89 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rb:\" data-state=\"closed\">",
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rj:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"autismLevel\">",
           "target": [
-            ".w-fit"
+            "#autismLevel"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rk:\" data-state=\"closed\">",
+          "target": [
+            "button[aria-controls=\"radix-:rk:\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-allowed-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attributes are used correctly for the defined role"
+            },
+            {
+              "id": "aria-allowed-attr-elm",
+              "data": null,
+              "relatedNodes": [],
+              "message": "ARIA attributes are allowed for this element",
+              "impact": "critical"
+            },
+            {
+              "id": "aria-no-deprecated-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "No deprecated ARIA attributes are used"
+            }
+          ],
+          "none": [
+            {
+              "id": "aria-unsupported-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute is supported"
+            }
+          ],
+          "impact": null,
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" disabled=\"\" title=\"Fill in all fields o...\" aria-describedby=\"next-disabled-reason\">",
+          "target": [
+            ".ml-auto"
           ]
         }
       ]
@@ -1514,7 +1570,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"15\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 15%;\"></div></div>",
+          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"17\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 17%;\"></div></div>",
           "target": [
             ".h-1\\.5"
           ]
@@ -1532,7 +1588,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Choose Model\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
+          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Demographic Data\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
           "target": [
             ".rounded"
           ]
@@ -1550,9 +1606,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div role=\"radiogroup\" aria-required=\"false\" dir=\"ltr\" class=\"grid gap-3 sm:grid-cols-2\" aria-label=\"Choose the persona's model\" tabindex=\"0\" style=\"outline: none;\">",
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:re:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"gender\">",
           "target": [
-            ".sm\\:grid-cols-2"
+            "#gender"
           ]
         },
         {
@@ -1568,9 +1624,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"radio\" aria-checked=\"true\" data-state=\"checked\" value=\"1\" class=\"aspect-square h-4 w-...\" id=\"model-1\" tabindex=\"0\" data-radix-collectio...=\"\">",
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rf:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"language\">",
           "target": [
-            "#model-1"
+            "#language"
           ]
         },
         {
@@ -1586,9 +1642,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"radio\" aria-checked=\"false\" data-state=\"unchecked\" value=\"2\" class=\"aspect-square h-4 w-...\" id=\"model-2\" tabindex=\"-1\" data-radix-collectio...=\"\">",
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rg:\" data-state=\"closed\">",
           "target": [
-            "#model-2"
+            "button[aria-controls=\"radix-:rg:\"]"
           ]
         },
         {
@@ -1604,9 +1660,45 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rb:\" data-state=\"closed\">",
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rj:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"autismLevel\">",
           "target": [
-            ".w-fit"
+            "#autismLevel"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rk:\" data-state=\"closed\">",
+          "target": [
+            "button[aria-controls=\"radix-:rk:\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-conditional-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" disabled=\"\" title=\"Fill in all fields o...\" aria-describedby=\"next-disabled-reason\">",
+          "target": [
+            ".ml-auto"
           ]
         }
       ]
@@ -1658,7 +1750,7 @@
             }
           ],
           "impact": null,
-          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"15\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 15%;\"></div></div>",
+          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"17\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 17%;\"></div></div>",
           "target": [
             ".h-1\\.5"
           ]
@@ -1676,7 +1768,7 @@
             }
           ],
           "impact": null,
-          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Choose Model\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
+          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Demographic Data\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
           "target": [
             ".rounded"
           ]
@@ -1694,9 +1786,9 @@
             }
           ],
           "impact": null,
-          "html": "<div role=\"radiogroup\" aria-required=\"false\" dir=\"ltr\" class=\"grid gap-3 sm:grid-cols-2\" aria-label=\"Choose the persona's model\" tabindex=\"0\" style=\"outline: none;\">",
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:re:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"gender\">",
           "target": [
-            ".sm\\:grid-cols-2"
+            "#gender"
           ]
         },
         {
@@ -1712,9 +1804,9 @@
             }
           ],
           "impact": null,
-          "html": "<button type=\"button\" role=\"radio\" aria-checked=\"true\" data-state=\"checked\" value=\"1\" class=\"aspect-square h-4 w-...\" id=\"model-1\" tabindex=\"0\" data-radix-collectio...=\"\">",
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rf:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"language\">",
           "target": [
-            "#model-1"
+            "#language"
           ]
         },
         {
@@ -1730,9 +1822,9 @@
             }
           ],
           "impact": null,
-          "html": "<button type=\"button\" role=\"radio\" aria-checked=\"false\" data-state=\"unchecked\" value=\"2\" class=\"aspect-square h-4 w-...\" id=\"model-2\" tabindex=\"-1\" data-radix-collectio...=\"\">",
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rj:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"autismLevel\">",
           "target": [
-            "#model-2"
+            "#autismLevel"
           ]
         }
       ]
@@ -1822,7 +1914,7 @@
           "impact": null,
           "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down h-4 w-4 shrink-0\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"></path></svg>",
           "target": [
-            ".lucide-chevron-down"
+            "#radix-\\:r7\\: > .lucide-chevron-down.h-4.w-4"
           ]
         },
         {
@@ -1854,7 +1946,103 @@
           "impact": null,
           "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check h-4 w-4\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"></path></svg>",
           "target": [
-            "div:nth-child(1) > .flex-wrap > .flex.gap-2.items-center > .border-input.h-9.bg-background > .lucide-check.h-4.w-4"
+            "div:nth-child(1) > .flex-wrap > .flex.gap-2.items-center > .h-9.text-\\[hsl\\(var\\(--muted-strong-foreground\\)\\)\\].border-input > .lucide-check.h-4.w-4"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span aria-hidden=\"true\" class=\"h-px w-3 shrink-0 bg-border\"></span>",
+          "target": [
+            "div:nth-child(3) > .flex-wrap > .flex.gap-2.items-center:nth-child(1) > .h-px.w-3.bg-border"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span aria-hidden=\"true\" class=\"h-px w-3 shrink-0 bg-border\"></span>",
+          "target": [
+            "div:nth-child(3) > .flex-wrap > .flex.gap-2.items-center:nth-child(2) > .h-px.w-3.bg-border"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span aria-hidden=\"true\" class=\"h-px w-3 shrink-0 bg-border\"></span>",
+          "target": [
+            "div:nth-child(3) > .flex-wrap > .flex.gap-2.items-center:nth-child(3) > .h-px.w-3.bg-border"
           ]
         },
         {
@@ -1982,102 +2170,6 @@
           "impact": null,
           "html": "<span aria-hidden=\"true\" class=\"h-px w-3 shrink-0 bg-border\"></span>",
           "target": [
-            "div:nth-child(5) > .flex-wrap > .flex.gap-2.items-center:nth-child(1) > .h-px.w-3.bg-border"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<span aria-hidden=\"true\" class=\"h-px w-3 shrink-0 bg-border\"></span>",
-          "target": [
-            "div:nth-child(5) > .flex-wrap > .flex.gap-2.items-center:nth-child(2) > .h-px.w-3.bg-border"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<span aria-hidden=\"true\" class=\"h-px w-3 shrink-0 bg-border\"></span>",
-          "target": [
-            "div:nth-child(5) > .flex-wrap > .flex.gap-2.items-center:nth-child(3) > .h-px.w-3.bg-border"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<span aria-hidden=\"true\" class=\"h-px w-3 shrink-0 bg-border\"></span>",
-          "target": [
             ".flex.gap-2.items-center:nth-child(4) > .h-px.w-3.bg-border"
           ]
         },
@@ -2110,7 +2202,7 @@
           "impact": null,
           "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check h-4 w-4\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"></path></svg>",
           "target": [
-            "div:nth-child(6) > .flex-wrap > .flex.gap-2.items-center > .border-input.h-9.bg-background > .lucide-check.h-4.w-4"
+            "div:nth-child(5) > .flex-wrap > .flex.gap-2.items-center > .h-9.text-\\[hsl\\(var\\(--muted-strong-foreground\\)\\)\\].border-input > .lucide-check.h-4.w-4"
           ]
         },
         {
@@ -2140,9 +2232,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<input type=\"radio\" aria-hidden=\"true\" tabindex=\"-1\" value=\"1\" style=\"transform: translateX(-100%); position: absolute; pointer-events: none; opacity: 0; margin: 0px; width: 16px; height: 16px;\" checked=\"\">",
+          "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down h-4 w-4 opacity-50\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"></path></svg>",
           "target": [
-            ".border-\\[hsl\\(var\\(--step-active\\)\\)\\] > .gap-3 > input"
+            "#gender > .opacity-50.lucide-chevron-down.h-4"
           ]
         },
         {
@@ -2172,9 +2264,137 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<input type=\"radio\" aria-hidden=\"true\" tabindex=\"-1\" value=\"2\" style=\"transform: translateX(-100%); position: absolute; pointer-events: none; opacity: 0; margin: 0px; width: 16px; height: 16px;\">",
+          "html": "<select aria-hidden=\"true\" tabindex=\"-1\" style=\"position: absolute; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; overflow-wrap: normal;\">",
           "target": [
-            "label[for=\"model-2\"] > .gap-3 > input"
+            ".gap-\\[10px\\].flex-col:nth-child(1) > select"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down h-4 w-4 opacity-50\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"></path></svg>",
+          "target": [
+            "#language > .opacity-50.lucide-chevron-down.h-4"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<select aria-hidden=\"true\" tabindex=\"-1\" style=\"position: absolute; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; overflow-wrap: normal;\">",
+          "target": [
+            "select:nth-child(3)"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-down h-4 w-4 opacity-50\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"></path></svg>",
+          "target": [
+            "#autismLevel > .opacity-50.lucide-chevron-down.h-4"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "focusable-modal-open",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements while a modal is open"
+            },
+            {
+              "id": "focusable-disabled",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            },
+            {
+              "id": "focusable-not-tabbable",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "No focusable elements contained within element"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<select aria-hidden=\"true\" tabindex=\"-1\" style=\"position: absolute; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; overflow-wrap: normal;\">",
+          "target": [
+            ".gap-\\[10px\\].flex-col:nth-child(3) > select:nth-child(8)"
           ]
         }
       ]
@@ -2208,7 +2428,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"15\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 15%;\"></div></div>",
+          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"17\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 17%;\"></div></div>",
           "target": [
             ".h-1\\.5"
           ]
@@ -2370,7 +2590,7 @@
             }
           ],
           "impact": null,
-          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"15\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 15%;\"></div></div>",
+          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"17\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 17%;\"></div></div>",
           "target": [
             ".h-1\\.5"
           ]
@@ -2388,7 +2608,7 @@
             }
           ],
           "impact": null,
-          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Choose Model\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
+          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Demographic Data\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
           "target": [
             ".rounded"
           ]
@@ -2406,9 +2626,9 @@
             }
           ],
           "impact": null,
-          "html": "<div role=\"radiogroup\" aria-required=\"false\" dir=\"ltr\" class=\"grid gap-3 sm:grid-cols-2\" aria-label=\"Choose the persona's model\" tabindex=\"0\" style=\"outline: none;\">",
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:re:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"gender\">",
           "target": [
-            ".sm\\:grid-cols-2"
+            "#gender"
           ]
         },
         {
@@ -2424,9 +2644,9 @@
             }
           ],
           "impact": null,
-          "html": "<button type=\"button\" role=\"radio\" aria-checked=\"true\" data-state=\"checked\" value=\"1\" class=\"aspect-square h-4 w-...\" id=\"model-1\" tabindex=\"0\" data-radix-collectio...=\"\">",
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rf:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"language\">",
           "target": [
-            "#model-1"
+            "#language"
           ]
         },
         {
@@ -2442,9 +2662,9 @@
             }
           ],
           "impact": null,
-          "html": "<button type=\"button\" role=\"radio\" aria-checked=\"false\" data-state=\"unchecked\" value=\"2\" class=\"aspect-square h-4 w-...\" id=\"model-2\" tabindex=\"-1\" data-radix-collectio...=\"\">",
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rg:\" data-state=\"closed\">",
           "target": [
-            "#model-2"
+            "button[aria-controls=\"radix-:rg:\"]"
           ]
         },
         {
@@ -2460,9 +2680,45 @@
             }
           ],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rb:\" data-state=\"closed\">",
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rj:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"autismLevel\">",
           "target": [
-            ".w-fit"
+            "#autismLevel"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rk:\" data-state=\"closed\">",
+          "target": [
+            "button[aria-controls=\"radix-:rk:\"]"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "aria-prohibited-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "ARIA attribute is allowed"
+            }
+          ],
+          "impact": null,
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" disabled=\"\" title=\"Fill in all fields o...\" aria-describedby=\"next-disabled-reason\">",
+          "target": [
+            ".ml-auto"
           ]
         }
       ]
@@ -2514,7 +2770,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"15\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 15%;\"></div></div>",
+          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"17\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 17%;\"></div></div>",
           "target": [
             ".h-1\\.5"
           ]
@@ -2532,7 +2788,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Choose Model\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
+          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Demographic Data\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
           "target": [
             ".rounded"
           ]
@@ -2550,9 +2806,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div role=\"radiogroup\" aria-required=\"false\" dir=\"ltr\" class=\"grid gap-3 sm:grid-cols-2\" aria-label=\"Choose the persona's model\" tabindex=\"0\" style=\"outline: none;\">",
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:re:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"gender\">",
           "target": [
-            ".sm\\:grid-cols-2"
+            "#gender"
           ]
         },
         {
@@ -2568,9 +2824,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"radio\" aria-checked=\"true\" data-state=\"checked\" value=\"1\" class=\"aspect-square h-4 w-...\" id=\"model-1\" tabindex=\"0\" data-radix-collectio...=\"\">",
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rf:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"language\">",
           "target": [
-            "#model-1"
+            "#language"
           ]
         },
         {
@@ -2586,9 +2842,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"radio\" aria-checked=\"false\" data-state=\"unchecked\" value=\"2\" class=\"aspect-square h-4 w-...\" id=\"model-2\" tabindex=\"-1\" data-radix-collectio...=\"\">",
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rj:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"autismLevel\">",
           "target": [
-            "#model-2"
+            "#autismLevel"
           ]
         }
       ]
@@ -2668,7 +2924,7 @@
             }
           ],
           "impact": null,
-          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"15\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 15%;\"></div></div>",
+          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"17\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 17%;\"></div></div>",
           "target": [
             ".h-1\\.5"
           ]
@@ -2700,7 +2956,7 @@
             }
           ],
           "impact": null,
-          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Choose Model\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
+          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Demographic Data\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
           "target": [
             ".rounded"
           ]
@@ -2732,9 +2988,9 @@
             }
           ],
           "impact": null,
-          "html": "<div role=\"radiogroup\" aria-required=\"false\" dir=\"ltr\" class=\"grid gap-3 sm:grid-cols-2\" aria-label=\"Choose the persona's model\" tabindex=\"0\" style=\"outline: none;\">",
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:re:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"gender\">",
           "target": [
-            ".sm\\:grid-cols-2"
+            "#gender"
           ]
         },
         {
@@ -2764,9 +3020,9 @@
             }
           ],
           "impact": null,
-          "html": "<button type=\"button\" role=\"radio\" aria-checked=\"true\" data-state=\"checked\" value=\"1\" class=\"aspect-square h-4 w-...\" id=\"model-1\" tabindex=\"0\" data-radix-collectio...=\"\">",
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rf:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"language\">",
           "target": [
-            "#model-1"
+            "#language"
           ]
         },
         {
@@ -2796,9 +3052,9 @@
             }
           ],
           "impact": null,
-          "html": "<button type=\"button\" role=\"radio\" aria-checked=\"false\" data-state=\"unchecked\" value=\"2\" class=\"aspect-square h-4 w-...\" id=\"model-2\" tabindex=\"-1\" data-radix-collectio...=\"\">",
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rj:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"autismLevel\">",
           "target": [
-            "#model-2"
+            "#autismLevel"
           ]
         }
       ]
@@ -3070,7 +3326,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"15\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 15%;\"></div></div>",
+          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"17\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 17%;\"></div></div>",
           "target": [
             ".h-1\\.5"
           ]
@@ -3102,7 +3358,7 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Choose Model\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
+          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Demographic Data\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
           "target": [
             ".rounded"
           ]
@@ -3134,9 +3390,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div role=\"radiogroup\" aria-required=\"false\" dir=\"ltr\" class=\"grid gap-3 sm:grid-cols-2\" aria-label=\"Choose the persona's model\" tabindex=\"0\" style=\"outline: none;\">",
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:re:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"gender\">",
           "target": [
-            ".sm\\:grid-cols-2"
+            "#gender"
           ]
         },
         {
@@ -3166,9 +3422,9 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"radio\" aria-checked=\"true\" data-state=\"checked\" value=\"1\" class=\"aspect-square h-4 w-...\" id=\"model-1\" tabindex=\"0\" data-radix-collectio...=\"\">",
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rf:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"language\">",
           "target": [
-            "#model-1"
+            "#language"
           ]
         },
         {
@@ -3198,9 +3454,41 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"radio\" aria-checked=\"false\" data-state=\"unchecked\" value=\"2\" class=\"aspect-square h-4 w-...\" id=\"model-2\" tabindex=\"-1\" data-radix-collectio...=\"\">",
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rj:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"autismLevel\">",
           "target": [
-            "#model-2"
+            "#autismLevel"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute values are valid"
+            },
+            {
+              "id": "aria-errormessage",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-errormessage exists and references elements visible to screen readers that use a supported aria-errormessage technique"
+            },
+            {
+              "id": "aria-level",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "aria-level values are valid"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" disabled=\"\" title=\"Fill in all fields o...\" aria-describedby=\"next-disabled-reason\">",
+          "target": [
+            ".ml-auto"
           ]
         }
       ]
@@ -3360,7 +3648,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"15\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 15%;\"></div></div>",
+          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"17\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 17%;\"></div></div>",
           "target": [
             ".h-1\\.5"
           ]
@@ -3378,7 +3666,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Choose Model\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
+          "html": "<div tabindex=\"-1\" role=\"group\" aria-label=\"Demographic Data\" class=\"p-4 border rounded mb-4 focus:outline-none\">",
           "target": [
             ".rounded"
           ]
@@ -3396,9 +3684,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div role=\"radiogroup\" aria-required=\"false\" dir=\"ltr\" class=\"grid gap-3 sm:grid-cols-2\" aria-label=\"Choose the persona's model\" tabindex=\"0\" style=\"outline: none;\">",
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:re:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"gender\">",
           "target": [
-            ".sm\\:grid-cols-2"
+            "#gender"
           ]
         },
         {
@@ -3414,9 +3702,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"radio\" aria-checked=\"true\" data-state=\"checked\" value=\"1\" class=\"aspect-square h-4 w-...\" id=\"model-1\" tabindex=\"0\" data-radix-collectio...=\"\">",
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rf:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"language\">",
           "target": [
-            "#model-1"
+            "#language"
           ]
         },
         {
@@ -3432,9 +3720,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"radio\" aria-checked=\"false\" data-state=\"unchecked\" value=\"2\" class=\"aspect-square h-4 w-...\" id=\"model-2\" tabindex=\"-1\" data-radix-collectio...=\"\">",
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rg:\" data-state=\"closed\">",
           "target": [
-            "#model-2"
+            "button[aria-controls=\"radix-:rg:\"]"
           ]
         },
         {
@@ -3450,9 +3738,45 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rb:\" data-state=\"closed\">",
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rj:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"autismLevel\">",
           "target": [
-            ".w-fit"
+            "#autismLevel"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rk:\" data-state=\"closed\">",
+          "target": [
+            "button[aria-controls=\"radix-:rk:\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "aria-valid-attr",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "ARIA attribute name is valid"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" disabled=\"\" title=\"Fill in all fields o...\" aria-describedby=\"next-disabled-reason\">",
+          "target": [
+            ".ml-auto"
           ]
         }
       ]
@@ -3531,9 +3855,73 @@
           ],
           "none": [],
           "impact": null,
-          "html": "<div role=\"radiogroup\" aria-required=\"false\" dir=\"ltr\" class=\"grid gap-3 sm:grid-cols-2\" aria-label=\"Choose the persona's model\" tabindex=\"0\" style=\"outline: none;\">",
+          "html": "<span style=\"pointer-events: none;\">Select the gender</span>",
           "target": [
-            ".sm\\:grid-cols-2"
+            "#gender > span"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "important-letter-spacing",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Letter-spacing in the style attribute is not set to !important, or meets the minimum"
+            },
+            {
+              "id": "important-word-spacing",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "word-spacing in the style attribute is not set to !important, or meets the minimum"
+            },
+            {
+              "id": "important-line-height",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "line-height in the style attribute is not set to !important, or meets the minimum"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span style=\"pointer-events: none;\">Select the language</span>",
+          "target": [
+            "#language > span"
+          ]
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "important-letter-spacing",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Letter-spacing in the style attribute is not set to !important, or meets the minimum"
+            },
+            {
+              "id": "important-word-spacing",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "word-spacing in the style attribute is not set to !important, or meets the minimum"
+            },
+            {
+              "id": "important-line-height",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "line-height in the style attribute is not set to !important, or meets the minimum"
+            }
+          ],
+          "none": [],
+          "impact": null,
+          "html": "<span style=\"pointer-events: none;\">Select the support level</span>",
+          "target": [
+            "#autismLevel > span"
           ]
         }
       ]
@@ -3670,31 +4058,15 @@
         {
           "any": [
             {
-              "id": "implicit-label",
-              "data": {
-                "implicitLabel": "Model 1 Persona presented as bullet points. Output sections:"
-              },
-              "relatedNodes": [
-                {
-                  "html": "<label for=\"model-1\" class=\"cursor-pointer rounded-md border-2 p-4 transition-colors hover:border-[hsl(var(--step-active))] focus-within:ring-2 focus-within:ring-ring border-[hsl(var(--step-active))] bg-accent\">",
-                  "target": [
-                    ".border-\\[hsl\\(var\\(--step-active\\)\\)\\]"
-                  ]
-                }
-              ],
-              "impact": "critical",
-              "message": "Element has an implicit (wrapped) <label>"
-            },
-            {
               "id": "explicit-label",
               "data": {
-                "explicitLabel": "Model 1 Persona presented as bullet points. Output sections:"
+                "explicitLabel": "And what is their gender?"
               },
               "relatedNodes": [
                 {
-                  "html": "<label for=\"model-1\" class=\"cursor-pointer rounded-md border-2 p-4 transition-colors hover:border-[hsl(var(--step-active))] focus-within:ring-2 focus-within:ring-ring border-[hsl(var(--step-active))] bg-accent\">",
+                  "html": "<label class=\"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70\" for=\"gender\">And what is their gender?</label>",
                   "target": [
-                    ".border-\\[hsl\\(var\\(--step-active\\)\\)\\]"
+                    "label[for=\"gender\"]"
                   ]
                 }
               ],
@@ -3705,39 +4077,23 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"radio\" aria-checked=\"true\" data-state=\"checked\" value=\"1\" class=\"aspect-square h-4 w-...\" id=\"model-1\" tabindex=\"0\" data-radix-collectio...=\"\">",
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:re:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"gender\">",
           "target": [
-            "#model-1"
+            "#gender"
           ]
         },
         {
           "any": [
             {
-              "id": "implicit-label",
-              "data": {
-                "implicitLabel": "Model 2 Persona presented as a story. Output sections:"
-              },
-              "relatedNodes": [
-                {
-                  "html": "<label for=\"model-2\" class=\"cursor-pointer rounded-md border-2 p-4 transition-colors hover:border-[hsl(var(--step-active))] focus-within:ring-2 focus-within:ring-ring bg-background\">",
-                  "target": [
-                    "label[for=\"model-2\"]"
-                  ]
-                }
-              ],
-              "impact": "critical",
-              "message": "Element has an implicit (wrapped) <label>"
-            },
-            {
               "id": "explicit-label",
               "data": {
-                "explicitLabel": "Model 2 Persona presented as a story. Output sections:"
+                "explicitLabel": "Persona's language"
               },
               "relatedNodes": [
                 {
-                  "html": "<label for=\"model-2\" class=\"cursor-pointer rounded-md border-2 p-4 transition-colors hover:border-[hsl(var(--step-active))] focus-within:ring-2 focus-within:ring-ring bg-background\">",
+                  "html": "<label class=\"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70\" for=\"language\">Persona's language</label>",
                   "target": [
-                    "label[for=\"model-2\"]"
+                    "label[for=\"language\"]"
                   ]
                 }
               ],
@@ -3748,9 +4104,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"radio\" aria-checked=\"false\" data-state=\"unchecked\" value=\"2\" class=\"aspect-square h-4 w-...\" id=\"model-2\" tabindex=\"-1\" data-radix-collectio...=\"\">",
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rf:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"language\">",
           "target": [
-            "#model-2"
+            "#language"
           ]
         },
         {
@@ -3766,9 +4122,54 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rb:\" data-state=\"closed\">",
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rg:\" data-state=\"closed\">",
           "target": [
-            ".w-fit"
+            "button[aria-controls=\"radix-:rg:\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "explicit-label",
+              "data": {
+                "explicitLabel": "Support Level"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70\" for=\"autismLevel\">Support Level</label>",
+                  "target": [
+                    "label[for=\"autismLevel\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an explicit <label>"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rj:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"autismLevel\">",
+          "target": [
+            "#autismLevel"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "button-has-visible-text",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has inner text that is visible to screen readers"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rk:\" data-state=\"closed\">",
+          "target": [
+            "button[aria-controls=\"radix-:rk:\"]"
           ]
         },
         {
@@ -3786,7 +4187,7 @@
           "impact": null,
           "html": "<button class=\"inline-flex items-ce...\" type=\"button\">",
           "target": [
-            ".sm\\:gap-5 > .px-4.py-2.h-10:nth-child(1)"
+            ".gap-3 > .px-4.py-2.h-10:nth-child(1)"
           ]
         },
         {
@@ -3797,12 +4198,19 @@
               "relatedNodes": [],
               "impact": "critical",
               "message": "Element has inner text that is visible to screen readers"
+            },
+            {
+              "id": "non-empty-title",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Element has a title attribute"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\">",
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" disabled=\"\" title=\"Fill in all fields o...\" aria-describedby=\"next-disabled-reason\">",
           "target": [
             ".ml-auto"
           ]
@@ -3923,7 +4331,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span class=\"shrink-0 text-xs tabular-nums text-[hsl(var(--muted-strong-foreground))]\">Step 2 of 13</span>",
+          "html": "<span class=\"shrink-0 text-xs tabular-nums text-[hsl(var(--muted-strong-foreground))]\">Step 2 of 12</span>",
           "target": [
             ".text-xs.tabular-nums.shrink-0"
           ]
@@ -3948,9 +4356,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span class=\"truncate font-medium text-foreground\">Choose Model</span>",
+          "html": "<span class=\"truncate font-medium text-foreground\">Demographic Data</span>",
           "target": [
-            ".truncate.text-foreground.font-medium"
+            ".text-foreground.truncate.font-medium"
           ]
         },
         {
@@ -3973,9 +4381,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<h2 class=\"font-bold\">Choose the appropriate model for your persona.</h2>",
+          "html": "<h2 class=\"flex-1 mb-[10px] font-bold\">Demographic Data</h2>",
           "target": [
-            ".space-y-2 > h2"
+            ".gap-\\[10px\\].flex-col > .gap-\\[10px\\].flex-col:nth-child(1) > .mb-\\[10px\\]"
           ]
         },
         {
@@ -3983,149 +4391,24 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#a0b2cf",
+                "fgColor": "#f8fafc",
                 "bgColor": "#020817",
-                "contrastRatio": 9.3,
+                "contrastRatio": 19.12,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 9.3"
+              "message": "Element has sufficient color contrast of 19.12"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"text-sm text-[hsl(var(--muted-strong-foreground))]\">To create the persona, you will choose which persona model to use to fill in the data.</p>",
+          "html": "<label class=\"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70\" for=\"name\">What is the name of the autistic persona?</label>",
           "target": [
-            ".space-y-2 > p"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#f8fafc",
-                "bgColor": "#1f2a3d",
-                "contrastRatio": 13.77,
-                "fontSize": "9.0pt (12px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 13.77"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">Calming activities</li>",
-          "target": [
-            ".border-\\[hsl\\(var\\(--step-active\\)\\)\\] > ul > li:nth-child(1)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#f8fafc",
-                "bgColor": "#1f2a3d",
-                "contrastRatio": 13.77,
-                "fontSize": "9.0pt (12px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 13.77"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">Stressful activities</li>",
-          "target": [
-            "li:nth-child(2)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#f8fafc",
-                "bgColor": "#1f2a3d",
-                "contrastRatio": 13.77,
-                "fontSize": "9.0pt (12px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 13.77"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">Social and family aspects</li>",
-          "target": [
-            "li:nth-child(3)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#f8fafc",
-                "bgColor": "#1f2a3d",
-                "contrastRatio": 13.77,
-                "fontSize": "9.0pt (12px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 13.77"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">Technological aspects</li>",
-          "target": [
-            "li:nth-child(4)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#f8fafc",
-                "bgColor": "#1f2a3d",
-                "contrastRatio": 13.77,
-                "fontSize": "9.0pt (12px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 13.77"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">Stereotypies and habits</li>",
-          "target": [
-            "li:nth-child(5)"
+            "label[for=\"name\"]"
           ]
         },
         {
@@ -4148,84 +4431,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<span class=\"font-semibold\">Model 2</span>",
+          "html": "<input type=\"text\" class=\"flex h-10 w-full rou...\" id=\"name\" value=\"\" style=\"\">",
           "target": [
-            "label[for=\"model-2\"] > .gap-3 > .font-semibold"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#a0b2cf",
-                "bgColor": "#020817",
-                "contrastRatio": 9.3,
-                "fontSize": "10.5pt (14px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 9.3"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<p class=\"mt-2 text-sm text-[hsl(var(--muted-strong-foreground))]\">Persona presented as a story.</p>",
-          "target": [
-            "label[for=\"model-2\"] > .mt-2"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#a0b2cf",
-                "bgColor": "#020817",
-                "contrastRatio": 9.3,
-                "fontSize": "9.0pt (12px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 9.3"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<p class=\"mt-3 text-xs font-semibold uppercase tracking-wide text-[hsl(var(--muted-strong-foreground))]\">Output sections:</p>",
-          "target": [
-            "label[for=\"model-2\"] > .mt-3"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#f8fafc",
-                "bgColor": "#1f2a3d",
-                "contrastRatio": 13.77,
-                "fontSize": "9.0pt (12px)",
-                "fontWeight": "normal",
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element has sufficient color contrast of 13.77"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">About (story)</li>",
-          "target": [
-            "label[for=\"model-2\"] > ul > li"
+            "#name"
           ]
         },
         {
@@ -4248,9 +4456,34 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p class=\"text-sm\">To get started, use the Next button below.</p>",
+          "html": "<label class=\"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70\" for=\"age\">And what is their age?</label>",
           "target": [
-            ".gap-\\[20px\\] > p"
+            "label[for=\"age\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#f8fafc",
+                "bgColor": "#020817",
+                "contrastRatio": 19.12,
+                "fontSize": "12.0pt (16px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 19.12"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input type=\"text\" class=\"flex h-10 w-full rou...\" id=\"age\" inputmode=\"numeric\" value=\"\" style=\"\">",
+          "target": [
+            "#age"
           ]
         },
         {
@@ -4273,9 +4506,269 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rb:\" data-state=\"closed\">",
+          "html": "<label class=\"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70\" for=\"gender\">And what is their gender?</label>",
           "target": [
-            ".w-fit"
+            "label[for=\"gender\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#f8fafc",
+                "bgColor": "#020817",
+                "contrastRatio": 19.12,
+                "fontSize": "10.5pt (14px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 19.12"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<span style=\"pointer-events: none;\">Select the gender</span>",
+          "target": [
+            "#gender > span"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select aria-hidden=\"true\" tabindex=\"-1\" style=\"position: absolute; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; overflow-wrap: normal;\">",
+          "target": [
+            ".gap-\\[10px\\].flex-col:nth-child(1) > select"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#f8fafc",
+                "bgColor": "#020817",
+                "contrastRatio": 19.12,
+                "fontSize": "12.0pt (16px)",
+                "fontWeight": "bold",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 19.12"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<h2 class=\"flex-1 mt-6 mb-[10px] font-bold\">General Characteristics</h2>",
+          "target": [
+            ".mt-6"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#f8fafc",
+                "bgColor": "#020817",
+                "contrastRatio": 19.12,
+                "fontSize": "10.5pt (14px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 19.12"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<label class=\"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70\" for=\"language\">Persona's language</label>",
+          "target": [
+            "label[for=\"language\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#f8fafc",
+                "bgColor": "#020817",
+                "contrastRatio": 19.12,
+                "fontSize": "10.5pt (14px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 19.12"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<span style=\"pointer-events: none;\">Select the language</span>",
+          "target": [
+            "#language > span"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select aria-hidden=\"true\" tabindex=\"-1\" style=\"position: absolute; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; overflow-wrap: normal;\">",
+          "target": [
+            "select:nth-child(3)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#f8fafc",
+                "bgColor": "#020817",
+                "contrastRatio": 19.12,
+                "fontSize": "10.5pt (14px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 19.12"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rg:\" data-state=\"closed\">",
+          "target": [
+            "button[aria-controls=\"radix-:rg:\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#f8fafc",
+                "bgColor": "#020817",
+                "contrastRatio": 19.12,
+                "fontSize": "10.5pt (14px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 19.12"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<label class=\"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70\" for=\"autismLevel\">Support Level</label>",
+          "target": [
+            "label[for=\"autismLevel\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#f8fafc",
+                "bgColor": "#020817",
+                "contrastRatio": 19.12,
+                "fontSize": "10.5pt (14px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 19.12"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<span style=\"pointer-events: none;\">Select the support level</span>",
+          "target": [
+            "#autismLevel > span"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "messageKey": "hidden"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element is hidden"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<select aria-hidden=\"true\" tabindex=\"-1\" style=\"position: absolute; border: 0px; width: 1px; height: 1px; padding: 0px; margin: -1px; overflow: hidden; clip: rect(0px, 0px, 0px, 0px); white-space: nowrap; overflow-wrap: normal;\">",
+          "target": [
+            ".gap-\\[10px\\].flex-col:nth-child(3) > select:nth-child(8)"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#f8fafc",
+                "bgColor": "#020817",
+                "contrastRatio": 19.12,
+                "fontSize": "10.5pt (14px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 19.12"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rk:\" data-state=\"closed\">",
+          "target": [
+            "button[aria-controls=\"radix-:rk:\"]"
           ]
         },
         {
@@ -4300,7 +4793,7 @@
           "impact": null,
           "html": "<button class=\"inline-flex items-ce...\" type=\"button\">",
           "target": [
-            ".sm\\:gap-5 > .px-4.py-2.h-10:nth-child(1)"
+            ".gap-3 > .px-4.py-2.h-10:nth-child(1)"
           ]
         },
         {
@@ -4308,24 +4801,24 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#020817",
-                "bgColor": "#1da3e2",
-                "contrastRatio": 7.03,
+                "fgColor": "#ef4343",
+                "bgColor": "#020817",
+                "contrastRatio": 5.29,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 7.03"
+              "message": "Element has sufficient color contrast of 5.29"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\">",
+          "html": "<p id=\"next-disabled-reason\" class=\"mt-2 text-sm font-medium text-destructive\">Fill in all fields on this page to continue.</p>",
           "target": [
-            ".ml-auto"
+            "#next-disabled-reason"
           ]
         }
       ]
@@ -4389,7 +4882,7 @@
           "any": [
             {
               "id": "duplicate-id-aria",
-              "data": "model-1",
+              "data": "name",
               "relatedNodes": [],
               "impact": "critical",
               "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
@@ -4398,16 +4891,16 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"radio\" aria-checked=\"true\" data-state=\"checked\" value=\"1\" class=\"aspect-square h-4 w-...\" id=\"model-1\" tabindex=\"0\" data-radix-collectio...=\"\">",
+          "html": "<input type=\"text\" class=\"flex h-10 w-full rou...\" id=\"name\" value=\"\" style=\"\">",
           "target": [
-            "#model-1"
+            "#name"
           ]
         },
         {
           "any": [
             {
               "id": "duplicate-id-aria",
-              "data": "model-2",
+              "data": "age",
               "relatedNodes": [],
               "impact": "critical",
               "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
@@ -4416,9 +4909,151 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"radio\" aria-checked=\"false\" data-state=\"unchecked\" value=\"2\" class=\"aspect-square h-4 w-...\" id=\"model-2\" tabindex=\"-1\" data-radix-collectio...=\"\">",
+          "html": "<input type=\"text\" class=\"flex h-10 w-full rou...\" id=\"age\" inputmode=\"numeric\" value=\"\" style=\"\">",
           "target": [
-            "#model-2"
+            "#age"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "gender",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:re:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"gender\">",
+          "target": [
+            "#gender"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "language",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rf:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"language\">",
+          "target": [
+            "#language"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "autismLevel",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rj:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"autismLevel\">",
+          "target": [
+            "#autismLevel"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "duplicate-id-aria",
+              "data": "next-disabled-reason",
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Document has no elements referenced with ARIA or labels that share the same id attribute"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<p id=\"next-disabled-reason\" class=\"mt-2 text-sm font-medium text-destructive\">Fill in all fields on this page to continue.</p>",
+          "target": [
+            "#next-disabled-reason"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "form-field-multiple-labels",
+      "impact": null,
+      "tags": [
+        "cat.forms",
+        "wcag2a",
+        "wcag332",
+        "TTv5",
+        "TT5.c",
+        "EN-301-549",
+        "EN-9.3.3.2",
+        "RGAAv4",
+        "RGAA-11.2.1"
+      ],
+      "description": "Ensure form field does not have multiple label elements",
+      "help": "Form field must not have multiple label elements",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/form-field-multiple-labels?application=playwright",
+      "nodes": [
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "multiple-label",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70\" for=\"name\">What is the name of the autistic persona?</label>",
+                  "target": [
+                    "label[for=\"name\"]"
+                  ]
+                }
+              ],
+              "impact": "moderate",
+              "message": "Form field does not have multiple label elements"
+            }
+          ],
+          "impact": null,
+          "html": "<input type=\"text\" class=\"flex h-10 w-full rou...\" id=\"name\" value=\"\" style=\"\">",
+          "target": [
+            "#name"
+          ]
+        },
+        {
+          "any": [],
+          "all": [],
+          "none": [
+            {
+              "id": "multiple-label",
+              "data": null,
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70\" for=\"age\">And what is their age?</label>",
+                  "target": [
+                    "label[for=\"age\"]"
+                  ]
+                }
+              ],
+              "impact": "moderate",
+              "message": "Form field does not have multiple label elements"
+            }
+          ],
+          "impact": null,
+          "html": "<input type=\"text\" class=\"flex h-10 w-full rou...\" id=\"age\" inputmode=\"numeric\" value=\"\" style=\"\">",
+          "target": [
+            "#age"
           ]
         }
       ]
@@ -4604,6 +5239,99 @@
       ]
     },
     {
+      "id": "label",
+      "impact": null,
+      "tags": [
+        "cat.forms",
+        "wcag2a",
+        "wcag412",
+        "section508",
+        "section508.22.n",
+        "TTv5",
+        "TT5.c",
+        "EN-301-549",
+        "EN-9.4.1.2",
+        "ACT",
+        "RGAAv4",
+        "RGAA-11.1.1"
+      ],
+      "description": "Ensure every form element has a label",
+      "help": "Form elements must have labels",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/label?application=playwright",
+      "nodes": [
+        {
+          "any": [
+            {
+              "id": "explicit-label",
+              "data": {
+                "explicitLabel": "What is the name of the autistic persona?"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70\" for=\"name\">What is the name of the autistic persona?</label>",
+                  "target": [
+                    "label[for=\"name\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an explicit <label>"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "hidden-explicit-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Form element has a visible explicit <label>"
+            }
+          ],
+          "impact": null,
+          "html": "<input type=\"text\" class=\"flex h-10 w-full rou...\" id=\"name\" value=\"\" style=\"\">",
+          "target": [
+            "#name"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "explicit-label",
+              "data": {
+                "explicitLabel": "And what is their age?"
+              },
+              "relatedNodes": [
+                {
+                  "html": "<label class=\"text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70\" for=\"age\">And what is their age?</label>",
+                  "target": [
+                    "label[for=\"age\"]"
+                  ]
+                }
+              ],
+              "impact": "critical",
+              "message": "Element has an explicit <label>"
+            }
+          ],
+          "all": [],
+          "none": [
+            {
+              "id": "hidden-explicit-label",
+              "data": null,
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Form element has a visible explicit <label>"
+            }
+          ],
+          "impact": null,
+          "html": "<input type=\"text\" class=\"flex h-10 w-full rou...\" id=\"age\" inputmode=\"numeric\" value=\"\" style=\"\">",
+          "target": [
+            "#age"
+          ]
+        }
+      ]
+    },
+    {
       "id": "list",
       "impact": null,
       "tags": [
@@ -4635,168 +5363,6 @@
           "html": "<ol tabindex=\"-1\" class=\"fixed top-0 z-[100] flex max-h-screen w-full flex-col-reverse p-4 sm:bottom-0 sm:right-0 sm:top-auto sm:flex-col md:max-w-[420px]\"></ol>",
           "target": [
             "ol"
-          ]
-        },
-        {
-          "any": [],
-          "all": [],
-          "none": [
-            {
-              "id": "only-listitems",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "List element only has direct children that are allowed inside <li> elements"
-            }
-          ],
-          "impact": null,
-          "html": "<ul class=\"mt-1 flex flex-wrap gap-1.5\">",
-          "target": [
-            ".border-\\[hsl\\(var\\(--step-active\\)\\)\\] > ul"
-          ]
-        },
-        {
-          "any": [],
-          "all": [],
-          "none": [
-            {
-              "id": "only-listitems",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "List element only has direct children that are allowed inside <li> elements"
-            }
-          ],
-          "impact": null,
-          "html": "<ul class=\"mt-1 flex flex-wrap gap-1.5\"><li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">About (story)</li></ul>",
-          "target": [
-            "label[for=\"model-2\"] > ul"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "listitem",
-      "impact": null,
-      "tags": [
-        "cat.structure",
-        "wcag2a",
-        "wcag131",
-        "EN-301-549",
-        "EN-9.1.3.1",
-        "RGAAv4",
-        "RGAA-9.3.1"
-      ],
-      "description": "Ensure <li> elements are used semantically",
-      "help": "<li> elements must be contained in a <ul> or <ol>",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/listitem?application=playwright",
-      "nodes": [
-        {
-          "any": [
-            {
-              "id": "listitem",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">Calming activities</li>",
-          "target": [
-            ".border-\\[hsl\\(var\\(--step-active\\)\\)\\] > ul > li:nth-child(1)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "listitem",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">Stressful activities</li>",
-          "target": [
-            "li:nth-child(2)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "listitem",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">Social and family aspects</li>",
-          "target": [
-            "li:nth-child(3)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "listitem",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">Technological aspects</li>",
-          "target": [
-            "li:nth-child(4)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "listitem",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">Stereotypies and habits</li>",
-          "target": [
-            "li:nth-child(5)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "listitem",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "List item has a <ul>, <ol> or role=\"list\" parent element"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<li class=\"rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground\">About (story)</li>",
-          "target": [
-            "label[for=\"model-2\"] > ul > li"
           ]
         }
       ]
@@ -4995,7 +5561,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"15\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 15%;\"></div></div>",
+          "html": "<div role=\"progressbar\" aria-valuemin=\"0\" aria-valuemax=\"100\" aria-valuenow=\"17\" aria-label=\"Assistant progress\" class=\"mt-2 h-1.5 w-full overflow-hidden rounded-full bg-muted\"><div class=\"h-full rounded-full bg-[hsl(var(--step-active))] transition-[width]\" style=\"width: 17%;\"></div></div>",
           "target": [
             ".h-1\\.5"
           ]
@@ -5013,9 +5579,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"radio\" aria-checked=\"true\" data-state=\"checked\" value=\"1\" class=\"aspect-square h-4 w-...\" id=\"model-1\" tabindex=\"0\" data-radix-collectio...=\"\">",
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rg:\" data-state=\"closed\">",
           "target": [
-            "#model-1"
+            "button[aria-controls=\"radix-:rg:\"]"
           ]
         },
         {
@@ -5031,27 +5597,9 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button type=\"button\" role=\"radio\" aria-checked=\"false\" data-state=\"unchecked\" value=\"2\" class=\"aspect-square h-4 w-...\" id=\"model-2\" tabindex=\"-1\" data-radix-collectio...=\"\">",
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rk:\" data-state=\"closed\">",
           "target": [
-            "#model-2"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "no-focusable-content",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Element does not have focusable descendants"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rb:\" data-state=\"closed\">",
-          "target": [
-            ".w-fit"
+            "button[aria-controls=\"radix-:rk:\"]"
           ]
         },
         {
@@ -5069,7 +5617,7 @@
           "impact": null,
           "html": "<button class=\"inline-flex items-ce...\" type=\"button\">",
           "target": [
-            ".sm\\:gap-5 > .px-4.py-2.h-10:nth-child(1)"
+            ".gap-3 > .px-4.py-2.h-10:nth-child(1)"
           ]
         },
         {
@@ -5085,7 +5633,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\">",
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" disabled=\"\" title=\"Fill in all fields o...\" aria-describedby=\"next-disabled-reason\">",
           "target": [
             ".ml-auto"
           ]
@@ -5337,57 +5885,15 @@
         {
           "any": [
             {
-              "id": "target-offset",
-              "data": {
-                "closestOffset": 24,
-                "minOffset": 24
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Target has sufficient space from its closest neighbors. Safe clickable space has a diameter of 24px which is at least 24px."
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button type=\"button\" role=\"radio\" aria-checked=\"true\" data-state=\"checked\" value=\"1\" class=\"aspect-square h-4 w-...\" id=\"model-1\" tabindex=\"0\" data-radix-collectio...=\"\">",
-          "target": [
-            "#model-1"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "target-offset",
-              "data": {
-                "closestOffset": 24,
-                "minOffset": 24
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Target has sufficient space from its closest neighbors. Safe clickable space has a diameter of 24px which is at least 24px."
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button type=\"button\" role=\"radio\" aria-checked=\"false\" data-state=\"unchecked\" value=\"2\" class=\"aspect-square h-4 w-...\" id=\"model-2\" tabindex=\"-1\" data-radix-collectio...=\"\">",
-          "target": [
-            "#model-2"
-          ]
-        },
-        {
-          "any": [
-            {
               "id": "target-size",
               "data": {
                 "minSize": 24,
-                "width": 227.7,
-                "height": 36
+                "width": 293,
+                "height": 40
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Control has sufficient size (227.7px by 36px, should be at least 24px by 24px)"
+              "message": "Control has sufficient size (293px by 40px, should be at least 24px by 24px)"
             },
             {
               "id": "target-offset",
@@ -5403,9 +5909,201 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rb:\" data-state=\"closed\">",
+          "html": "<input type=\"text\" class=\"flex h-10 w-full rou...\" id=\"name\" value=\"\" style=\"\">",
           "target": [
-            ".w-fit"
+            "#name"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "target-size",
+              "data": {
+                "minSize": 24,
+                "width": 293,
+                "height": 40
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Control has sufficient size (293px by 40px, should be at least 24px by 24px)"
+            },
+            {
+              "id": "target-offset",
+              "data": {
+                "closestOffset": 24,
+                "minOffset": 24
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Target has sufficient space from its closest neighbors. Safe clickable space has a diameter of 24px which is at least 24px."
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<input type=\"text\" class=\"flex h-10 w-full rou...\" id=\"age\" inputmode=\"numeric\" value=\"\" style=\"\">",
+          "target": [
+            "#age"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "target-size",
+              "data": {
+                "minSize": 24,
+                "width": 293,
+                "height": 40
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Control has sufficient size (293px by 40px, should be at least 24px by 24px)"
+            },
+            {
+              "id": "target-offset",
+              "data": {
+                "closestOffset": 24,
+                "minOffset": 24
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Target has sufficient space from its closest neighbors. Safe clickable space has a diameter of 24px which is at least 24px."
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:re:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"gender\">",
+          "target": [
+            "#gender"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "target-size",
+              "data": {
+                "minSize": 24,
+                "width": 293,
+                "height": 40
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Control has sufficient size (293px by 40px, should be at least 24px by 24px)"
+            },
+            {
+              "id": "target-offset",
+              "data": {
+                "closestOffset": 24,
+                "minOffset": 24
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Target has sufficient space from its closest neighbors. Safe clickable space has a diameter of 24px which is at least 24px."
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rf:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"language\">",
+          "target": [
+            "#language"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "target-size",
+              "data": {
+                "minSize": 24,
+                "width": 293,
+                "height": 36
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Control has sufficient size (293px by 36px, should be at least 24px by 24px)"
+            },
+            {
+              "id": "target-offset",
+              "data": {
+                "closestOffset": 24,
+                "minOffset": 24
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Target has sufficient space from its closest neighbors. Safe clickable space has a diameter of 24px which is at least 24px."
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rg:\" data-state=\"closed\">",
+          "target": [
+            "button[aria-controls=\"radix-:rg:\"]"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "target-size",
+              "data": {
+                "minSize": 24,
+                "width": 293,
+                "height": 40
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Control has sufficient size (293px by 40px, should be at least 24px by 24px)"
+            },
+            {
+              "id": "target-offset",
+              "data": {
+                "closestOffset": 24,
+                "minOffset": 24
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Target has sufficient space from its closest neighbors. Safe clickable space has a diameter of 24px which is at least 24px."
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button type=\"button\" role=\"combobox\" aria-controls=\"radix-:rj:\" aria-expanded=\"false\" aria-autocomplete=\"none\" dir=\"ltr\" data-state=\"closed\" data-placeholder=\"\" class=\"flex h-10 w-full ite...\" id=\"autismLevel\">",
+          "target": [
+            "#autismLevel"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "target-size",
+              "data": {
+                "minSize": 24,
+                "width": 293,
+                "height": 36
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Control has sufficient size (293px by 36px, should be at least 24px by 24px)"
+            },
+            {
+              "id": "target-offset",
+              "data": {
+                "closestOffset": 24,
+                "minOffset": 24
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Target has sufficient space from its closest neighbors. Safe clickable space has a diameter of 24px which is at least 24px."
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rk:\" data-state=\"closed\">",
+          "target": [
+            "button[aria-controls=\"radix-:rk:\"]"
           ]
         },
         {
@@ -5437,39 +6135,7 @@
           "impact": null,
           "html": "<button class=\"inline-flex items-ce...\" type=\"button\">",
           "target": [
-            ".sm\\:gap-5 > .px-4.py-2.h-10:nth-child(1)"
-          ]
-        },
-        {
-          "any": [
-            {
-              "id": "target-size",
-              "data": {
-                "minSize": 24,
-                "width": 63.6,
-                "height": 40
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Control has sufficient size (63.6px by 40px, should be at least 24px by 24px)"
-            },
-            {
-              "id": "target-offset",
-              "data": {
-                "closestOffset": 24,
-                "minOffset": 24
-              },
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "Target has sufficient space from its closest neighbors. Safe clickable space has a diameter of 24px which is at least 24px."
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": null,
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\">",
-          "target": [
-            ".ml-auto"
+            ".gap-3 > .px-4.py-2.h-10:nth-child(1)"
           ]
         }
       ]
@@ -5499,20 +6165,42 @@
               "id": "aria-valid-attr-value",
               "data": {
                 "messageKey": "controlsWithinPopup",
-                "needsReview": "aria-controls=\"radix-:rb:\""
+                "needsReview": "aria-controls=\"radix-:rg:\""
               },
               "relatedNodes": [],
               "impact": "critical",
-              "message": "Unable to determine if aria-controls referenced ID exists on the page while using aria-haspopup: aria-controls=\"radix-:rb:\""
+              "message": "Unable to determine if aria-controls referenced ID exists on the page while using aria-haspopup: aria-controls=\"radix-:rg:\""
             }
           ],
           "none": [],
           "impact": "critical",
-          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rb:\" data-state=\"closed\">",
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rg:\" data-state=\"closed\">",
           "target": [
-            ".w-fit"
+            "button[aria-controls=\"radix-:rg:\"]"
           ],
-          "failureSummary": "Fix all of the following:\n  Unable to determine if aria-controls referenced ID exists on the page while using aria-haspopup: aria-controls=\"radix-:rb:\""
+          "failureSummary": "Fix all of the following:\n  Unable to determine if aria-controls referenced ID exists on the page while using aria-haspopup: aria-controls=\"radix-:rg:\""
+        },
+        {
+          "any": [],
+          "all": [
+            {
+              "id": "aria-valid-attr-value",
+              "data": {
+                "messageKey": "controlsWithinPopup",
+                "needsReview": "aria-controls=\"radix-:rk:\""
+              },
+              "relatedNodes": [],
+              "impact": "critical",
+              "message": "Unable to determine if aria-controls referenced ID exists on the page while using aria-haspopup: aria-controls=\"radix-:rk:\""
+            }
+          ],
+          "none": [],
+          "impact": "critical",
+          "html": "<button class=\"inline-flex items-ce...\" type=\"button\" aria-haspopup=\"dialog\" aria-expanded=\"false\" aria-controls=\"radix-:rk:\" data-state=\"closed\">",
+          "target": [
+            "button[aria-controls=\"radix-:rk:\"]"
+          ],
+          "failureSummary": "Fix all of the following:\n  Unable to determine if aria-controls referenced ID exists on the page while using aria-haspopup: aria-controls=\"radix-:rk:\""
         }
       ]
     }
@@ -5537,108 +6225,6 @@
       "help": "Elements must meet minimum color contrast ratio thresholds",
       "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
       "nodes": [
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#f8fafc",
-                "bgColor": "#21c45d",
-                "contrastRatio": 2.2,
-                "fontSize": "12.0pt (16px)",
-                "fontWeight": "normal",
-                "messageKey": null,
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [
-                {
-                  "html": "<label for=\"model-1\" class=\"cursor-pointer rounded-md border-2 p-4 transition-colors hover:border-[hsl(var(--step-active))] focus-within:ring-2 focus-within:ring-ring border-[hsl(var(--step-active))] bg-accent\">",
-                  "target": [
-                    ".border-\\[hsl\\(var\\(--step-active\\)\\)\\]"
-                  ]
-                }
-              ],
-              "impact": "serious",
-              "message": "Element has insufficient color contrast of 2.2 (foreground color: #f8fafc, background color: #21c45d, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": "serious",
-          "html": "<span class=\"font-semibold\">Model 1</span>",
-          "target": [
-            ".border-\\[hsl\\(var\\(--step-active\\)\\)\\] > .gap-3 > .font-semibold"
-          ],
-          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.2 (foreground color: #f8fafc, background color: #21c45d, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#a0b2cf",
-                "bgColor": "#21c45d",
-                "contrastRatio": 1.07,
-                "fontSize": "10.5pt (14px)",
-                "fontWeight": "normal",
-                "messageKey": null,
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [
-                {
-                  "html": "<label for=\"model-1\" class=\"cursor-pointer rounded-md border-2 p-4 transition-colors hover:border-[hsl(var(--step-active))] focus-within:ring-2 focus-within:ring-ring border-[hsl(var(--step-active))] bg-accent\">",
-                  "target": [
-                    ".border-\\[hsl\\(var\\(--step-active\\)\\)\\]"
-                  ]
-                }
-              ],
-              "impact": "serious",
-              "message": "Element has insufficient color contrast of 1.07 (foreground color: #a0b2cf, background color: #21c45d, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": "serious",
-          "html": "<p class=\"mt-2 text-sm text-[hsl(var(--muted-strong-foreground))]\">Persona presented as bullet points.</p>",
-          "target": [
-            ".border-\\[hsl\\(var\\(--step-active\\)\\)\\] > .mt-2"
-          ],
-          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 1.07 (foreground color: #a0b2cf, background color: #21c45d, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#a0b2cf",
-                "bgColor": "#21c45d",
-                "contrastRatio": 1.07,
-                "fontSize": "9.0pt (12px)",
-                "fontWeight": "normal",
-                "messageKey": null,
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [
-                {
-                  "html": "<label for=\"model-1\" class=\"cursor-pointer rounded-md border-2 p-4 transition-colors hover:border-[hsl(var(--step-active))] focus-within:ring-2 focus-within:ring-ring border-[hsl(var(--step-active))] bg-accent\">",
-                  "target": [
-                    ".border-\\[hsl\\(var\\(--step-active\\)\\)\\]"
-                  ]
-                }
-              ],
-              "impact": "serious",
-              "message": "Element has insufficient color contrast of 1.07 (foreground color: #a0b2cf, background color: #21c45d, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": "serious",
-          "html": "<p class=\"mt-3 text-xs font-semibold uppercase tracking-wide text-[hsl(var(--muted-strong-foreground))]\">Output sections:</p>",
-          "target": [
-            ".border-\\[hsl\\(var\\(--step-active\\)\\)\\] > .mt-3"
-          ],
-          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 1.07 (foreground color: #a0b2cf, background color: #21c45d, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
-        },
         {
           "any": [
             {
@@ -5675,7 +6261,7 @@
           "impact": "serious",
           "html": "<div class=\"leading-none text-[10px] sm:text-[11px] md:text-xs truncate\">© 2026 GuideAut — All rights reserved.</div>",
           "target": [
-            ".leading-none.text-\\[10px\\].sm\\:text-\\[11px\\]"
+            ".text-\\[10px\\].sm\\:text-\\[11px\\].md\\:text-xs:nth-child(1)"
           ],
           "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.69 (foreground color: #5576aa, background color: #131c2e, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
         },
@@ -5715,7 +6301,7 @@
           "impact": "serious",
           "html": "<div class=\"mt-1 leading-snug text-[10px] sm:text-[11px] md:text-xs w-full max-w-6xl 2xl:max-w-7xl 3xl:max-w-[90rem] 4xl:max-w-[110rem]\">",
           "target": [
-            ".leading-snug"
+            ".mt-1"
           ],
           "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.69 (foreground color: #5576aa, background color: #131c2e, font size: 7.5pt (10px), font weight: normal). Expected contrast ratio of 4.5:1"
         }
