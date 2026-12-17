@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import useDefault from "../hooks/useDefault";
 
@@ -17,9 +18,16 @@ interface Props {
   steps: StepConfig[];
   current: number;
   onSelect: (index: number) => void;
+  /** P-06: indicador visual e semântico de passo completo (opcional) */
+  isStepComplete?: (index: number) => boolean;
 }
 
-const StepsPagination = ({ steps, current, onSelect }: Props) => {
+const StepsPagination = ({
+  steps,
+  current,
+  onSelect,
+  isStepComplete,
+}: Props) => {
   const { exibirTexto } = useDefault();
 
   return (
@@ -32,17 +40,34 @@ const StepsPagination = ({ steps, current, onSelect }: Props) => {
     >
       {steps.map((step, index) => {
         const isCurrent = index === current;
+        // P-06: passo completo vira ✓; passo pendente mantém o número
+        const isComplete = isStepComplete ? isStepComplete(index) : false;
         return (
           <Button
             key={step.label.en}
             type="button"
             size="sm"
             variant={isCurrent ? "default" : "outline"}
-            aria-current={isCurrent ? "page" : undefined}
-            className={isCurrent ? "" : "text-muted-foreground"}
+            aria-current={isCurrent ? "step" : undefined}
+            aria-label={
+              exibirTexto(`Passo ${index + 1}: `, `Step ${index + 1}: `) +
+              exibirTexto(step.label.pt, step.label.en) +
+              (isComplete && !isCurrent
+                ? exibirTexto(", completo", ", complete")
+                : "")
+            }
+            className={
+              isCurrent
+                ? "bg-[hsl(var(--step-active))] text-[hsl(var(--step-active-foreground))]"
+                : "text-muted-foreground"
+            }
             onClick={() => onSelect(index)}
           >
-            <span className="tabular-nums opacity-60">{index + 1}</span>
+            {isComplete && !isCurrent ? (
+              <Check className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <span className="tabular-nums">{index + 1}</span>
+            )}
             <span className={isCurrent ? "" : "hidden lg:inline"}>
               {exibirTexto(step.label.pt, step.label.en)}
             </span>

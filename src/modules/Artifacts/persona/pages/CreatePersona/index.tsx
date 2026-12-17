@@ -124,6 +124,15 @@ const CreatePersona = () => {
   const next = () => setStep((s) => Math.min(s + 1, steps.length - 1));
   const back = () => setStep((s) => Math.max(s - 1, 0));
 
+  // Bloqueio de avanço/pulo: página atual e páginas do fluxo precisam estar completas
+  const { isStepComplete, hasMissingItems, handleSelect } = useStepsBlocking({
+    steps,
+    current: step,
+    model,
+    formMethods,
+    goTo: setStep,
+  });
+
   // P-04: foco vai para o resumo de erros quando a validação falha
   const errorSummaryRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -152,15 +161,6 @@ const CreatePersona = () => {
     return undefined;
   })();
 
-  // Bloqueio de avanço/pulo: página atual e páginas do fluxo precisam estar completas
-  const { isStepComplete, hasMissingItems, handleSelect } = useStepsBlocking({
-    steps,
-    current: step,
-    model,
-    formMethods,
-    goTo: setStep,
-  });
-
   return (
     <div className="mx-auto w-full p-2 sm:p-4 max-w-6xl 2xl:max-w-7xl 3xl:max-w-[90rem] 4xl:max-w-[110rem]">
       <BackToArtifactsPageButton path="persona" />
@@ -169,13 +169,16 @@ const CreatePersona = () => {
           onSubmit={formMethods.handleSubmit(onCreateSubmit)}
           className="mx-auto p-4"
         >
-          <h2 className="font-bold text-[30px] text-[#20B4F8] pb-[25px]">
+          {/* P-01: título com token de alto contraste em vez do azul hardcoded (2,24:1) */}
+          <h2 className="font-bold text-3xl text-foreground pb-[25px]">
             {exibirTexto("Criar Persona", "Create Persona")}
           </h2>
+          {/* P-06: passos com estado completo (✓) e aria-current="step" */}
           <StepsPagination
             steps={steps}
             current={step}
             onSelect={handleSelect}
+            isStepComplete={(index) => isStepComplete(index)}
           />
           <div className="p-4 border rounded mb-4">{steps[step].content}</div>
           <div className="flex flex-wrap gap-3 sm:gap-5">

@@ -164,13 +164,15 @@ const EditPersona = () => {
           onSubmit={formMethods.handleSubmit(onUpdateSubmit)}
           className="mx-auto p-4"
         >
-          <h2 className="font-bold text-[30px] text-[#20B4F8] pb-[25px]">
+          {/* P-01: título com token de alto contraste (espelha CreatePersona) */}
+          <h2 className="font-bold text-3xl text-foreground pb-[25px]">
             {exibirTexto("Editar Persona", "Edit Persona")}
           </h2>
           <StepsPagination
             steps={steps}
             current={step}
             onSelect={handleSelect}
+            isStepComplete={(index) => isStepComplete(index)}
           />
           <div className="p-4 border rounded mb-4">{steps[step].content}</div>
           <div className="flex flex-wrap gap-3 sm:gap-5">
