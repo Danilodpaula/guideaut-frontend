@@ -13,7 +13,6 @@ import PersonaAbout from "@/modules/Artifacts/persona/components/PersonaAbout";
 import PersonaCalmingActivities from "@/modules/Artifacts/persona/components/PersonaCalmingActivities";
 import PersonaChooseModel from "@/modules/Artifacts/persona/components/PersonaChooseModel";
 import PersonaConfirmation from "@/modules/Artifacts/persona/components/PersonaConfirmation";
-import PersonaCreateWelcome from "@/modules/Artifacts/persona/components/PersonaCreateWelcome";
 import PersonaDemographicData from "@/modules/Artifacts/persona/components/PersonaDemographicData";
 import PersonaSocialAspects from "@/modules/Artifacts/persona/components/PersonaSocialAspects";
 import PersonaSoftwareAspects from "@/modules/Artifacts/persona/components/PersonaSoftwareAspects";
@@ -56,11 +55,8 @@ const CreatePersona = () => {
 
   const baseSteps: StepConfig[] = [
     {
-      label: { pt: "Bem-vindo", en: "Welcome" },
-      content: <PersonaCreateWelcome />,
-      group: groupStart,
-    },
-    {
+      // P-18 (iter. 2): "Bem-vindo" + "Escolher modelo" viram um passo só,
+      // com a decisão na forma de radio-cards com prévia
       label: { pt: "Escolher modelo", en: "Choose Model" },
       content: <PersonaChooseModel />,
       group: groupStart,

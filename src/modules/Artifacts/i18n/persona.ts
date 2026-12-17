@@ -12,33 +12,40 @@ export const welcome = [
   },
 ];
 
-// P-11: descrições dos modelos separadas e com rótulo (hierarquia visual)
-export const modelDescriptions = [
-  {
+// P-18 (iter. 2): descrição curta de cada modelo para os radio-cards
+export const modelCardDescriptions: Record<
+  string,
+  { id: string; pt: string; en: string }
+> = {
+  "1": {
     id: "1",
-    label: { pt: "Modelo 1", en: "Model 1" },
-    pt: `Apresenta a persona usando tópicos. Os tópicos incluem: Atividades que acalmam
-        (situações ou ações que trazem calma), Atividades que estressam (situações ou
-        ações que geram estresse), Aspectos sociais e familiares (relações com
-        familiares, terapeutas e colegas), Aspectos tecnológicos (afinidade e relação
-        com tecnologias) e Esteriotipias e manias (hábitos e comportamentos
-        repetitivos).`,
-    en: `Presents the persona using bullet points. The topics include: Calming
-        activities (situations or actions that provide calm), Stressful activities
-        (situations or actions that cause stress), Social and family aspects
-        (relationships with family, therapists, and peers), Technological aspects
-        (affinity and relationship with technologies), and Stereotypies and habits
-        (repetitive behaviors and personal habits).`,
+    pt: "Persona apresentada em tópicos.",
+    en: "Persona presented as bullet points.",
   },
-  {
+  "2": {
     id: "2",
-    label: { pt: "Modelo 2", en: "Model 2" },
-    pt: `Apresenta a persona de forma resumida, usando: Sobre (informações da persona
-        de forma mais flexível, em formato de história).`,
-    en: `Presents the persona in a summarized form, using About (persona information
-        presented flexibly, in a story-like format).`,
+    pt: "Persona apresentada em forma de história.",
+    en: "Persona presented as a story.",
   },
-];
+};
+
+// P-18 (iter. 2): prévia das seções de saída de cada modelo
+export const modelSections: Record<string, { pt: string; en: string }[]> = {
+  "1": [
+    { pt: "Atividades que acalmam", en: "Calming activities" },
+    { pt: "Atividades que estressam", en: "Stressful activities" },
+    { pt: "Aspectos sociais e familiares", en: "Social and family aspects" },
+    { pt: "Aspectos tecnológicos", en: "Technological aspects" },
+    { pt: "Esteriotipias e manias", en: "Stereotypies and habits" },
+  ],
+  "2": [{ pt: "Sobre (história)", en: "About (story)" }],
+};
+
+// P-18 (iter. 2): rótulo do agrupamento de seções nos cartões
+export const modelSectionsLabel = {
+  pt: "Seções da saída:",
+  en: "Output sections:",
+};
 
 export const defaultCalmingActivities = [
   { pt: "Ler um livro", en: "Read a book" },

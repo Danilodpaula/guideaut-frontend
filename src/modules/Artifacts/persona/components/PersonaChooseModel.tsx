@@ -8,17 +8,17 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { CircleHelp } from "lucide-react";
-import { Controller, useFormContext } from "react-hook-form";
+import { useFormContext } from "react-hook-form";
 import useDefault from "../../hooks/useDefault";
+import {
+  modelCardDescriptions,
+  modelSections,
+  modelSectionsLabel,
+  welcome,
+} from "../../i18n/persona";
 
 const modelsText = {
   1: {
@@ -58,7 +58,7 @@ const ModelsDialog = () => {
     <Dialog>
       {/* P-02: trigger acessível (focável, role de botão) em vez de <i> */}
       <DialogTrigger asChild>
-        <Button variant="ghost" size="sm" className="justify-start px-1">
+        <Button variant="ghost" size="sm" className="w-fit justify-start px-1">
           <CircleHelp className="h-4 w-4" />
           {exibirTexto(
             "Dúvidas sobre os modelos?",
@@ -96,55 +96,88 @@ const ModelsDialog = () => {
   );
 };
 
+// P-18 (iter. 2): a escolha do modelo vira radio-cards com prévia das seções
+// de saída — mapeamento direto (ver o que se recebe) em vez de Select indireto
 const PersonaChooseModel = () => {
   const { exibirTexto } = useDefault();
-  const { control } = useFormContext();
+  const { watch, setValue } = useFormContext();
+
+  const value = watch("model");
+
+  const models: { id: string; label: { pt: string; en: string } }[] = [
+    { id: "1", label: { pt: "Modelo 1", en: "Model 1" } },
+    { id: "2", label: { pt: "Modelo 2", en: "Model 2" } },
+  ];
 
   return (
     <div className="flex flex-col gap-[20px]">
-      <h2 className="flex-1 ml-[20px] font-bold">
-        {" " +
-          exibirTexto(
+      <div className="space-y-2">
+        <h2 className="font-bold">
+          {exibirTexto(
             "Escolha o modelo adequado para sua persona.",
             "Choose the appropriate model for your persona.",
           )}
-      </h2>
-      <Controller
-        name="model"
-        control={control}
-        render={({ field: { onChange, value } }) => {
-          const changeFunction = (value: string) => {
-            onChange(value);
-          };
+        </h2>
+        <p className="text-sm text-[hsl(var(--muted-strong-foreground))]">
+          {exibirTexto(welcome[0].pt, welcome[0].en)}
+        </p>
+      </div>
+      <RadioGroup
+        value={value}
+        onValueChange={(next: string) =>
+          setValue("model", next, {
+            shouldValidate: false,
+          })
+        }
+        aria-label={exibirTexto(
+          "Escolha o modelo da persona",
+          "Choose the persona's model",
+        )}
+        className="grid gap-3 sm:grid-cols-2"
+      >
+        {models.map((model) => {
+          const selected = value === model.id;
           return (
-            <Select onValueChange={changeFunction} value={value}>
-              {/* P-03: nome acessível no trigger (não há Label visual aqui) */}
-              <SelectTrigger
-                aria-label={exibirTexto(
-                  "Escolha o modelo da persona",
-                  "Choose the persona's model",
+            <label
+              key={model.id}
+              htmlFor={`model-${model.id}`}
+              className={`cursor-pointer rounded-md border-2 p-4 transition-colors hover:border-[hsl(var(--step-active))] focus-within:ring-2 focus-within:ring-ring ${
+                selected
+                  ? "border-[hsl(var(--step-active))] bg-accent"
+                  : "bg-background"
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <RadioGroupItem value={model.id} id={`model-${model.id}`} />
+                <span className="font-semibold">
+                  {exibirTexto(model.label.pt, model.label.en)}
+                </span>
+              </div>
+              <p className="mt-2 text-sm text-[hsl(var(--muted-strong-foreground))]">
+                {exibirTexto(
+                  modelCardDescriptions[model.id].pt,
+                  modelCardDescriptions[model.id].en,
                 )}
-                className="placeholder:text-[hsl(var(--muted-strong-foreground))]"
-              >
-                <SelectValue
-                  placeholder={exibirTexto(
-                    "Escolha o modelo",
-                    "Choose the model",
-                  )}
-                />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="1">
-                  {exibirTexto("Modelo 1", "Model 1")}
-                </SelectItem>
-                <SelectItem value="2">
-                  {exibirTexto("Modelo 2", "Model 2")}
-                </SelectItem>
-              </SelectContent>
-            </Select>
+              </p>
+              {/* P-18: prévia da estrutura de saída (reconhecimento > memorização) */}
+              <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-[hsl(var(--muted-strong-foreground))]">
+                {exibirTexto(modelSectionsLabel.pt, modelSectionsLabel.en)}
+              </p>
+              <ul className="mt-1 flex flex-wrap gap-1.5">
+                {modelSections[model.id].map((section, index) => (
+                  <li
+                    key={index}
+                    className="rounded-full border bg-muted px-2 py-0.5 text-xs text-foreground"
+                  >
+                    {exibirTexto(section.pt, section.en)}
+                  </li>
+                ))}
+              </ul>
+            </label>
           );
-        }}
-      />
+        })}
+      </RadioGroup>
+      <p className="text-sm">{exibirTexto(welcome[1].pt, welcome[1].en)}</p>
       <ModelsDialog />
     </div>
   );
