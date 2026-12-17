@@ -288,6 +288,34 @@ const CreatePersona = () => {
           )}
         </form>
       </FormProvider>
+      {/* P-28 (iter. 2): na confirmação, em vez de só bloquear o Submit,
+          listar os passos pendentes com atalho direto */}
+      {step === steps.length - 1 && hasMissingItems && (
+        <div className="mt-4 rounded-md border border-destructive bg-destructive/10 p-4">
+          <p className="font-bold text-destructive">
+            {exibirTexto(
+              "Complete os passos pendentes:",
+              "Complete the pending steps:",
+            )}
+          </p>
+          <ul className="mt-2 space-y-1">
+            {steps.map((pending, index) =>
+              !isStepComplete(index) ? (
+                <li key={index}>
+                  <Button
+                    type="button"
+                    variant="link"
+                    className="h-auto p-0"
+                    onClick={() => handleSelect(index)}
+                  >
+                    {exibirTexto(pending.label.pt, pending.label.en)}
+                  </Button>
+                </li>
+              ) : null,
+            )}
+          </ul>
+        </div>
+      )}
       {/* P-04: resumo completo de erros com role=alert e foco, em vez de um único <p> */}
       {errors.length > 0 && (
         <div

@@ -7,7 +7,23 @@ import { genders } from "../../i18n/genders";
 import ExportPDFButton from "../../components/ExportPDFButton";
 import VGA from "./VGA";
 
-const FirstModel = () => {
+// P-27 (iter. 2): cartões responsivos com altura por conteúdo (grid auto-flow)
+// no lugar do grid fixo grid-rows-6/grid-cols-6 que deixava 60-80% vazio
+const PersonaCard = ({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) => (
+  <div className="rounded border-2 border-primary p-4 h-fit">
+    <h2 className="font-bold mb-2">{title}:</h2>
+    <ul className="list-disc pl-5 space-y-1">{children}</ul>
+  </div>
+);
+
+// P-27: header compacto da persona (avatar + dados em linha)
+const PersonaHeader = () => {
   const { exibirTexto } = useDefault();
   const { watch } = useFormContext();
 
@@ -15,99 +31,106 @@ const FirstModel = () => {
   const lang = languages.find((l) => l.id === watch("language"));
 
   return (
-    <div className="grid grid-rows-6 grid-cols-6 gap-5">
-      <div className="col-start-1 col-end-3 row-start-1 row-end-4 border-2 border-primary p-5 rounded">
-        <h2 className="font-bold">
-          {exibirTexto("Atividades que Acalmam", "Calming Activities")}:
-        </h2>
-        {watch("calmingActivities").map((activity) => {
-          return (
-            <p key={activity} className="break-all">
-              - {activity}
-            </p>
-          );
-        })}
+    <div className="rounded border-2 border-primary p-4 flex flex-col sm:flex-row items-center gap-4 h-fit">
+      <CircleUserRound className="h-24 w-24 shrink-0" aria-hidden="true" />
+      <div className="grid w-full gap-x-6 gap-y-1 text-sm sm:grid-cols-2 lg:grid-cols-5">
+        <p>
+          <span className="font-bold">{exibirTexto("Nome: ", "Name: ")}</span>
+          <span className="break-all">{watch("name")}</span>
+        </p>
+        <p>
+          <span className="font-bold">{exibirTexto("Idade: ", "Age: ")}</span>
+          {watch("age")}
+        </p>
+        <p>
+          <span className="font-bold">
+            {exibirTexto("Gênero: ", "Gender: ")}
+          </span>
+          {exibirTexto(gender.pt, gender.en)}
+        </p>
+        <p>
+          <span className="font-bold">
+            {exibirTexto("Linguagem: ", "Language: ")}
+          </span>
+          {exibirTexto(lang.pt, lang.en)}
+        </p>
+        <p>
+          <span className="font-bold">
+            {exibirTexto("Nível de Suporte: ", "Support Level: ")}
+          </span>
+          {watch("supportLevel")}
+        </p>
       </div>
-      <div className="col-start-3 col-end-5 row-start-1 row-end-3 border-2 border-primary p-5 rounded">
-        <h2 className="font-bold">
-          {exibirTexto("Aspectos Sociais", "Social Aspects")}:
-        </h2>
-        {watch("socialAspects").map((aspect) => {
-          return (
-            <p key={aspect} className="break-all">
-              - {aspect}
-            </p>
-          );
-        })}
-      </div>
-      <div className="col-start-5 col-end-7 row-start-1 row-end-4 border-2 border-primary p-5 rounded">
-        <h2 className="font-bold mb-5">
-          {exibirTexto("Características Gerais", "General Characteristics")}:
-        </h2>
-        <h2 className="font-bold">
-          {exibirTexto("Linguagem: ", "Language: ")}
-        </h2>
-        <p className="break-all">{exibirTexto(lang.pt, lang.en)}</p>
-        <h2 className="font-bold">
-          {exibirTexto("Nível de Suporte: ", "Support Level: ")}
-        </h2>
-        <p className="break-all">{watch("supportLevel")}</p>
-        <div className="h-3" />
-        <VGA
-          interactionList={watch("interaction")}
-          cognitionList={watch("cognition")}
-          communicationList={watch("communication")}
-          behaviorList={watch("behavior")}
-        />
-      </div>
-      <div className="col-start-3 col-end-5 row-start-3 row-end-5 border-2 border-primary p-5 rounded">
-        <div className="flex flex-col items-center justify-center gap-3">
-          <CircleUserRound className="w-52 h-52" />
-          <div className="flex flex-col items-center justify-center">
-            <h2 className="font-bold">{exibirTexto("Nome: ", "Name: ")}</h2>
-            <p className="break-all">{watch("name")}</p>
-            <h2 className="font-bold">{exibirTexto("Idade: ", "Age: ")}</h2>
-            <p className="break-all">{watch("age")}</p>
-            <h2 className="font-bold">{exibirTexto("Gênero: ", "Gender: ")}</h2>
-            <p className="break-all">{exibirTexto(gender.pt, gender.en)}</p>
-          </div>
+    </div>
+  );
+};
+
+const FirstModel = () => {
+  const { exibirTexto } = useDefault();
+  const { watch } = useFormContext();
+
+  return (
+    <div className="flex flex-col gap-4">
+      <PersonaHeader />
+      <div className="grid gap-4 items-start lg:grid-cols-3">
+        <PersonaCard
+          title={exibirTexto("Atividades que Acalmam", "Calming Activities")}
+        >
+          {watch("calmingActivities").map((activity: string) => (
+            <li key={activity} className="break-all">
+              {activity}
+            </li>
+          ))}
+        </PersonaCard>
+        <PersonaCard
+          title={exibirTexto(
+            "Atividades que Estressam",
+            "Stressful Activities",
+          )}
+        >
+          {watch("stressfulActivities").map((activity: string) => (
+            <li key={activity} className="break-all">
+              {activity}
+            </li>
+          ))}
+        </PersonaCard>
+        <div className="rounded border-2 border-primary p-4 h-fit">
+          <h2 className="font-bold mb-2">
+            {exibirTexto("Características Gerais", "General Characteristics")}:
+          </h2>
+          <div className="h-3" />
+          <VGA
+            interactionList={watch("interaction")}
+            cognitionList={watch("cognition")}
+            communicationList={watch("communication")}
+            behaviorList={watch("behavior")}
+          />
         </div>
-      </div>
-      <div className="col-start-1 col-end-3 row-start-4 row-end-7 border-2 border-primary p-5 rounded">
-        <h2 className="font-bold">
-          {exibirTexto("Atividades que Estressam", "Stressful Activities")}:
-        </h2>
-        {watch("stressfulActivities").map((activity) => {
-          return (
-            <p key={activity} className="break-all">
-              - {activity}
-            </p>
-          );
-        })}
-      </div>
-      <div className="col-start-3 col-end-5 row-start-5 row-end-7 border-2 border-primary p-5 rounded">
-        <h2 className="font-bold">
-          {exibirTexto("Estereótipos ou Manias", "Stereotypes or Quirks")}:
-        </h2>
-        {watch("stereotypes").map((stereotype) => {
-          return (
-            <p key={stereotype} className="break-all">
-              - {stereotype}
-            </p>
-          );
-        })}
-      </div>
-      <div className="col-start-5 col-end-7 row-start-4 row-end-7 border-2 border-primary p-5 rounded">
-        <h2 className="font-bold">
-          {exibirTexto("Aspectos de Software", "Software Aspects")}:
-        </h2>
-        {watch("softwareAspects").map((aspect) => {
-          return (
-            <p key={aspect} className="break-all">
-              - {aspect}
-            </p>
-          );
-        })}
+        <PersonaCard title={exibirTexto("Aspectos Sociais", "Social Aspects")}>
+          {watch("socialAspects").map((aspect: string) => (
+            <li key={aspect} className="break-all">
+              {aspect}
+            </li>
+          ))}
+        </PersonaCard>
+        <PersonaCard
+          title={exibirTexto("Estereótipos ou Manias", "Stereotypes or Quirks")}
+        >
+          {watch("stereotypes").map((stereotype: string) => (
+            <li key={stereotype} className="break-all">
+              {stereotype}
+            </li>
+          ))}
+        </PersonaCard>
+        <PersonaCard
+          title={exibirTexto("Aspectos de Software", "Software Aspects")}
+        >
+          {watch("softwareAspects").map((aspect: string) => (
+            <li key={aspect} className="break-all">
+              {aspect}
+            </li>
+          ))}
+        </PersonaCard>
       </div>
     </div>
   );
@@ -117,47 +140,26 @@ const SecondModel = () => {
   const { exibirTexto } = useDefault();
   const { watch } = useFormContext();
 
-  const gender = genders.find((gender) => gender.id === watch("gender"));
-  const lang = languages.find((l) => l.id === watch("language"));
-
   return (
-    <div className="grid grid-rows-1 grid-cols-3 gap-5">
-      <div className="border-2 border-primary p-5 rounded">
-        <h2 className="font-bold mb-5">
-          {exibirTexto("Características Gerais", "General Characteristics")}:
-        </h2>
-        <h2 className="font-bold">
-          {exibirTexto("Linguagem: ", "Language: ")}
-        </h2>
-        <p className="break-all">{exibirTexto(lang.pt, lang.en)}</p>
-        <h2 className="font-bold">
-          {exibirTexto("Nível de Suporte: ", "Support Level: ")}
-        </h2>
-        <p className="break-all">{watch("supportLevel")}</p>
-        <div className="h-3" />
-        <VGA
-          interactionList={watch("interaction")}
-          cognitionList={watch("cognition")}
-          communicationList={watch("communication")}
-          behaviorList={watch("behavior")}
-        />
-      </div>
-      <div className="border-2 border-primary p-5 rounded">
-        <div className="flex flex-col items-center justify-center gap-3">
-          <CircleUserRound className="w-52 h-52" />
-          <div className="flex flex-col items-center justify-center">
-            <h2 className="font-bold">{exibirTexto("Nome: ", "Name: ")}</h2>
-            <p className="break-all">{watch("name")}</p>
-            <h2 className="font-bold">{exibirTexto("Idade: ", "Age: ")}</h2>
-            <p className="break-all">{watch("age")}</p>
-            <h2 className="font-bold">{exibirTexto("Gênero: ", "Gender: ")}</h2>
-            <p className="break-all">{exibirTexto(gender.pt, gender.en)}</p>
-          </div>
+    <div className="flex flex-col gap-4">
+      <PersonaHeader />
+      <div className="grid gap-4 items-start md:grid-cols-2">
+        <div className="rounded border-2 border-primary p-4 h-fit">
+          <h2 className="font-bold mb-2">
+            {exibirTexto("Características Gerais", "General Characteristics")}:
+          </h2>
+          <div className="h-3" />
+          <VGA
+            interactionList={watch("interaction")}
+            cognitionList={watch("cognition")}
+            communicationList={watch("communication")}
+            behaviorList={watch("behavior")}
+          />
         </div>
-      </div>
-      <div className="border-2 border-primary p-5 rounded">
-        <h2 className="font-bold">{exibirTexto("Sobre", "About")}:</h2>
-        <p className="break-all">{watch("about")}</p>
+        <div className="rounded border-2 border-primary p-4 h-fit">
+          <h2 className="font-bold mb-2">{exibirTexto("Sobre", "About")}:</h2>
+          <p className="break-all whitespace-pre-line">{watch("about")}</p>
+        </div>
       </div>
     </div>
   );
