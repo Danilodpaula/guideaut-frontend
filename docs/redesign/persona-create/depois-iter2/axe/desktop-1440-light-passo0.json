@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-17T09:26:13.618Z",
+  "timestamp": "2026-12-17T09:39:31.142Z",
   "url": "http://localhost:5173/persona/create",
   "toolOptions": {
     "runOnly": {
@@ -1873,38 +1873,6 @@
           "html": "<span aria-hidden=\"true\" class=\"h-px w-3 shrink-0 bg-border\"></span>",
           "target": [
             ".gap-2.flex:nth-child(3) > .h-px.w-3.bg-border"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check h-4 w-4\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"></path></svg>",
-          "target": [
-            ".lucide-check"
           ]
         },
         {
@@ -4501,6 +4469,31 @@
           "all": [],
           "none": [],
           "impact": null,
+          "html": "<span class=\"tabular-nums\">7</span>",
+          "target": [
+            "div:nth-child(4) > .flex-wrap > .gap-2.flex > .border-input.h-9.bg-background > .tabular-nums"
+          ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#65758b",
+                "bgColor": "#fafafa",
+                "contrastRatio": 4.5,
+                "fontSize": "10.5pt (14px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 4.5"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
           "html": "<span class=\"hidden xl:inline\">Confirmation</span>",
           "target": [
             "div:nth-child(4) > .flex-wrap > .gap-2.flex > .border-input.h-9.bg-background > .xl\\:inline.hidden"
@@ -4905,6 +4898,31 @@
           "target": [
             ".w-fit"
           ]
+        },
+        {
+          "any": [
+            {
+              "id": "color-contrast",
+              "data": {
+                "fgColor": "#232934",
+                "bgColor": "#fafafa",
+                "contrastRatio": 13.98,
+                "fontSize": "10.5pt (14px)",
+                "fontWeight": "normal",
+                "expectedContrastRatio": "4.5:1"
+              },
+              "relatedNodes": [],
+              "impact": "serious",
+              "message": "Element has sufficient color contrast of 13.98"
+            }
+          ],
+          "all": [],
+          "none": [],
+          "impact": null,
+          "html": "<p id=\"next-disabled-reason\" class=\"mt-2 text-sm font-medium text-foreground\">Choose the model to continue.</p>",
+          "target": [
+            "#next-disabled-reason"
+          ]
         }
       ]
     },
@@ -5012,7 +5030,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p id=\"next-disabled-reason\" class=\"mt-2 text-sm font-medium text-destructive\">Choose the model to continue.</p>",
+          "html": "<p id=\"next-disabled-reason\" class=\"mt-2 text-sm font-medium text-foreground\">Choose the model to continue.</p>",
           "target": [
             "#next-disabled-reason"
           ]
@@ -7141,12 +7159,12 @@
               "id": "target-size",
               "data": {
                 "minSize": 24,
-                "width": 138.7,
+                "width": 130.7,
                 "height": 36
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Control has sufficient size (138.7px by 36px, should be at least 24px by 24px)"
+              "message": "Control has sufficient size (130.7px by 36px, should be at least 24px by 24px)"
             },
             {
               "id": "target-offset",
@@ -7345,40 +7363,6 @@
             "h1"
           ],
           "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.24 (foreground color: #20b4f8, background color: #fafafa, font size: 15.0pt (20px), font weight: bold). Expected contrast ratio of 3:1"
-        },
-        {
-          "any": [
-            {
-              "id": "color-contrast",
-              "data": {
-                "fgColor": "#ef4343",
-                "bgColor": "#fafafa",
-                "contrastRatio": 3.62,
-                "fontSize": "10.5pt (14px)",
-                "fontWeight": "normal",
-                "messageKey": null,
-                "expectedContrastRatio": "4.5:1"
-              },
-              "relatedNodes": [
-                {
-                  "html": "<body>",
-                  "target": [
-                    "body"
-                  ]
-                }
-              ],
-              "impact": "serious",
-              "message": "Element has insufficient color contrast of 3.62 (foreground color: #ef4343, background color: #fafafa, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
-            }
-          ],
-          "all": [],
-          "none": [],
-          "impact": "serious",
-          "html": "<p id=\"next-disabled-reason\" class=\"mt-2 text-sm font-medium text-destructive\">Choose the model to continue.</p>",
-          "target": [
-            "#next-disabled-reason"
-          ],
-          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 3.62 (foreground color: #ef4343, background color: #fafafa, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
         },
         {
           "any": [

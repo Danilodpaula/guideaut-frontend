@@ -13,7 +13,7 @@
     "orientationAngle": 0,
     "orientationType": "landscape-primary"
   },
-  "timestamp": "2026-12-17T09:25:55.882Z",
+  "timestamp": "2026-12-17T09:39:13.239Z",
   "url": "http://localhost:5173/persona/create",
   "toolOptions": {
     "runOnly": {
@@ -1977,38 +1977,6 @@
           "html": "<span aria-hidden=\"true\" class=\"h-px w-3 shrink-0 bg-border\"></span>",
           "target": [
             ".flex.gap-2:nth-child(3) > .h-px.w-3.bg-border"
-          ]
-        },
-        {
-          "any": [],
-          "all": [
-            {
-              "id": "focusable-modal-open",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements while a modal is open"
-            },
-            {
-              "id": "focusable-disabled",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            },
-            {
-              "id": "focusable-not-tabbable",
-              "data": null,
-              "relatedNodes": [],
-              "impact": "serious",
-              "message": "No focusable elements contained within element"
-            }
-          ],
-          "none": [],
-          "impact": null,
-          "html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check h-4 w-4\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"></path></svg>",
-          "target": [
-            ".lucide-check"
           ]
         },
         {
@@ -4313,22 +4281,22 @@
             {
               "id": "color-contrast",
               "data": {
-                "fgColor": "#ef4343",
+                "fgColor": "#f8fafc",
                 "bgColor": "#020817",
-                "contrastRatio": 5.29,
+                "contrastRatio": 19.12,
                 "fontSize": "10.5pt (14px)",
                 "fontWeight": "normal",
                 "expectedContrastRatio": "4.5:1"
               },
               "relatedNodes": [],
               "impact": "serious",
-              "message": "Element has sufficient color contrast of 5.29"
+              "message": "Element has sufficient color contrast of 19.12"
             }
           ],
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p id=\"next-disabled-reason\" class=\"mt-2 text-sm font-medium text-destructive\">Choose the model to continue.</p>",
+          "html": "<p id=\"next-disabled-reason\" class=\"mt-2 text-sm font-medium text-foreground\">Choose the model to continue.</p>",
           "target": [
             "#next-disabled-reason"
           ]
@@ -4439,7 +4407,7 @@
           "all": [],
           "none": [],
           "impact": null,
-          "html": "<p id=\"next-disabled-reason\" class=\"mt-2 text-sm font-medium text-destructive\">Choose the model to continue.</p>",
+          "html": "<p id=\"next-disabled-reason\" class=\"mt-2 text-sm font-medium text-foreground\">Choose the model to continue.</p>",
           "target": [
             "#next-disabled-reason"
           ]

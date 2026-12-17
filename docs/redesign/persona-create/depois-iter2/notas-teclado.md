@@ -27,7 +27,7 @@
 | 21 | BUTTON | 4Communication | sim | `2px solid rgba(0, 0, 0, 0)` |
 | 22 | BUTTON | 5Behavior | sim | `2px solid rgba(0, 0, 0, 0)` |
 | 23 | BUTTON | 6Cognition | sim | `2px solid rgba(0, 0, 0, 0)` |
-| 24 | BUTTON | Confirmation(complete) | sim | `2px solid rgba(0, 0, 0, 0)` |
+| 24 | BUTTON | 7Confirmation | sim | `2px solid rgba(0, 0, 0, 0)` |
 | 25 | BUTTON | | sim | `2px solid rgba(0, 0, 0, 0)` |
 
 ## Dialog

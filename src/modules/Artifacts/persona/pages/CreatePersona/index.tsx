@@ -277,7 +277,7 @@ const CreatePersona = () => {
           {nextDisabledReason && (
             <p
               id="next-disabled-reason"
-              className="mt-2 text-sm font-medium text-destructive"
+              className="mt-2 text-sm font-medium text-foreground"
             >
               {nextDisabledReason}
             </p>

@@ -49,3 +49,32 @@ Rota analisada: `/persona/create` (wizard PersonAut, 13 passos, 2 modelos) — G
 - Performance web percebida: impactos de code splitting e modulePreload em métricas Core Web Vitals (LCP, TBT/TTI) sob _throttling_.
 - Prototipagem e avaliação com usuários de interfaces bilíngues (pt-BR/EN) em contextos educacionais.
 - Uso de _design tokens_ semânticos para manter AA preservando identidade visual de marca.
+
+---
+
+# Iteração 2 — UI e UX de interação (2026-12-17)
+
+Com a camada de acessibilidade fechada na iteração 1, a iteração 2 ataca a **arquitetura de interação** do wizard: navegação, fricção e feedback. Diagnóstico em `diagnostico-iteracao-2.md` (P-17..P-30), comparação em `comparacao-iteracao-2.md`.
+
+## Design Rationale (decisões principais)
+
+1. **Fases no lugar de 13 passos** (P-17): o agrupamento em 5 fases com conectores explora a Lei de Hick (5 decisões de nível 1 < 13 opções de mesmo peso) e a Gestalt (proximidade codifica grupos); no mobile, "Passo X de Y" + barra de progresso + menu de fases troca a memória do número do passo por reconhecimento (Nielsen #6), medida pelo desaparecimento completa das 9 paradas de Tab em pills numerados.
+2. **Escolha do modelo com mapeamento direto** (P-18): radio-cards com prévia das seções de saída tornam a consequência da escolha visível ANTES de escolher (previews, Nielsen #6) e eliminam um passo do wizard; o mesmo conteúdo continua disponível no dialog de ajuda (redundância de canais).
+3. **Custo de interação** (P-19/P-20): adicionar em 1 clique (o item migra de coluna e a correspondência entre listas é visível) e Enter para submeter o que se digita seguem a convenção de web forms e a Lei de Fitts; a confirmação explícita foi preservada só em ações destrutivas (remover).
+4. **Cor como estado** (P-21): o "Inclua ao menos 1 opção!" vermelho permanente passou a sinalizar estado (vermelho=incompleto, contador=atendido), evitando alarm fatigue que descredencia o erro real.
+5. **Reparo cedo em vez de tardio** (P-23/P-26): validação inline em blur nos campos demográficos aproxima a descoberta do erro da ação que o causou (Nielsen #9); a dica visível do Next desabilitado transforma um estado bloqueado e silencioso em um estado explicado (WCAG est. 3.3.2).
+6. **Continuidade da navegação** (P-24): scroll+anúncio na troca de passo mantém o contexto (Nielsen #1) e respeita `prefers-reduced-motion`.
+7. **A confirmação como produto** (P-27/P-28): a saída final passou a se comportar como conteúdo responsivo (cartões com altura por conteúdo, header compacto) e quando há pendências a página explica e oferece atalho — em vez de apenas desabilitar o Submit.
+
+## Hipóteses testáveis (acréscimos)
+
+- **H-2b (P-17):** com o stepper em fases + header compacto, usuários de mobile localizam o próprio passo sem tocar em elementos de navegação (taxa de acerto em pergunta "onde você está" > condição com 12 quadrados numerados).
+- **H-2c (P-18/P-19):** o custo de interação para criar uma persona Modelo 1 cai mensuravelmente (clicks/taps e tempo por passo de lista), com taxa de sucesso mantida.
+- **H-2d (P-23):** erros demográficos são corrigidos no próprio passo (log de correção antes de avançar) com frequência maior do que erros descobertos no submit final.
+- **H-2e (P-26/P-28):** situações de "botão desabilitado" geram menos re-tentativas do usuário quando o motivo é visível.
+
+**Método sugerido (complementa a iteração 1):** ensaio de interação com 16–20 participantes, within-subjects por condição de stepper (13 pills vs fases), com contadores automáticos de cliques/tempo por passo (o protocolo do harness já automates as tarefas — pode ser instrumentado com contadores), SUS + NASA-TLX no fim.
+
+## Correção metodológica registrada (para o artigo)
+
+Números de Lighthouse **não são comparáveis entre sessões de medição** nesta máquina: o mesmo build medindo 80 de manhã mediu 69 à tarde (2 rodadas, replicado). Para qualquer alegação de performance no artigo, medir baseline e versão na MESMA sessão e reportar as réplicas. As alegações de Performance da iteração 2 (paridade) e da iteração 1 (queda de 100→80) devem ser reconciliadas: a da iteração 1 misturou sessões de medição — recomenda-se re-medi-la em sessão única antes da submissão.
